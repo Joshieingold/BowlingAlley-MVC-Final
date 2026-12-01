@@ -27,10 +27,30 @@ p {
   font-family: "Bungee", sans-serif;
 }
 
+td {
+  font-family: "Bungee", sans-serif;
+  color: #258cfb !important;
+}
+
+th {
+  font-family: "Bungee", sans-serif;
+  color: #cd3535 !important;
+}
+
 body {
   margin-bottom: 60px;
   background-image: url("/img/background.jpg");
   /*https://www.istockphoto.com/vector/bowling-pattern-silhouette-gm1279022765-377762211?phrase=bowling%20pin%20pattern*/
+}
+
+.index-blurb {
+  color: #abe9fa;
+  background-color: rgba(18, 20, 32, 0.82);
+  backdrop-filter: blur(4px);
+  padding: 18px 32px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: inline-block;
 }
 
 .text-center mb-4 {
