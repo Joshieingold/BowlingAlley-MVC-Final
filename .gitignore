@@ -3,4 +3,6 @@ obj/
 AppData/*.db
 AppData/*.db-*
 .vs/
-/AppData/bowling.db
+/obj/project.assets.json
+/obj/project.nuget.cache
+AppData/bowling.db
