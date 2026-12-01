@@ -37,7 +37,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     }
 
     // [DONE]: Populates the delete page with view model populated with team data
-    [HttpGet]
+    [HttpGet("{id:int}")]
     public IActionResult DeleteTeam(int id)
     {
         var team = db.Teams.FirstOrDefault(t => t.TeamId == id);
@@ -46,11 +46,11 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             return NotFound();
         }
 
-        return View("~/Views/Admin/DeleteTeam.cshtml", team);
+        return View(team);
     }
 
     // [DONE]: Deletes the team in the database on confirmation
-    [HttpPost, ActionName("DeleteTeam")]
+    [HttpPost("{id:int}"), ActionName("DeleteTeam")]
     public IActionResult DeleteTeamConfirm(int id)
     {
         var team = db.Teams.FirstOrDefault(t => t.TeamId == id);
