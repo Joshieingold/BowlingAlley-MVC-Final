@@ -8,18 +8,26 @@ using ProjectDbStarter.Models;
 // Once again this is the new way to do Dependency Injection
 public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
 {
-    // TODO: Shows The TeamEditVm
     [HttpGet]
     public IActionResult CreateTeam()
     {
-        return View();
+        return View(new TeamViewModel());
     }
 
     // TODO: Add The TeamEditVm as a Team Obj to Db if meets requirements
     [HttpPost]
     public IActionResult CreateTeam(TeamViewModel vm)
     {
-        return View();
+        // If the model is invalid they need to fix it.
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+        // Create the team and try to add it to the db
+        // Since they are already authenticated.
+        Team realTeam = new Team(vm);
+        db.Teams.Add(realTeam);
+        return View("~/Views/Admin/Index.cshtml");
     }
 
     // TODO: Get the Team from id and show it in the view
