@@ -25,7 +25,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         // Create the team and try to add it to the db
         // Since they are already authenticated.
-        Team realTeam = new Team(vm);
+        Team realTeam = new(vm);
         db.Teams.Add(realTeam);
         return View("~/Views/Admin/Index.cshtml");
     }

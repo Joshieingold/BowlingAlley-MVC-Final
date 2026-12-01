@@ -1,1 +1,25 @@
-<h2>Create Team</h2>
+@model TeamViewModel
+<div>
+    <h2>Create Team</h2>
+    <form>
+        <input asp-for="TeamId" type="hidden" />
+        <div>
+            <label>Team Name:</label>
+            <input asp-for="TeamName" />
+        </div>
+        <div>
+            <label></label>
+            <select asp-for="TeamDivision">
+                <option value="">Select Division</option>
+            </select>
+        </div>
+        <div>
+            <label></label>
+            <input type="" asp-for="RegistrationPaid" />
+        </div>
+        <div>
+            <label></label>
+            <input type="date" asp-for="PaymentDate" />
+        </div>
+    </form>
+</div>
