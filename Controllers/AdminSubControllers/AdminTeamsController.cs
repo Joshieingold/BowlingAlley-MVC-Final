@@ -43,7 +43,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         var team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
-            return NotFound();
+            return View("Error", new ErrorViewModel { RequestId = $"Team with ID {id} not found." });
         }
 
         return View(team);
