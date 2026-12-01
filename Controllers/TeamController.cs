@@ -9,8 +9,7 @@ namespace ProjectDbStarter.Controllers
         public IActionResult Index()
         {
             // Order for predictable display
-            var teams = db.Teams.ToList();
-
+            var teams = db.Teams.OrderBy(e => e.TeamName).ToList();
             return View(teams);
         }
 
