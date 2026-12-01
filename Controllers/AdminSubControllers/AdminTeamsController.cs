@@ -22,7 +22,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     {
         try
         {
-            Team newTeam = ConvertToDbObject(vm);
+            Team newTeam = new Team(vm);
             db.Teams.Add(newTeam);
             db.SaveChanges();
             // This should go to the place where everything is listed.
@@ -45,7 +45,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         {
             return NotFound($"Team with ID: {id} Not Found");
         }
-        TeamViewModel tvo = ConvertToModel(foundTeam);
+        TeamViewModel tvo = new(foundTeam);
         return View(tvo);
     }
 
@@ -60,7 +60,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
-            Team t = ConvertToDbObject(vm);
+            Team t = new Team(vm);
             db.Teams.Update(t);
             db.SaveChanges();
             return View();
