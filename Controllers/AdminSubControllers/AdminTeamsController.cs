@@ -30,7 +30,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             Team NewTeam = new Team(vm);
             db.Add(NewTeam);
             db.SaveChanges();
-            return RedirectToPage("~/Views/Admin/Index.cshtml");
+            return RedirectToAction("Index", "Team");
         }
         catch
         {
