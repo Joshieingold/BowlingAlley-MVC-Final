@@ -1,5 +1,7 @@
+using System.Data.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ProjectDbStarter.Controllers;
 using ProjectDbStarter.Models;
 
@@ -19,19 +21,21 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     // TODO: Add The TeamEditVm as a Team Obj to Db if meets requirements
     [HttpPost]
     public IActionResult CreateTeam(TeamViewModel vm)
-    {
-        try
+    {   
+        if (!ModelState.IsValid)
         {
-            Team newTeam = new Team(vm);
-            db.Teams.Add(newTeam);
-            db.SaveChanges();
-            // This should go to the place where everything is listed.
-            return View();
+            return View(vm);
         }
-        catch (Exception ex)
+        try {
+            Team NewTeam = new Team(vm);
+            db.Add(NewTeam);
+            db.SaveChanges();
+            return RedirectToAction("Index", "Team");
+        }
+        catch
         {
-            // This should be some error location
-            return View();
+            ModelState.AddModelError("","Cannot create this team!");
+            return View(vm);
         }
     }
 

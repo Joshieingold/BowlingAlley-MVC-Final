@@ -14,8 +14,9 @@ namespace ProjectDbStarter.Models
 
         public Team() { }
 
-        public Team(TeamViewModel vm)
+    public Team(TeamViewModel vm)
         {
+            TeamId = vm.TeamId;
             TeamName = vm.TeamName;
             TeamDivision = vm.TeamDivision;
             RegistrationPaid = vm.RegistrationPaid;
