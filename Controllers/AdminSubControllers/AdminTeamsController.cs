@@ -1,5 +1,7 @@
+using System.Data.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ProjectDbStarter.Controllers;
 using ProjectDbStarter.Models;
 
@@ -12,14 +14,29 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     [HttpGet]
     public IActionResult CreateTeam()
     {
-        return View();
+        var team = new TeamViewModel();
+        return View(team);
     }
 
     // TODO: Add The TeamEditVm as a Team Obj to Db if meets requirements
     [HttpPost]
     public IActionResult CreateTeam(TeamViewModel vm)
-    {
-        return View();
+    {   
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+        try {
+            Team NewTeam = new Team(vm);
+            db.Add(NewTeam);
+            db.SaveChanges();
+            return RedirectToPage("~/Views/Admin/Index.cshtml");
+        }
+        catch
+        {
+            ModelState.AddModelError("","Cannot create this team!");
+            return View(vm);
+        }
     }
 
     // TODO: Get the Team from id and show it in the view
