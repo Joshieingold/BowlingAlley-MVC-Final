@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/ProjectDbStarter.styles.css" asp-append-version="true" />
 </head>
+
 <body>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
@@ -29,15 +30,22 @@
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                        @if (User.HasClaim("IsAdmin", "true")) {
+                            @if (User.HasClaim("IsAdmin", "true"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">
+                                        Admin
+                                        Actions
+                                    </a>
+                                </li>
+                            }
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">Admin Actions</a>
-                            </li>
-                        }
-                            <li class="nav-item">
-                            <form method="post">
-                                <button type="submit" class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Logout">Logout</button>
-                            </form>
+                                <form method="post">
+                                    <button type="submit" class="nav-link text-dark" asp-area="" asp-controller="Auth"
+                                            asp-action="Logout">
+                                        Logout
+                                    </button>
+                                </form>
                             </li>
                         }
                         else
@@ -48,6 +56,12 @@
                         }
                     </ul>
                 </div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="d-flex justify-content-center align-items-center m-2">
+                        <h5 class="text-center mb-0">@User.Identity.Name</h5>
+                    </div>
+                }
             </div>
         </nav>
     </header>

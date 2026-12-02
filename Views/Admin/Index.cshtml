@@ -63,11 +63,13 @@
                     <td>@item.TeamDivision</td>
                     <td>@(item.RegistrationPaid ? "Yes" : "No")</td>
                     <td>@item.PaymentDate</td>
-                    <td class="d-flex gap-2">
-                        <a class="btn btn-primary" asp-controller="AdminTeams" asp-action="EditTeam"
-                           asp-route-id="@item.TeamId">View</a>
-                        <a class="btn btn-danger" asp-controller="AdminTeams" asp-action="DeleteTeam"
-                           asp-route-id="@item.TeamId">Delete</a>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-primary" asp-controller="AdminTeams" asp-action="EditTeam"
+                               asp-route-id="@item.TeamId">View</a>
+                            <a class="btn btn-danger" asp-controller="AdminTeams" asp-action="DeleteTeam"
+                               asp-route-id="@item.TeamId">Delete</a>
+                        </div>
                     </td>
                 </tr>
             }
