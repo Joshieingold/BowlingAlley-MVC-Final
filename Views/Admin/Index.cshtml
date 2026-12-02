@@ -15,14 +15,14 @@
         <div id="ReloadWithValues">
             <form method="get" class="d-flex gap-2">
                 <select name="division" class="form-select">
-                        <option value="" selected="@(currentDivisonFilter == null)">All</option>
+                        <option value="" selected="@(currentDivisonFilter == "")">All</option>
                     @foreach (var d in Enum.GetValues<Division>())
                     {
                         <option value="@d" selected="@(currentDivisonFilter == d.ToString())">@d</option>
                     }
                 </select>
                 <select name="paid" class="form-select">
-                    <option value="" selected="@(currentPaidFilter == null)">All</option>
+                    <option value="" selected="@(currentPaidFilter == "")">All</option>
                     <option value="true" selected="@(currentPaidFilter == "true")">Paid</option>
                     <option value="false"selected="@(currentPaidFilter == "false")">Unpaid</option>
                 </select>
