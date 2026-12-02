@@ -1,5 +1,5 @@
 @using ProjectDbStarter.Models
-@model Team
+@model TeamViewModel
 
 <h2>Delete Team</h2>
 
@@ -26,7 +26,8 @@
     </tbody>
 </table>
 
-<form asp-action="DeleteTeam" asp-route-id="@Model.TeamId" method="post">
+<form asp-controller="AdminTeams" asp-action="DeleteTeam" method="post">
+    <input type="hidden" asp-for="TeamId" />
     <button type="submit" class="btn btn-danger">Confirm Delete</button>
     <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
 </form>
