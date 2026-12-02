@@ -17,7 +17,13 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Paid()
         {
-            return View();
+            // Organize the teams by their name, then filter it so its only people who have paid
+            List<Team> teams = db
+                .Teams.OrderBy(e => e.TeamName)
+                .Where(t => t.RegistrationPaid == true)
+                .ToList();
+
+            return View(teams);
         }
 
         // TODO: Shows a READ ONLY details for a team including players
