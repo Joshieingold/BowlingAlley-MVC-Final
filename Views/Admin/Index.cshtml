@@ -2,7 +2,7 @@
 @{
     ViewData["Title"] = "Admin Controls";
     // Taking a page out of PHP's book of tricks
-    string currentDivisonFilter = Context.Request.Query["division"].ToString()?? "";
+    string currentDivisonFilter = Context.Request.Query["division"].ToString() ?? "";
     string currentPaidFilter = Context.Request.Query["paid"].ToString() ?? "";
 }
 
@@ -15,7 +15,7 @@
         <div id="ReloadWithValues">
             <form method="get" class="d-flex gap-2">
                 <select name="division" class="form-select">
-                        <option value="" selected="@(currentDivisonFilter == "")">All</option>
+                    <option value="" selected="@(currentDivisonFilter == "")">All</option>
                     @foreach (var d in Enum.GetValues<Division>())
                     {
                         <option value="@d" selected="@(currentDivisonFilter == d.ToString())">@d</option>
@@ -24,12 +24,19 @@
                 <select name="paid" class="form-select">
                     <option value="" selected="@(currentPaidFilter == "")">All</option>
                     <option value="true" selected="@(currentPaidFilter == "true")">Paid</option>
-                    <option value="false"selected="@(currentPaidFilter == "false")">Unpaid</option>
+                    <option value="false" selected="@(currentPaidFilter == "false")">Unpaid</option>
                 </select>
                 <button class="btn btn-primary" asp-action="Index">Filter</button>
             </form>
         </div>
-        <a class="btn btn-primary" asp-controller="AdminTeams" asp-action="CreateTeam">Create New Team</a>
+        <div>
+            <a class="btn btn-primary" asp-action="Summary" asp-controller="AdminOperations">Summary</a>
+            <a class="btn btn-primary" asp-action="DivisionSummary" asp-controller="AdminOperations">
+                Division
+                Summary
+            </a>
+            <a class="btn btn-primary" asp-controller="AdminTeams" asp-action="CreateTeam">Create New Team</a>
+        </div>
     </div>
     <table class="table table-striped table-bordered align-middle">
         <thead class="table-light">
@@ -52,15 +59,10 @@
                     <td>@(item.RegistrationPaid ? "Yes" : "No")</td>
                     <td>@item.PaymentDate</td>
                     <td class="d-flex gap-2">
-                        <form method="post">
-                            <button class="btn btn-primary">Details</button>
-                        </form>
-                        <form method="post">
-                            <button class="btn btn-primary">Edit</button>
-                        </form>
-                        <form method="post">
-                            <button class="btn btn-danger">Delete</button>
-                        </form>
+                        <a class="btn btn-primary" asp-controller="AdminTeams" asp-action="EditTeam"
+                           asp-route-id="@item.TeamId">View</a>
+                        <a class="btn btn-danger" asp-controller="AdminTeams" asp-action="DeleteTeam"
+                           asp-route-id="@item.TeamId">Delete</a>
                     </td>
                 </tr>
             }
