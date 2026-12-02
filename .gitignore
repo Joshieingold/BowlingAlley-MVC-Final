@@ -6,3 +6,4 @@ AppData/*.db-*
 /obj/project.assets.json
 /obj/project.nuget.cache
 AppData/bowling.db
+/AppData/bowling.db

@@ -14,9 +14,11 @@
     <tbody>
         @foreach (var item in Model)
         {
-            <tr>
+            <tr >
                 <td>@item.TeamId</td>
-                <td>@item.TeamName</td>
+                <td>
+                    <a asp-action="Details">@item.TeamName</a>
+                </td>
                 <td>@item.TeamDivision</td>
                 <td>@(item.RegistrationPaid ? "Yes" : "No")</td>
                 <td>@item.PaymentDate</td>

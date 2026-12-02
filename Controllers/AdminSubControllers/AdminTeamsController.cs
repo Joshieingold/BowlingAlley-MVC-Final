@@ -10,7 +10,6 @@ using ProjectDbStarter.Models;
 // Once again this is the new way to do Dependency Injection
 public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
 {
-    // TODO: Shows The TeamEditVm
     [HttpGet]
     public IActionResult CreateTeam()
     {
@@ -18,15 +17,15 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         return View(new TeamViewModel());
     }
 
-    // TODO: Add The TeamEditVm as a Team Obj to Db if meets requirements
     [HttpPost]
     public IActionResult CreateTeam(TeamViewModel vm)
-    {   
+    {
         if (!ModelState.IsValid)
         {
             return View(vm);
         }
-        try {
+        try
+        {
             Team NewTeam = new Team(vm);
             db.Add(NewTeam);
             db.SaveChanges();
@@ -34,7 +33,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         catch
         {
-            ModelState.AddModelError("","Cannot create this team!");
+            ModelState.AddModelError("", "Cannot create this team!");
             return View(vm);
         }
     }
@@ -87,43 +86,5 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     public IActionResult DeleteTeamConfirm(int id)
     {
         return View();
-    }
-
-    ////////////////////////
-    // Conversion Helpers //
-    ////////////////////////
-
-    private TeamViewModel ConvertToModel(Team t)
-    {
-        TeamViewModel model = new()
-        {
-            TeamId = t.TeamId,
-            TeamName = t.TeamName,
-            TeamDivision = t.TeamDivision,
-            RegistrationPaid = t.RegistrationPaid,
-        };
-        // Doesnt get set unless they have paid
-        if (model.RegistrationPaid)
-        {
-            model.PaymentDate = t.PaymentDate;
-        }
-        return model;
-    }
-
-    private Team ConvertToDbObject(TeamViewModel tvm)
-    {
-        Team model = new()
-        {
-            TeamId = tvm.TeamId,
-            TeamName = tvm.TeamName,
-            TeamDivision = tvm.TeamDivision,
-            RegistrationPaid = tvm.RegistrationPaid,
-        };
-        // Doesnt get set unless they have paid
-        if (model.RegistrationPaid)
-        {
-            model.PaymentDate = tvm.PaymentDate;
-        }
-        return model;
     }
 }
