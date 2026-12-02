@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProjectDbStarter.Models;
+using SQLitePCL;
 
 namespace ProjectDbStarter.Controllers
 {
