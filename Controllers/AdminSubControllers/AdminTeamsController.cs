@@ -74,17 +74,50 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
     }
 
-    // TODO: Populates the delete page with view model populated with team data
+    // New link for testing: /Admin/Teams/DeleteTeam?id=(id goes here. No brackets.)
+
     [HttpGet]
     public IActionResult DeleteTeam(int id)
     {
-        return View();
+        // Replaced var with this
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        List<Player> players = db.Players.Where(p => p.TeamId == id).ToList();
+
+        TeamViewModel vm = new TeamViewModel
+        {
+            TeamId = team.TeamId,
+            TeamName = team.TeamName,
+            TeamDivision = team.TeamDivision,
+            RegistrationPaid = team.RegistrationPaid,
+            PaymentDate = team.PaymentDate
+        };
+
+        return View(vm);
     }
 
-    // TODO: Deletes the team in the database on confirmation
+    // No more int id. Or any of the [DONE] comments.
+    // You guys would never know this, but for all of my assignments I would keep the TODOS around just so I could remember what each code snippet I finished did.
+    // But if you'd rather me remove them, then I will from now on.
     [HttpPost, ActionName("DeleteTeam")]
     public IActionResult DeleteTeamConfirm(int id)
     {
-        return View();
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        List<Player> players = db.Players.Where(p => p.TeamId == id).ToList();
+        db.Players.RemoveRange(players);
+        db.Teams.Remove(team);
+        db.SaveChanges();
+
+        TempData["Success"] = $"Team {team.TeamName} was deleted.";
+        return RedirectToAction("Index", "Admin");
     }
 }
