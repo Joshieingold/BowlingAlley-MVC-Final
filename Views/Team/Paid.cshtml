@@ -9,6 +9,7 @@
             <th>Division</th>
             <th>Registration Paid?</th>
             <th>Payment Date</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -20,6 +21,12 @@
                 <td>@item.TeamDivision</td>
                 <td>@(item.RegistrationPaid ? "Yes" : "No")</td>
                 <td>@item.PaymentDate</td>
+                <td>
+                    <form method="get">
+                        <input name="id" value="@item.TeamId" type="hidden">
+                        <button asp-action="Details" class="btn btn-primary">Details</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>
