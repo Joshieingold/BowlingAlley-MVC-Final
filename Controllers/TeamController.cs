@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using ProjectDbStarter.Models;
 
 namespace ProjectDbStarter.Controllers
 {
+    [Authorize]
     public class TeamController(BowlingDbContext db) : Controller
     {
         [HttpGet]
@@ -13,11 +15,18 @@ namespace ProjectDbStarter.Controllers
             return View(teams);
         }
 
-        // TODO: Shows a list of paid teams
         [HttpGet]
         public IActionResult Paid()
         {
-            return View();
+            // IDE0305.. Honestly I like the .toList() syntax better but okay
+            List<Team> teams =
+            [
+                // Organize the teams by their name,
+                // then filter it so its only people who have paid
+                .. db.Teams.OrderBy(e => e.TeamName).Where(t => t.RegistrationPaid == true),
+            ];
+
+            return View(teams);
         }
 
         // TODO: Shows a READ ONLY details for a team including players
