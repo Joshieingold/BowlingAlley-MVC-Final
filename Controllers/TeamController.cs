@@ -34,7 +34,23 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Details(int id)
         {
-            return View();
+            Team? entry = db.Teams.FirstOrDefault(e => e.TeamId == id);
+            List <Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+
+            if (entry == null)
+            {
+                return NotFound();
+            }  
+            // dont need to check if players is empty because that would be an admin error and shouldnt happen.
+            TeamViewModel theTeam = new TeamViewModel(entry);
+            List<PlayerViewModel> thePlayers = new();
+            foreach (Player p in players)
+            {
+                thePlayers.Add(new PlayerViewModel(p));
+            }
+            TeamPlayerViewModel tpvm = new (theTeam, thePlayers);
+
+            return View(tpvm);
         }
 
         // TODO: Shows a view for registering a team form

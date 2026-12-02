@@ -10,5 +10,15 @@ namespace ProjectDbStarter.Models
         public string Phone { get; set; }
 
         public Player() { }
+
+        public Player(PlayerViewModel vm)
+        {
+            PlayerId = vm.PlayerId;
+            TeamId = vm.TeamId;
+            PlayerName = vm.PlayerName;
+            City = vm.City;
+            Email = vm.Email;
+            Phone = vm.Phone;
+        }
     }
 }

@@ -1,1 +1,49 @@
-<h2>Details</h2>
+@model TeamPlayerViewModel
+
+<h2>Team Details</h2>
+<div>
+    <div>
+        <label for="Id">Team ID</label>
+        <p>@Model.Team.TeamId</p>
+    </div>
+    <div>
+        <label for="Name">Name</label>
+        <p>@Model.Team.TeamName</p>
+    </div>
+    <div>
+        <label for="Division">Division</label>
+        <p>@Model.Team.TeamDivision</p>
+    </div>
+    <div>
+        <label for="Registration">Registration Paid</label>
+        <p>@Model.Team.RegistrationPaid</p>
+    </div>
+    <div>
+        <label for="Payment">Payment Date</label>
+        <p>@Model.Team.PaymentDate</p>
+    </div>
+</div>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>Player ID</th>
+            <th>Player Name</th>
+            <th>City</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (PlayerViewModel player in Model.Players)
+        {
+            <tr>
+                <td>@player.PlayerId</td>
+                <td>@player.PlayerName</td>
+                <td>@player.City</td>
+                <td>@player.Email</td>
+                <td>@player.Phone</td>
+            </tr>
+        }
+    </tbody>
+</table>
