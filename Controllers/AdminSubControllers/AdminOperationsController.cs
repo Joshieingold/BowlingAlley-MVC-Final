@@ -7,7 +7,6 @@ using ProjectDbStarter.Models;
 [Route("Admin/Operations/[action]")]
 public class AdminOperationsController(BowlingDbContext db) : AdminController(db)
 {
-    // [DONE]: Mark a team as paid and record the payment date
     [HttpPost]
     public IActionResult MarkPaid(int id)
     {
@@ -32,26 +31,10 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         return View();
     }
 
-    // No idea if there's a better way to do this.
-
     [HttpGet]
     public IActionResult Summary()
     {
-        List<Team> teams = db.Teams.ToList();
-        List<SummaryRow> rows = new List<SummaryRow>();
-        foreach (Team team in teams)
-        {
-            SummaryRow row = new SummaryRow
-            {
-                TeamId = team.TeamId,
-                TeamName = team.TeamName,
-                TeamDivision = team.TeamDivision,
-                RegistrationPaid = team.RegistrationPaid,
-                PaymentDate = team.PaymentDate
-            };
-            rows.Add(row);
-        }
-
+        List<Team> teams = [.. db.Teams.ToList()];
         int totalTeams = teams.Count;
         int paidTeams = teams.Count(t => t.RegistrationPaid);
         int unpaidTeams = totalTeams - paidTeams;
@@ -62,13 +45,12 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
             .Select(t => t.PaymentDate)
             .FirstOrDefault();
 
-        SummaryViewModel vm = new SummaryViewModel
+        SummaryViewModel vm = new()
         {
             TotalTeams = totalTeams,
             PaidTeams = paidTeams,
             UnpaidTeams = unpaidTeams,
             MostRecentPaymentDate = mostRecentPaymentDate,
-            Teams = rows
         };
 
         return View(vm);

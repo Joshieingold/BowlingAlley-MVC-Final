@@ -4,42 +4,31 @@
 @{
     ViewData["Title"] = "Summary";
 }
+<div class="d-flex justify-content-between align-items-center mb-4 gap-2">
+    <h2>Summary</h2>
+    <a asp-action="Index" class="btn btn-secondary">Back to Admin</a>
+</div>
 
-<!-- I really didn't know what to put here. If you'd like me to change anything, please let me know. -->
-
-<h2>Summary</h2>
-
-<div class="row mb-3">
-    <div class="col-md-3"><strong>Total Teams:</strong> @Model.TotalTeams</div>
-    <div class="col-md-3"><strong>Paid Teams:</strong> @Model.PaidTeams</div>
-    <div class="col-md-3"><strong>Unpaid Teams:</strong> @Model.UnpaidTeams</div>
-    <div class="col-md-3"><strong>Most Recent Payment:</strong> @(Model.MostRecentPaymentDate.HasValue?
-                Model.MostRecentPaymentDate.Value.ToShortDateString() : "N/A")
+<div class="container d-flex flex-row justify-content-between">
+    <div class="card p-4 shadow">
+        <h4>Total Teams: @Model.TotalTeams</h4>
+        <p>Max Revenue: @Model.DetermineMoney(Model.TotalTeams)</p>
+    </div>
+    <div class="card p-4 shadow">
+        <h4>Paid Teams: @Model.PaidTeams</h4>
+        <p>Current Revenue: @Model.DetermineMoney(Model.PaidTeams)</p>
+    </div>
+    <div class="card p-4 shadow">
+        <h4>Unpaid Teams: @Model.UnpaidTeams</h4>
+        <p>Potential Revenue: @Model.DetermineMoney(Model.UnpaidTeams)</p>
+    </div>
+    <div class="card p-4 shadow">
+        <h4>
+            Last Payment:
+            @(Model.MostRecentPaymentDate.HasValue ?
+                                                            Model.MostRecentPaymentDate.Value.ToShortDateString() : "N/A")
+        </h4>
     </div>
 </div>
 
-<table class="table table-striped table-bordered align-middle">
-    <thead class="table-light">
-        <tr>
-            <th>Team ID</th>
-            <th>Name</th>
-            <th>Division</th>
-            <th>Registration Paid</th>
-            <th>Payment Date</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (SummaryRow row in Model.Teams)
-        {
-            <tr>
-                <td>@row.TeamId</td>
-                <td>@row.TeamName</td>
-                <td>@row.TeamDivision</td>
-                <td>@(row.RegistrationPaid ? "Yes" : "No")</td>
-                <td>@(row.PaymentDate.HasValue ? row.PaymentDate.Value.ToShortDateString() : "")</td>
-            </tr>
-        }
-    </tbody>
-</table>
 
-<a href="/Admin" class="btn btn-secondary">Back to Admin</a>
