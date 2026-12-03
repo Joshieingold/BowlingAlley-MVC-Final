@@ -7,45 +7,141 @@ using ProjectDbStarter.Models;
 [Route("Admin/Rosters/[action]")]
 public class AdminRostersController(BowlingDbContext db) : AdminController(db)
 {
-    // TODO: Shows all the players in a model
     [HttpGet]
     public IActionResult ManagePlayers(int teamId)
     {
-        return View();
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == teamId);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        List<Player> teamPlayers = db.Players
+            .Where(p => p.TeamId == teamId)
+            .OrderBy(p => p.PlayerId)
+            .ToList();
+
+        List<PlayerViewModel> playerVms = new List<PlayerViewModel>();
+        foreach (Player player in teamPlayers)
+        {
+            PlayerViewModel vmItem = new PlayerViewModel(player);
+            playerVms.Add(vmItem);
+        }
+
+        ViewBag.TeamId = team.TeamId;
+        ViewBag.TeamName = team.TeamName;
+
+        return View(playerVms);
     }
 
-    // TODO: Shows The PlayerVm
     [HttpGet]
-    public IActionResult AddPlayer()
+    public IActionResult AddPlayer(int teamId)
     {
-        return View();
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == teamId);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        PlayerViewModel vm = new PlayerViewModel
+        {
+            TeamId = team.TeamId
+        };
+
+        return View(vm);
     }
 
-    // TODO: Add The Player as a Player Obj to Db if meets requirements
     [HttpPost]
     public IActionResult AddPlayer(PlayerViewModel vm)
     {
-        return View();
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == vm.TeamId);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            vm.TeamId = team.TeamId;
+            return View(vm);
+        }
+
+        Player newPlayer = new Player
+        {
+            TeamId = team.TeamId,
+            PlayerName = vm.PlayerName.Trim(),
+            City = vm.City.Trim(),
+            Email = vm.Email.Trim(),
+            Phone = vm.Phone.Trim()
+        };
+
+        db.Players.Add(newPlayer);
+        db.SaveChanges();
+        TempData["Success"] = $"Added player \"{newPlayer.PlayerName}\" to {team.TeamName}.";
+        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = team.TeamId });
     }
 
-    // TODO: Shows the form to Edit the players data
     [HttpGet]
-    public IActionResult EditPlayer()
+    public IActionResult EditPlayer(int id)
     {
-        return View();
+        Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
+        if (player == null)
+        {
+            return NotFound();
+        }
+
+        PlayerViewModel vm = new PlayerViewModel(player);
+
+        return View(vm);
     }
 
-    // TODO: Update The Player as a Player Obj to Db if meets requirements
     [HttpPost]
     public IActionResult EditPlayer(PlayerViewModel vm)
     {
-        return View();
+        Player? player = db.Players.FirstOrDefault(p => p.PlayerId == vm.PlayerId);
+        if (player == null)
+        {
+            return NotFound();
+        }
+
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == player.TeamId);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            vm.TeamId = player.TeamId;
+            return View(vm);
+        }
+
+        player.PlayerName = vm.PlayerName.Trim();
+        player.City = vm.City.Trim();
+        player.Email = vm.Email.Trim();
+        player.Phone = vm.Phone.Trim();
+        player.TeamId = team.TeamId;
+
+        db.SaveChanges();
+        TempData["Success"] = $"Updated player \"{player.PlayerName}\".";
+        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = player.TeamId });
     }
 
-    // TODO: Remove The Player from Db
     [HttpPost]
     public IActionResult RemovePlayer(int id)
     {
-        return View();
+        Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
+        if (player == null)
+        {
+            return NotFound();
+        }
+
+        int teamId = player.TeamId;
+        string playerName = player.PlayerName;
+        db.Players.Remove(player);
+        db.SaveChanges();
+
+        TempData["Success"] = $"Removed player \"{playerName}\".";
+        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = teamId });
     }
 }
