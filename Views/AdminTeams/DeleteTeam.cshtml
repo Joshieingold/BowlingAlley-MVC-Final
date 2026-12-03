@@ -49,7 +49,7 @@
 </table>
 
 <form asp-controller="AdminTeams" asp-action="DeleteTeam" method="post">
-    <input type="hidden" asp-for="Team.TeamId" />
+    <input type="hidden" name="id" value="@Model.Team.TeamId" />
     <button type="submit" class="btn btn-danger">Confirm Delete</button>
-    <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
 </form>
+<a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
