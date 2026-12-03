@@ -1,19 +1,15 @@
-using System.Data.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ProjectDbStarter.Controllers;
 using ProjectDbStarter.Models;
 
 [Route("Admin/Teams/[action]")]
 [Authorize(Policy = "AdminOnly")]
-// Once again this is the new way to do Dependency Injection
 public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
 {
     [HttpGet]
     public IActionResult CreateTeam()
     {
-        // Simple life :)
         return View(new TeamViewModel());
     }
 
@@ -26,7 +22,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
-            Team NewTeam = new Team(vm);
+            Team NewTeam = new(vm);
             db.Add(NewTeam);
             db.SaveChanges();
             return RedirectToAction("Index", "Team");
@@ -74,35 +70,28 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
     }
 
-    // New link for testing: /Admin/Teams/DeleteTeam?id=(id goes here. No brackets.)
-
     [HttpGet]
     public IActionResult DeleteTeam(int id)
     {
-        // Replaced var with this
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
             return NotFound();
         }
 
-        List<Player> players = db.Players.Where(p => p.TeamId == id).ToList();
+        List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
 
-        TeamViewModel vm = new TeamViewModel
+        TeamViewModel tvm = new(team);
+        List<PlayerViewModel> pvm = [];
+        foreach (Player p in players)
         {
-            TeamId = team.TeamId,
-            TeamName = team.TeamName,
-            TeamDivision = team.TeamDivision,
-            RegistrationPaid = team.RegistrationPaid,
-            PaymentDate = team.PaymentDate
-        };
+            pvm.Add(new(p));
+        }
+        TeamPlayerViewModel tpvm = new(tvm, pvm);
 
-        return View(vm);
+        return View(tpvm);
     }
 
-    // No more int id. Or any of the [DONE] comments.
-    // You guys would never know this, but for all of my assignments I would keep the TODOS around just so I could remember what each code snippet I finished did.
-    // But if you'd rather me remove them, then I will from now on.
     [HttpPost, ActionName("DeleteTeam")]
     public IActionResult DeleteTeamConfirm(int id)
     {
@@ -112,7 +101,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             return NotFound();
         }
 
-        List<Player> players = db.Players.Where(p => p.TeamId == id).ToList();
+        List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
         db.Players.RemoveRange(players);
         db.Teams.Remove(team);
         db.SaveChanges();

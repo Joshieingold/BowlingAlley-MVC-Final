@@ -25,8 +25,6 @@ namespace ProjectDbStarter.Models
         [Phone]
         public string Phone { get; set; }
 
-        public PlayerViewModel() { }
-
         public PlayerViewModel(Player p)
         {
             PlayerId = p.PlayerId;
@@ -36,5 +34,7 @@ namespace ProjectDbStarter.Models
             Email = p.Email;
             Phone = p.Phone;
         }
+
+        public PlayerViewModel() { }
     }
 }

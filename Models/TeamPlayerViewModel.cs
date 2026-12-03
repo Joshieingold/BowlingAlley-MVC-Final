@@ -3,14 +3,14 @@ using ProjectDbStarter.Models;
 
 namespace ProjectDbStarter.Models
 {
- public class TeamPlayerViewModel
+    public class TeamPlayerViewModel
     {
         public TeamViewModel Team { get; set; }
-        public List <PlayerViewModel> Players { get; set; }
+        public List<PlayerViewModel> Players { get; set; }
 
-        public TeamPlayerViewModel (TeamViewModel tpvm, List<PlayerViewModel> lpvm)
+        public TeamPlayerViewModel(TeamViewModel tvm, List<PlayerViewModel> lpvm)
         {
-            Team = tpvm;
+            Team = tvm;
             Players = lpvm;
         }
     }
