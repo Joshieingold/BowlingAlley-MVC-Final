@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProjectDbStarter.Models;
-using SQLitePCL;
 
 namespace ProjectDbStarter.Controllers
 {
@@ -19,36 +18,38 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Paid()
         {
-            // IDE0305.. Honestly I like the .toList() syntax better but okay
             List<Team> teams =
             [
-                // Organize the teams by their name,
-                // then filter it so its only people who have paid
-                .. db.Teams.OrderBy(e => e.TeamName).Where(t => t.RegistrationPaid == true),
+                .. db
+                    .Teams.OrderBy(d => d.TeamDivision)
+                    .ThenBy(t => t.TeamName)
+                    .Where(t => t.RegistrationPaid == true),
             ];
 
             return View(teams);
         }
 
-        // TODO: Shows a READ ONLY details for a team including players
+        // Shows a READ ONLY details for a team including players
         [HttpGet]
         public IActionResult Details(int id)
         {
             Team? entry = db.Teams.FirstOrDefault(e => e.TeamId == id);
-            List <Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+            List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
 
             if (entry == null)
             {
                 return NotFound();
-            }  
-            // dont need to check if players is empty because that would be an admin error and shouldnt happen.
-            TeamViewModel theTeam = new TeamViewModel(entry);
-            List<PlayerViewModel> thePlayers = new();
+            }
+            // dont need to check if players is empty
+            // because that would be an admin error and shouldnt happen.
+            TeamViewModel theTeam = new(entry);
+            List<PlayerViewModel> thePlayers = [];
             foreach (Player p in players)
             {
-                thePlayers.Add(new PlayerViewModel(p));
+                PlayerViewModel pvm = new(p);
+                thePlayers.Add(pvm);
             }
-            TeamPlayerViewModel tpvm = new (theTeam, thePlayers);
+            TeamPlayerViewModel tpvm = new(theTeam, thePlayers);
 
             return View(tpvm);
         }
