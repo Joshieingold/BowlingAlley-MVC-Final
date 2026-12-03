@@ -14,7 +14,7 @@ namespace ProjectDbStarter.Controllers
         [Authorize(Policy = "AdminOnly")]
         public IActionResult Index(string? division, bool? paid)
         {
-            List<Team> teams = db.Teams.OrderBy(e => e.TeamName).ToList();
+            List<Team> teams = [.. db.Teams.OrderBy(e => e.TeamName)];
             // If division is provided filter by it.
             if (!string.IsNullOrEmpty(division))
             {
@@ -39,7 +39,7 @@ namespace ProjectDbStarter.Controllers
                 List<Team> filteredTeams = [.. teams.Where(t => t.RegistrationPaid == paid.Value)];
                 teams = filteredTeams;
             }
-            return View(teams);
+            return View(teams.OrderBy(t => t.TeamDivision));
         }
     }
 }
