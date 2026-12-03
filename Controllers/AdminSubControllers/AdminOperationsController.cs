@@ -32,11 +32,46 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         return View();
     }
 
-    // TODO: Shows overall registration summary
+    // No idea if there's a better way to do this.
+
     [HttpGet]
     public IActionResult Summary()
     {
-        return View();
+        List<Team> teams = db.Teams.ToList();
+        List<SummaryRow> rows = new List<SummaryRow>();
+        foreach (Team team in teams)
+        {
+            SummaryRow row = new SummaryRow
+            {
+                TeamId = team.TeamId,
+                TeamName = team.TeamName,
+                TeamDivision = team.TeamDivision,
+                RegistrationPaid = team.RegistrationPaid,
+                PaymentDate = team.PaymentDate
+            };
+            rows.Add(row);
+        }
+
+        int totalTeams = teams.Count;
+        int paidTeams = teams.Count(t => t.RegistrationPaid);
+        int unpaidTeams = totalTeams - paidTeams;
+
+        DateTime? mostRecentPaymentDate = teams
+            .Where(t => t.RegistrationPaid && t.PaymentDate.HasValue)
+            .OrderByDescending(t => t.PaymentDate)
+            .Select(t => t.PaymentDate)
+            .FirstOrDefault();
+
+        SummaryViewModel vm = new SummaryViewModel
+        {
+            TotalTeams = totalTeams,
+            PaidTeams = paidTeams,
+            UnpaidTeams = unpaidTeams,
+            MostRecentPaymentDate = mostRecentPaymentDate,
+            Teams = rows
+        };
+
+        return View(vm);
     }
 
     // TODO: Shows registration summary grouped by division
