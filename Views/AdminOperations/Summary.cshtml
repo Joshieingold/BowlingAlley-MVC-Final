@@ -25,8 +25,7 @@
     <div class="card p-4 shadow">
         <h4>
             Last Payment:
-            @(Model.MostRecentPaymentDate.HasValue ?
-                                                            Model.MostRecentPaymentDate.Value.ToShortDateString() : "N/A")
+            @(Model.MostRecentPaymentDate.HasValue ? Model.MostRecentPaymentDate.Value.ToShortDateString() : "N/A")
         </h4>
     </div>
 </div>
