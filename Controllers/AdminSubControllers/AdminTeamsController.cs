@@ -5,48 +5,108 @@ using ProjectDbStarter.Models;
 
 [Route("Admin/Teams/[action]")]
 [Authorize(Policy = "AdminOnly")]
-// Once again this is the new way to do Dependency Injection
 public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
 {
-    // TODO: Shows The TeamEditVm
     [HttpGet]
     public IActionResult CreateTeam()
     {
-        return View();
+        return View(new TeamViewModel());
     }
 
-    // TODO: Add The TeamEditVm as a Team Obj to Db if meets requirements
     [HttpPost]
     public IActionResult CreateTeam(TeamViewModel vm)
     {
-        return View();
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+        try
+        {
+            Team NewTeam = new(vm);
+            db.Add(NewTeam);
+            db.SaveChanges();
+            return RedirectToAction("Index", "Team");
+        }
+        catch
+        {
+            ModelState.AddModelError("", "Cannot create this team!");
+            return View(vm);
+        }
     }
 
-    // TODO: Get the Team from id and show it in the view
+    // Get the Team from id and show it in the view
     [HttpGet]
     public IActionResult EditTeam(int id)
     {
-        return View();
+        Team? foundTeam = db.Teams.FirstOrDefault(t => t.TeamId == id);
+        // Shouldnt be null
+        if (foundTeam == null)
+        {
+            return NotFound($"Team with ID: {id} Not Found");
+        }
+        TeamViewModel tvo = new(foundTeam);
+        return View(tvo);
     }
 
-    // TODO: Update the Team from The ViewModel in the db
+    // Update the Team from The ViewModel in the db
     [HttpPost]
     public IActionResult EditTeam(TeamViewModel vm)
     {
-        return View();
+        // Needs to be valid to submit
+        if (!ModelState.IsValid)
+        {
+            return EditTeam(vm.TeamId);
+        }
+        try
+        {
+            Team t = new Team(vm);
+            db.Teams.Update(t);
+            db.SaveChanges();
+            return View();
+        }
+        catch (Exception ex)
+        {
+            return View();
+        }
     }
 
-    // TODO: Populates the delete page with view model populated with team data
     [HttpGet]
     public IActionResult DeleteTeam(int id)
     {
-        return View();
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+
+        TeamViewModel tvm = new(team);
+        List<PlayerViewModel> pvm = [];
+        foreach (Player p in players)
+        {
+            pvm.Add(new(p));
+        }
+        TeamPlayerViewModel tpvm = new(tvm, pvm);
+
+        return View(tpvm);
     }
 
-    // TODO: Deletes the team in the database on confirmation
     [HttpPost, ActionName("DeleteTeam")]
     public IActionResult DeleteTeamConfirm(int id)
     {
-        return View();
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if (team == null)
+        {
+            return NotFound();
+        }
+
+        List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+        db.Players.RemoveRange(players);
+        db.Teams.Remove(team);
+        db.SaveChanges();
+
+        TempData["Success"] = $"Team {team.TeamName} was deleted.";
+        return RedirectToAction("Index", "Admin");
     }
 }

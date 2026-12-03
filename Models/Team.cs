@@ -13,5 +13,14 @@ namespace ProjectDbStarter.Models
         public DateTime? PaymentDate { get; set; }
 
         public Team() { }
+
+    public Team(TeamViewModel vm)
+        {
+            TeamId = vm.TeamId;
+            TeamName = vm.TeamName;
+            TeamDivision = vm.TeamDivision;
+            RegistrationPaid = vm.RegistrationPaid;
+            PaymentDate = vm.PaymentDate;
+        }
     }
 }

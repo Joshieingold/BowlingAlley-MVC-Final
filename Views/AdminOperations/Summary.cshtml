@@ -1,1 +1,33 @@
-<h2>Summary</h2>
+@using ProjectDbStarter.Models
+@model SummaryViewModel
+
+@{
+    ViewData["Title"] = "Summary";
+}
+<div class="d-flex justify-content-between align-items-center mb-4 gap-2">
+    <h2>Summary</h2>
+    <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Back to Admin</a>
+</div>
+
+<div class="container d-flex flex-row justify-content-between">
+    <div class="card p-4 shadow">
+        <h4>Total Teams: @Model.TotalTeams</h4>
+        <p>Max Revenue: @Model.DetermineMoney(Model.TotalTeams)</p>
+    </div>
+    <div class="card p-4 shadow">
+        <h4>Paid Teams: @Model.PaidTeams</h4>
+        <p>Current Revenue: @Model.DetermineMoney(Model.PaidTeams)</p>
+    </div>
+    <div class="card p-4 shadow">
+        <h4>Unpaid Teams: @Model.UnpaidTeams</h4>
+        <p>Potential Revenue: @Model.DetermineMoney(Model.UnpaidTeams)</p>
+    </div>
+    <div class="card p-4 shadow">
+        <h4>
+            Last Payment:
+            @(Model.MostRecentPaymentDate.HasValue ? Model.MostRecentPaymentDate.Value.ToShortDateString() : "N/A")
+        </h4>
+    </div>
+</div>
+
+
