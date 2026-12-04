@@ -6,7 +6,7 @@ namespace ProjectDbStarter.Models
         public int TeamId { get; set; }
         public string PlayerName { get; set; }
         public string City { get; set; }
-        public string Province { get; set; } = "NB";
+        public string Province { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
 
@@ -25,5 +25,3 @@ namespace ProjectDbStarter.Models
     }
 }
 
-// VERY sorry for tweaking Player. I just kept getting an error when trying to make a new player
-// and realized it was because it was looking for the Province field. As always, feel free to change!

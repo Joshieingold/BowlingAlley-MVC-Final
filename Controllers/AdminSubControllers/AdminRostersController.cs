@@ -10,64 +10,14 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
     [HttpGet]
     public IActionResult ManagePlayers(int? teamId)
     {
-        if (!teamId.HasValue)
+        // Showing a Specific Team / Players
+        if (teamId != null)
         {
-            List<Team> allTeams = db.Teams
-                .OrderBy(t => t.TeamId)
-                .ToList();
-
-            List<Player> allPlayers = db.Players
-                .OrderBy(p => p.PlayerId)
-                .ToList();
-
-            List<TeamViewModel> teamVms = new List<TeamViewModel>();
-            Dictionary<int, List<PlayerViewModel>> playersByTeam = new Dictionary<int, List<PlayerViewModel>>();
-
-            foreach (Team teamItem in allTeams)
-            {
-                TeamViewModel teamVm = new TeamViewModel(teamItem);
-                teamVms.Add(teamVm);
-                playersByTeam[teamItem.TeamId] = new List<PlayerViewModel>();
-            }
-
-            foreach (Player playerItem in allPlayers)
-            {
-                if (playersByTeam.ContainsKey(playerItem.TeamId))
-                {
-                    PlayerViewModel playerVm = new PlayerViewModel(playerItem);
-                    playersByTeam[playerItem.TeamId].Add(playerVm);
-                }
-            }
-
-            ViewBag.ShowAllTeams = true;
-            ViewBag.PlayersByTeam = playersByTeam;
-            return View(teamVms);
+            List<TeamPlayerViewModel> rView = ManagePlayers_GetSingleTeam(teamId);
+            return View(rView);
         }
 
-        int selectedTeamId = teamId.Value;
-        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == selectedTeamId);
-        if (team == null)
-        {
-            return NotFound();
-        }
-
-        List<Player> teamPlayers = db.Players
-            .Where(p => p.TeamId == selectedTeamId)
-            .OrderBy(p => p.PlayerId)
-            .ToList();
-
-        List<PlayerViewModel> playerVms = new List<PlayerViewModel>();
-        foreach (Player player in teamPlayers)
-        {
-            PlayerViewModel vmItem = new PlayerViewModel(player);
-            playerVms.Add(vmItem);
-        }
-
-        ViewBag.ShowAllTeams = false;
-        ViewBag.TeamId = team.TeamId;
-        ViewBag.TeamName = team.TeamName;
-
-        return View(playerVms);
+        return View(ManagePlayers_GetAllTeams());
     }
 
     [HttpGet]
@@ -79,10 +29,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             return NotFound();
         }
 
-        PlayerViewModel vm = new PlayerViewModel
-        {
-            TeamId = team.TeamId
-        };
+        PlayerViewModel vm = new PlayerViewModel { TeamId = team.TeamId };
 
         return View(vm);
     }
@@ -109,7 +56,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             City = vm.City.Trim(),
             Province = "NB",
             Email = vm.Email.Trim(),
-            Phone = vm.Phone.Trim()
+            Phone = vm.Phone.Trim(),
         };
 
         db.Players.Add(newPlayer);
@@ -181,4 +128,65 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         TempData["Success"] = $"Removed player \"{playerName}\".";
         return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = teamId });
     }
+
+    /////////////
+    // Helpers //
+    /////////////
+
+    // Will give a List of team player view models with just one item.
+    private List<TeamPlayerViewModel> ManagePlayers_GetSingleTeam(int? teamId)
+    {
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == teamId);
+        // Team Cannot be null
+        if (team == null)
+            throw new FileNotFoundException();
+        List<Player> teamPlayers =
+        [
+            .. db.Players.Where(p => p.TeamId == teamId).OrderBy(p => p.PlayerName),
+        ];
+
+        // Create the view Models
+        List<PlayerViewModel> playerVms = [];
+        foreach (Player player in teamPlayers)
+        {
+            PlayerViewModel pViewModel = new(player);
+            playerVms.Add(pViewModel);
+        }
+        TeamViewModel tViewModel = new(team);
+
+        // Return the final object with just one item in it;
+        List<TeamPlayerViewModel> tpViewModel = [];
+        TeamPlayerViewModel tpvm = new(tViewModel, playerVms);
+        tpViewModel.Add(tpvm);
+        return tpViewModel;
+    }
+
+    // Default to showing all Teams / Players
+    private List<TeamPlayerViewModel> ManagePlayers_GetAllTeams()
+    {
+        List<Team> allTeams = [.. db.Teams.OrderBy(t => t.TeamId)];
+        List<Player> allPlayers = [.. db.Players.OrderBy(p => p.PlayerId)];
+        List<TeamPlayerViewModel> finalModel = [];
+
+        foreach (Team t in allTeams)
+        {
+            // We just get the player for each team
+            List<Player> currentTeamsPlayers =
+            [
+                .. db.Players.Where(p => p.TeamId == t.TeamId).OrderBy(p => p.PlayerName),
+            ];
+            // Get everything as models.
+            TeamViewModel teamModel = new(t);
+            List<PlayerViewModel> playerViewModels = [];
+            foreach (Player p in currentTeamsPlayers)
+            {
+                playerViewModels.Add(new(p));
+            }
+            // Add to the return list
+            TeamPlayerViewModel currentModel = new(teamModel, playerViewModels);
+            finalModel.Add(currentModel);
+        }
+        return finalModel;
+    }
 }
+

@@ -32,7 +32,6 @@ namespace ProjectDbStarter.Models
         {
             PlayerId = p.PlayerId;
             TeamId = p.TeamId;
-            //I *think* TeamId = PlayerId was a mistake? Undo if I'm wrong            
             PlayerName = p.PlayerName;
             City = p.City;
             Province = p.Province;
@@ -45,3 +44,4 @@ namespace ProjectDbStarter.Models
 }
 
 // See Player.cs for why I suddenly tweaked this
+
