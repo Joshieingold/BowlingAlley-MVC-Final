@@ -10,22 +10,27 @@
         <div class="d-flex gap-2 mb-3">
             @if (Model.Count == 1)
             {
-                <a class="btn btn-secondary" href="/Admin/Rosters/ManagePlayers">All Teams</a>
+                <a class="btn btn-primary" asp-action="ManagePlayers" asp-controller="AdminRosters">All Teams</a>
             }
-            <a class="btn btn-secondary ms-auto" href="/Admin">Back to Admin</a>
+            <a class="btn btn-primary ms-auto" asp-action="Index" asp-controller="Admin">Back to Admin</a>
         </div>
     </div>
     @foreach (TeamPlayerViewModel teamCollection in Model)
     {
         <div>
-            <div class="d-flex align-items-center justify-content-between bg-primary p-2 text-white">
+            <div class="d-flex align-items-center justify-content-between bg-secondary p-2 text-white">
                 <div class="px-3 py-1">
                     <p class="mb-0">Division: @teamCollection.Team.TeamDivision</p>
                 </div>
 
                 <h3 class="mb-0">@teamCollection.Team.TeamName</h3>
 
-                <a class="btn btn-primary shadow" href="/Admin/Rosters/AddPlayer?teamId=@teamCollection.Team.TeamId">Add Player</a>
+                <form method="post">
+                    <a asp-route-teamId="@teamCollection.Team.TeamId" class="btn btn-primary shadow" asp-controller="AdminRosters"
+                            asp-action="AddPlayer">
+                        Add Player
+                    </a>
+                </form>
             </div>
 
             <table class="table table-striped table-bordered align-middle">
