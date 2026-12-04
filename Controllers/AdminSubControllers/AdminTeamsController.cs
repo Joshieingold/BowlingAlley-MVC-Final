@@ -78,7 +78,6 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         {
             return NotFound();
         }
-
         List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
 
         TeamViewModel tvm = new(team);

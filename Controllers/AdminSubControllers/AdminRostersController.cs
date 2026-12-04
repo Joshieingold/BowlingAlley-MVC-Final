@@ -151,7 +151,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
     // Default to showing all Teams / Players
     private List<TeamPlayerViewModel> ManagePlayers_GetAllTeams()
     {
-        List<Team> allTeams = [.. db.Teams.OrderBy(t => t.TeamId)];
+        List<Team> allTeams = [.. db.Teams.OrderBy(t => t.TeamDivision).ThenBy(d => d.TeamName)];
         List<Player> allPlayers = [.. db.Players.OrderBy(p => p.PlayerId)];
         List<TeamPlayerViewModel> finalModel = [];
 
