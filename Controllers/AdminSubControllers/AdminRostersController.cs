@@ -38,30 +38,18 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
     [HttpPost]
     public IActionResult AddPlayer(PlayerViewModel vm)
     {
-        // The team id for the vm should remain so this is okay
         if (!ModelState.IsValid)
             return View(vm);
 
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == vm.TeamId);
         if (team == null)
-        {
             return NotFound();
-        }
 
-        Player newPlayer = new Player
-        {
-            TeamId = team.TeamId,
-            PlayerName = vm.PlayerName.Trim(),
-            City = vm.City.Trim(),
-            Province = "NB",
-            Email = vm.Email.Trim(),
-            Phone = vm.Phone.Trim(),
-        };
-
+        Player newPlayer = new(vm);
         db.Players.Add(newPlayer);
         db.SaveChanges();
-        TempData["Success"] = $"Added player \"{newPlayer.PlayerName}\" to {team.TeamName}.";
-        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = team.TeamId });
+
+        return ManagePlayers(vm.TeamId);
     }
 
     [HttpGet]
@@ -73,7 +61,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             return NotFound();
         }
 
-        PlayerViewModel vm = new PlayerViewModel(player);
+        PlayerViewModel vm = new(player);
 
         return View(vm);
     }
@@ -188,4 +176,3 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         return finalModel;
     }
 }
-
