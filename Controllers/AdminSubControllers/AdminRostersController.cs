@@ -8,16 +8,51 @@ using ProjectDbStarter.Models;
 public class AdminRostersController(BowlingDbContext db) : AdminController(db)
 {
     [HttpGet]
-    public IActionResult ManagePlayers(int teamId)
+    public IActionResult ManagePlayers(int? teamId)
     {
-        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == teamId);
+        if (!teamId.HasValue)
+        {
+            List<Team> allTeams = db.Teams
+                .OrderBy(t => t.TeamId)
+                .ToList();
+
+            List<Player> allPlayers = db.Players
+                .OrderBy(p => p.PlayerId)
+                .ToList();
+
+            List<TeamViewModel> teamVms = new List<TeamViewModel>();
+            Dictionary<int, List<PlayerViewModel>> playersByTeam = new Dictionary<int, List<PlayerViewModel>>();
+
+            foreach (Team teamItem in allTeams)
+            {
+                TeamViewModel teamVm = new TeamViewModel(teamItem);
+                teamVms.Add(teamVm);
+                playersByTeam[teamItem.TeamId] = new List<PlayerViewModel>();
+            }
+
+            foreach (Player playerItem in allPlayers)
+            {
+                if (playersByTeam.ContainsKey(playerItem.TeamId))
+                {
+                    PlayerViewModel playerVm = new PlayerViewModel(playerItem);
+                    playersByTeam[playerItem.TeamId].Add(playerVm);
+                }
+            }
+
+            ViewBag.ShowAllTeams = true;
+            ViewBag.PlayersByTeam = playersByTeam;
+            return View(teamVms);
+        }
+
+        int selectedTeamId = teamId.Value;
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == selectedTeamId);
         if (team == null)
         {
             return NotFound();
         }
 
         List<Player> teamPlayers = db.Players
-            .Where(p => p.TeamId == teamId)
+            .Where(p => p.TeamId == selectedTeamId)
             .OrderBy(p => p.PlayerId)
             .ToList();
 
@@ -28,6 +63,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             playerVms.Add(vmItem);
         }
 
+        ViewBag.ShowAllTeams = false;
         ViewBag.TeamId = team.TeamId;
         ViewBag.TeamName = team.TeamName;
 
@@ -71,6 +107,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             TeamId = team.TeamId,
             PlayerName = vm.PlayerName.Trim(),
             City = vm.City.Trim(),
+            Province = "NB",
             Email = vm.Email.Trim(),
             Phone = vm.Phone.Trim()
         };

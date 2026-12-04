@@ -17,6 +17,9 @@ namespace ProjectDbStarter.Models
         [Required(ErrorMessage = "Player provide city location.")]
         public string City { get; set; }
 
+        [Required(ErrorMessage = "Player provide province location.")]
+        public string Province { get; set; }
+
         [Required(ErrorMessage = "Player provide a valid Email Address.")]
         [EmailAddress]
         public string Email { get; set; }
@@ -28,9 +31,11 @@ namespace ProjectDbStarter.Models
         public PlayerViewModel(Player p)
         {
             PlayerId = p.PlayerId;
-            TeamId = p.PlayerId;
+            TeamId = p.TeamId;
+            //I *think* TeamId = PlayerId was a mistake? Undo if I'm wrong            
             PlayerName = p.PlayerName;
             City = p.City;
+            Province = p.Province;
             Email = p.Email;
             Phone = p.Phone;
         }
@@ -38,3 +43,5 @@ namespace ProjectDbStarter.Models
         public PlayerViewModel() { }
     }
 }
+
+// See Player.cs for why I suddenly tweaked this
