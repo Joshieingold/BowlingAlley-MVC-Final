@@ -29,7 +29,8 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             return NotFound();
         }
 
-        PlayerViewModel vm = new PlayerViewModel { TeamId = team.TeamId };
+        PlayerViewModel vm = new();
+        vm.TeamId = team.TeamId;
 
         return View(vm);
     }
@@ -37,16 +38,14 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
     [HttpPost]
     public IActionResult AddPlayer(PlayerViewModel vm)
     {
+        // The team id for the vm should remain so this is okay
+        if (!ModelState.IsValid)
+            return View(vm);
+
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == vm.TeamId);
         if (team == null)
         {
             return NotFound();
-        }
-
-        if (!ModelState.IsValid)
-        {
-            vm.TeamId = team.TeamId;
-            return View(vm);
         }
 
         Player newPlayer = new Player
