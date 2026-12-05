@@ -69,6 +69,11 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
     [HttpPost]
     public IActionResult EditPlayer(PlayerViewModel vm)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+
         Player? player = db.Players.FirstOrDefault(p => p.PlayerId == vm.PlayerId);
         if (player == null)
         {
@@ -79,12 +84,6 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         if (team == null)
         {
             return NotFound();
-        }
-
-        if (!ModelState.IsValid)
-        {
-            vm.TeamId = player.TeamId;
-            return View(vm);
         }
 
         player.PlayerName = vm.PlayerName.Trim();
