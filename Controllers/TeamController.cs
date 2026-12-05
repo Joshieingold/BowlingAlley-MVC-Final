@@ -60,7 +60,7 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            TeamPlayerViewModel tpvm = new TeamPlayerViewModel();
+            TeamPlayerViewModel tpvm = new();
             tpvm.Players.Add(new PlayerViewModel());
             return View(tpvm);
         }
@@ -69,10 +69,7 @@ namespace ProjectDbStarter.Controllers
         [HttpPost]
         public IActionResult Register(TeamPlayerViewModel tpvm, string? action)
         {
-            if (tpvm.Players == null)
-            {
-                tpvm.Players = new List<PlayerViewModel>();
-            }
+            tpvm.Players ??= [];
 
             if (action == "addPlayer" && tpvm.Players.Count < 4)
             {
@@ -86,7 +83,7 @@ namespace ProjectDbStarter.Controllers
                 return View(tpvm);
             }
 
-           //if (action == "register") {
+            //if (action == "register") {
             //db.Add(tpvm);
             //db.SaveChanges();
             //}
