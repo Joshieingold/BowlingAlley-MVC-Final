@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Cryptography;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ProjectDbStarter.Models;
 
 namespace ProjectDbStarter.Controllers
@@ -58,14 +60,37 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            return View();
+            TeamPlayerViewModel tpvm = new TeamPlayerViewModel();
+            tpvm.Players.Add(new PlayerViewModel());
+            return View(tpvm);
         }
 
         // TODO: Adds the team in the db if it meets criteria
         [HttpPost]
-        public IActionResult Register(TeamViewModel vm)
+        public IActionResult Register(TeamPlayerViewModel tpvm, string? action)
         {
-            return View();
+            if (tpvm.Players == null)
+            {
+                tpvm.Players = new List<PlayerViewModel>();
+            }
+
+            if (action == "addPlayer" && tpvm.Players.Count < 4)
+            {
+                tpvm.Players.Add(new PlayerViewModel());
+                ModelState.Clear();
+                return View(tpvm);
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(tpvm);
+            }
+
+           //if (action == "register") {
+            //db.Add(tpvm);
+            //db.SaveChanges();
+            //}
+            return RedirectToAction("Index", "Home");
         }
     }
 }

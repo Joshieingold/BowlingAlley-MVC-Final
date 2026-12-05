@@ -1,1 +1,31 @@
-<h2>Register</h2>
+@model TeamPlayerViewModel
+
+<h2>Register Your Team!</h2>
+
+<form asp-action="Register" method="POST">
+    <div class="tName">
+        <label for="TeamName">Your Team Name:</label>
+        <input asp-for="Team.TeamName" />
+        <span asp-validation-for="Team.TeamName" class="test-danger"></span>
+    </div>
+
+    <div class="players-container">
+        @{
+            int playerCount = Model.Players.Count;
+            int max = 4;
+        }
+        @for (int i = 0; i < playerCount; i++)
+        {
+            <div class="tPlayers">
+                <label asp-for="Players[i].PlayerName">Player @(i + 1):</label>
+                <input asp-for="Players[i].PlayerName" />
+                <span asp-validation-for="Players[i].PlayerName" class="test-danger"></span>
+            </div>
+        }
+        @if (playerCount < max)
+        {
+            <button type="submit" name="action" value="addPlayer">Add another player</button>
+        }
+    </div>
+    <button type="submit" name="action" value="register">Register Team</button>
+</form>
