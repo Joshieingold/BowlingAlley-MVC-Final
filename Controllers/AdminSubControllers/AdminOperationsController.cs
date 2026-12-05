@@ -37,7 +37,7 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         List<Team> teams = [.. db.Teams];
         List<Player> players = [.. db.Players];
 
-        return View(teams);
+        return View(new SummaryViewModel(teams, players));
     }
 
     // Shows registration summary grouped by division

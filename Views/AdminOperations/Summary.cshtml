@@ -1,8 +1,7 @@
-@model List<Team>
+@model SummaryViewModel;
 
 @{
     ViewData["Title"] = "Summary";
-    int totalTeams = @Model.Count;
 }
 <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
     <h2>Summary</h2>
@@ -19,35 +18,35 @@
     <tbody>
         <tr>
             <td>Total Teams</td>
-            <td>@totalTeams</td>
+            <td>@Model.TotalTeams</td>
         </tr>
         <tr>
             <td>Teams with Four Players</td>
-            <td>teamsWithFourPlayers</td>
+            <td>@Model.TeamsWithFourPlayers</td>
         </tr>
         <tr>
             <td>Teams with Fewer than Four Players</td>
-            <td>@teamsLtFourPlayers</td>
+            <td>@Model.TeamsLTFourPlayers</td>
         </tr>
         <tr>
             <td>Paid Teams</td>
-            <td>@paidTeams</td>
+            <td>@Model.PaidTeams</td>
         </tr>
         <tr>
             <td>Unpaid Teams</td>
-            <td>@unpaidTeams</td>
+            <td>@Model.UnpaidTeams</td>
         </tr>
         <tr>
             <td>Team spaces Remaining</td>
-            <td>@spacesRemaining</td>
+            <td>@Model.TeamSpacesRemaining</td>
         </tr>
         <tr>
             <td>Total Players</td>
-            <td>@totalPlayers</td>
+            <td>@Model.TotalPlayers</td>
         </tr>
         <tr>
             <td>Total registration fees collected</td>
-            <td>@totalFeesCollected</td>
+            <td>@Model.RegistrationFeesCollected</td>
         </tr>
     </tbody>
 </table>
