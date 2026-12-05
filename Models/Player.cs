@@ -6,6 +6,7 @@ namespace ProjectDbStarter.Models
         public int TeamId { get; set; }
         public string PlayerName { get; set; }
         public string City { get; set; }
+        public string Province { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
 
@@ -17,8 +18,10 @@ namespace ProjectDbStarter.Models
             TeamId = vm.TeamId;
             PlayerName = vm.PlayerName;
             City = vm.City;
+            Province = vm.Province;
             Email = vm.Email;
             Phone = vm.Phone;
         }
     }
 }
+

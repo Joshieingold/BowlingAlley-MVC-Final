@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.SignalR;
-using ProjectDbStarter.Models;
-
 namespace ProjectDbStarter.Models
 {
     public class TeamPlayerViewModel
