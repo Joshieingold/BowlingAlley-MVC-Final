@@ -49,7 +49,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         db.Players.Add(newPlayer);
         db.SaveChanges();
 
-        return ManagePlayers(vm.TeamId);
+        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = vm.TeamId });
     }
 
     [HttpGet]
@@ -113,7 +113,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         db.SaveChanges();
 
         TempData["Success"] = $"Removed player \"{playerName}\".";
-        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = teamId });
+        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId });
     }
 
     /////////////
