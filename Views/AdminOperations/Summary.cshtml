@@ -1,33 +1,53 @@
-@using ProjectDbStarter.Models
-@model SummaryViewModel
+@model List<Team>
 
 @{
     ViewData["Title"] = "Summary";
+    int totalTeams = @Model.Count;
 }
 <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
     <h2>Summary</h2>
     <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Back to Admin</a>
 </div>
 
-<div class="container d-flex flex-row justify-content-between">
-    <div class="card p-4 shadow">
-        <h4>Total Teams: @Model.TotalTeams</h4>
-        <p>Max Revenue: @Model.DetermineMoney(Model.TotalTeams)</p>
-    </div>
-    <div class="card p-4 shadow">
-        <h4>Paid Teams: @Model.PaidTeams</h4>
-        <p>Current Revenue: @Model.DetermineMoney(Model.PaidTeams)</p>
-    </div>
-    <div class="card p-4 shadow">
-        <h4>Unpaid Teams: @Model.UnpaidTeams</h4>
-        <p>Potential Revenue: @Model.DetermineMoney(Model.UnpaidTeams)</p>
-    </div>
-    <div class="card p-4 shadow">
-        <h4>
-            Last Payment:
-            @(Model.MostRecentPaymentDate.HasValue ? Model.MostRecentPaymentDate.Value.ToShortDateString() : "N/A")
-        </h4>
-    </div>
-</div>
-
-
+<table>
+    <thead>
+        <tr>
+            <th>Statistic</th>
+            <th>Result</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Total Teams</td>
+            <td>@totalTeams</td>
+        </tr>
+        <tr>
+            <td>Teams with Four Players</td>
+            <td>teamsWithFourPlayers</td>
+        </tr>
+        <tr>
+            <td>Teams with Fewer than Four Players</td>
+            <td>@teamsLtFourPlayers</td>
+        </tr>
+        <tr>
+            <td>Paid Teams</td>
+            <td>@paidTeams</td>
+        </tr>
+        <tr>
+            <td>Unpaid Teams</td>
+            <td>@unpaidTeams</td>
+        </tr>
+        <tr>
+            <td>Team spaces Remaining</td>
+            <td>@spacesRemaining</td>
+        </tr>
+        <tr>
+            <td>Total Players</td>
+            <td>@totalPlayers</td>
+        </tr>
+        <tr>
+            <td>Total registration fees collected</td>
+            <td>@totalFeesCollected</td>
+        </tr>
+    </tbody>
+</table>

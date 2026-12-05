@@ -26,7 +26,7 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
 
     // TODO: Change a teams status to paid or not paid
     [HttpPost]
-    public IActionResult UpdatePaid(int id)
+    public IActionResult UpdatePaid(int teamId)
     {
         return View();
     }
@@ -34,32 +34,17 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
     [HttpGet]
     public IActionResult Summary()
     {
-        List<Team> teams = [.. db.Teams.ToList()];
-        int totalTeams = teams.Count;
-        int paidTeams = teams.Count(t => t.RegistrationPaid);
-        int unpaidTeams = totalTeams - paidTeams;
+        List<Team> teams = [.. db.Teams];
+        List<Player> players = [.. db.Players];
 
-        DateTime? mostRecentPaymentDate = teams
-            .Where(t => t.RegistrationPaid && t.PaymentDate.HasValue)
-            .OrderByDescending(t => t.PaymentDate)
-            .Select(t => t.PaymentDate)
-            .FirstOrDefault();
-
-        SummaryViewModel vm = new()
-        {
-            TotalTeams = totalTeams,
-            PaidTeams = paidTeams,
-            UnpaidTeams = unpaidTeams,
-            MostRecentPaymentDate = mostRecentPaymentDate,
-        };
-
-        return View(vm);
+        return View(teams);
     }
 
-    // TODO: Shows registration summary grouped by division
+    // Shows registration summary grouped by division
     [HttpGet]
     public IActionResult DivisionSummary()
     {
-        return View();
+        List<Team> teams = [.. db.Teams];
+        return View(teams);
     }
 }

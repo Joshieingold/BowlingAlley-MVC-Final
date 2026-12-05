@@ -1,17 +1,30 @@
 namespace ProjectDbStarter.Models
 {
+    // Class will generate all the values needed and have them accessable.
     public class SummaryViewModel
     {
-        private const double COST_TO_REGISTER = 200;
+        // This should probably be stored in a const to be changed later easily
+        private const double REGISTRATION_FEE = 200;
 
-        public int TotalTeams { get; set; }
-        public int PaidTeams { get; set; }
-        public int UnpaidTeams { get; set; }
-        public DateTime? MostRecentPaymentDate { get; set; }
+        public int TotalTeams { get; private set; }
+        public int TeamsWithFourPlayers { get; private set; }
+        public int TeamsLTFourPlayers { get; private set; }
+        public int PaidTeams { get; private set; }
+        public int UnpaidTeams { get; private set; }
+        public int TeamSpacesRemaining { get; private set; }
+        public int TotalPlayers { get; private set; }
+        public double RegistrationFeesCollected { get; private set; }
 
-        public string DetermineMoney(int numEntries)
+        public SummaryViewModel(List<Team> allTeams, List<Player> allPlayers)
         {
-            return $"{COST_TO_REGISTER * numEntries:C}";
+            TotalTeams = allTeams.Count();
+            TeamsWithFourPlayers = 1;
+            TeamsLTFourPlayers = TotalTeams - TeamsWithFourPlayers;
+            PaidTeams = allTeams.Count(p => p.RegistrationPaid == true);
+            UnpaidTeams = TotalTeams - PaidTeams;
+            TeamSpacesRemaining = 50;
+            TotalPlayers = allPlayers.Count();
+            RegistrationFeesCollected = PaidTeams * REGISTRATION_FEE;
         }
     }
 }
