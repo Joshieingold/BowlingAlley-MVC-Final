@@ -49,9 +49,11 @@
         </tbody>
     </table>
 
-    <form asp-controller="AdminTeams" asp-action="DeleteTeam" method="post">
-        <input type="hidden" name="id" value="@Model.Team.TeamId" />
-        <button type="submit" class="btn btn-danger">Confirm Delete</button>
-    </form>
-    <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    <div class="d-flex gap-3 flex-row">
+        <form asp-controller="AdminTeams" asp-action="DeleteTeam" method="post">
+            <input type="hidden" name="id" value="@Model.Team.TeamId" />
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        </form>
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
 </div>
