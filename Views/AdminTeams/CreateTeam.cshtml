@@ -1,6 +1,6 @@
 @model TeamViewModel
 
-<div>
+<div class="container">
     <div class="text-danger" asp-validation-summary="All"></div>
 
     <form method="POST" class="d-flex flex-column gap-3">
@@ -9,7 +9,7 @@
             <input asp-for="TeamName" class="form-control" />
             <span asp-validation-for="TeamName" class="text-danger"></span>
 
-            <label asp-for="TeamDivision" class="form-label"></label>
+            <label asp-for="TeamDivision" class="form-label">Team Division</label>
             <select asp-for="TeamDivision" class="form-select">
                 @foreach (var d in Enum.GetValues<Division>())
                 {
