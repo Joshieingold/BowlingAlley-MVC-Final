@@ -1,21 +1,24 @@
 ﻿@{
-ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home Page";
 }
 
-<div class="container-fluid">
-    <h1 class="text-center mt-5">Saint John Bowling Association Tournament</h1>
-    <div class="m-4 d-flex justify-content-center align-items-center flex-column">
-        <span class="text-center mb-4">
-            <p class="d-inline">Welcome to the Saint John Bowling Association Tournament registration portal. Teams register with four
-            players and </p>
-            <p class="text-decoration-underline d-inline">must pay a fee to be fully registered.</p>
-        </span>
-        <a asp-controller="Team" asp-action="Index" class="btn btn-primary me-2">View Teams</a>
-    </div>
-
-    <div class="mb-5 container d-flex flex-column justify-content-center align-items-center">
-        <p class="fw-bold">Group 8</p>
-        <p>Erika, Josh, Sarah</p>
+<div class="container col-xxl-8 px-4 py-5">
+    <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+        <div class="col-10 col-sm-8 col-lg-6">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6pr6Sq4WhNItBAqCKWTC9sFqTaSY5yXaB663PxFZq4B4BZNSDD1JbILo&s=10"
+                 class="d-block mx-lg-auto img-fluid shadow" alt="Bootstrap Themes" width="700" height="700" loading="lazy">
+        </div>
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-bold lh-1 mb-3">Saint John Bowling Association Tournament</h1>
+            <p class="lead">
+                    Welcome to the Saint John Bowling Association Tournament registration portal. Teams
+                    register with four
+                    players and must pay a fee to be fully registered
+            </p>
+            <p>Group 8: Erika, Josh, Sarah</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                <a type="button" class="btn btn-primary btn-lg px-4 me-md-2" asp-controller="Team" asp-action="Index">Details</a>
+            </div>
+        </div>
     </div>
 </div>
-
