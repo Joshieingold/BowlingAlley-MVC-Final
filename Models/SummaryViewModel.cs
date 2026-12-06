@@ -5,7 +5,6 @@ namespace ProjectDbStarter.Models
     {
         // This should probably be stored in a const to be changed later easily
         private const double REGISTRATION_FEE = 200;
-        private const int MAX_TEAMS = 50;
         private const int MAX_PLAYERS = 4;
 
         public int TotalTeams { get; private set; }
@@ -13,30 +12,26 @@ namespace ProjectDbStarter.Models
         public int TeamsLTFourPlayers { get; private set; }
         public int PaidTeams { get; private set; }
         public int UnpaidTeams { get; private set; }
-        public int TeamSpacesRemaining { get; private set; }
+        public int TeamSpacesRemaining { get; private set; } = 0;
         public int TotalPlayers { get; private set; }
         public double RegistrationFeesCollected { get; private set; }
+        public Division? DataDivision { get; private set; }
 
         public SummaryViewModel(List<Team> allTeams, List<Player> allPlayers, Division? divison)
         {
             TotalTeams = allTeams.Count();
-            TeamsWithFourPlayers = allPlayers.GroupBy(p => p.TeamId).Count(g => g.Count() == 4);
-            TeamsLTFourPlayers = TotalTeams - TeamsWithFourPlayers;
+            TeamsWithFourPlayers = allPlayers
+                .GroupBy(p => p.TeamId)
+                .Count(g => g.Count() == MAX_PLAYERS);
+            TeamsLTFourPlayers = allPlayers
+                .GroupBy(p => p.TeamId)
+                .Count(g => g.Count() < MAX_PLAYERS);
             PaidTeams = allTeams.Count(p => p.RegistrationPaid == true);
             UnpaidTeams = TotalTeams - PaidTeams;
             TotalPlayers = allPlayers.Count();
             RegistrationFeesCollected = PaidTeams * REGISTRATION_FEE;
-
-            // Need to handle this specially so I can use it for the
-            // By Division page as well
-            if (divison == null)
-            {
-                TeamSpacesRemaining = GetSpacesRemaining(allTeams, allPlayers);
-            }
-            else
-            {
-                TeamSpacesRemaining = 0;
-            }
+            TeamSpacesRemaining = GetSpacesRemaining(allTeams, allPlayers);
+            DataDivision = divison;
         }
 
         private int GetSpacesRemaining(List<Team> teams, List<Player> players)

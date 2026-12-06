@@ -45,6 +45,16 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
     public IActionResult DivisionSummary()
     {
         List<Team> teams = [.. db.Teams];
-        return View(teams);
+        List<Player> players = [.. db.Players];
+        List<SummaryViewModel> models = [];
+        foreach (Division div in Enum.GetValues<Division>())
+        {
+            List<Team> filteredTeams = [.. teams.Where(d => d.TeamDivision == div)];
+            // Get the teams Ids so we can filter by them for players
+            List<int> teamIds = [.. filteredTeams.Select(t => t.TeamId)];
+            List<Player> filteredPlayers = [.. players.Where(p => teamIds.Contains(p.TeamId))];
+            models.Add(new SummaryViewModel(filteredTeams, filteredPlayers, div));
+        }
+        return View(models);
     }
 }
