@@ -2,57 +2,56 @@
 @model TeamPlayerViewModel
 
 <div class="container">
+    <h2>Delete Team</h2>
 
-<h2>Delete Team</h2>
+    <p>Are you sure you want to delete <strong>@Model.Team.TeamName</strong>?</p>
 
-<p>Are you sure you want to delete <strong>@Model.Team.TeamName</strong>?</p>
-
-<table class="table table-striped table-bordered align-middle">
-    <thead class="table-light">
-        <tr>
-            <th>Team Id</th>
-            <th>Team Name</th>
-            <th>Division</th>
-            <th>Registration Paid?</th>
-            <th>Payment Date</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>@Model.Team.TeamId</td>
-            <td>@Model.Team.TeamName</td>
-            <td>@Model.Team.TeamDivision</td>
-            <td>@(Model.Team.RegistrationPaid ? "Yes" : "No")</td>
-            <td>@Model.Team.PaymentDate</td>
-        </tr>
-    </tbody>
-</table>
-<h4>Players</h4>
-<table class="table table-striped table-bordered align-middle">
-    <thead>
-        <tr>
-            <th>Player Name</th>
-            <th>City</th>
-            <th>Email</th>
-            <th>Phone</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (PlayerViewModel player in Model.Players)
-        {
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-light">
             <tr>
-                <td>@player.PlayerName</td>
-                <td>@player.City</td>
-                <td>@player.Email</td>
-                <td>@player.Phone</td>
+                <th>Team Id</th>
+                <th>Team Name</th>
+                <th>Division</th>
+                <th>Registration Paid?</th>
+                <th>Payment Date</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.Team.TeamId</td>
+                <td>@Model.Team.TeamName</td>
+                <td>@Model.Team.TeamDivision</td>
+                <td>@(Model.Team.RegistrationPaid ? "Yes" : "No")</td>
+                <td>@Model.Team.PaymentDate</td>
+            </tr>
+        </tbody>
+    </table>
+    <h4>Players</h4>
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Player Name</th>
+                <th>City</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (PlayerViewModel player in Model.Players)
+            {
+                <tr>
+                    <td>@player.PlayerName</td>
+                    <td>@player.City</td>
+                    <td>@player.Email</td>
+                    <td>@player.Phone</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 
-<form asp-controller="AdminTeams" asp-action="DeleteTeam" method="post">
-    <input type="hidden" name="id" value="@Model.Team.TeamId" />
-    <button type="submit" class="btn btn-danger">Confirm Delete</button>
-</form>
-<a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    <form asp-controller="AdminTeams" asp-action="DeleteTeam" method="post">
+        <input type="hidden" name="id" value="@Model.Team.TeamId" />
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    </form>
+    <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
 </div>
