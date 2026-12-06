@@ -1,1 +1,57 @@
-<h2>Division Summary</h2>
+@model List<SummaryViewModel>;
+
+@{
+    ViewData["Title"] = "Division Summary";
+}
+<div class="d-flex justify-content-between align-items-center mb-4 gap-2">
+    <h2>Division Summary</h2>
+    <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Back to Admin</a>
+</div>
+
+@foreach (SummaryViewModel svm in @Model)
+{
+    <h2>@svm.DataDivision </h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Statistic</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Total Teams</td>
+                <td>@svm.TotalTeams</td>
+            </tr>
+            <tr>
+                <td>Teams with Four Players</td>
+                <td>@svm.TeamsWithFourPlayers</td>
+            </tr>
+            <tr>
+                <td>Teams with Fewer than Four Players</td>
+                <td>@svm.TeamsLTFourPlayers</td>
+            </tr>
+            <tr>
+                <td>Paid Teams</td>
+                <td>@svm.PaidTeams</td>
+            </tr>
+            <tr>
+                <td>Unpaid Teams</td>
+                <td>@svm.UnpaidTeams</td>
+            </tr>
+            <tr>
+                <td>Team spaces Remaining</td>
+                <td>@svm.TeamSpacesRemaining</td>
+            </tr>
+            <tr>
+                <td>Total Players</td>
+                <td>@svm.TotalPlayers</td>
+            </tr>
+            <tr>
+                <td>Total registration fees collected</td>
+                <td>@svm.RegistrationFeesCollected</td>
+            </tr>
+        </tbody>
+    </table>
+
+}

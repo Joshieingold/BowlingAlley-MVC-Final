@@ -1,5 +1,4 @@
-@using ProjectDbStarter.Models
-@model SummaryViewModel
+@model SummaryViewModel;
 
 @{
     ViewData["Title"] = "Summary";
@@ -9,25 +8,45 @@
     <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Back to Admin</a>
 </div>
 
-<div class="container d-flex flex-row justify-content-between">
-    <div class="card p-4 shadow">
-        <h4>Total Teams: @Model.TotalTeams</h4>
-        <p>Max Revenue: @Model.DetermineMoney(Model.TotalTeams)</p>
-    </div>
-    <div class="card p-4 shadow">
-        <h4>Paid Teams: @Model.PaidTeams</h4>
-        <p>Current Revenue: @Model.DetermineMoney(Model.PaidTeams)</p>
-    </div>
-    <div class="card p-4 shadow">
-        <h4>Unpaid Teams: @Model.UnpaidTeams</h4>
-        <p>Potential Revenue: @Model.DetermineMoney(Model.UnpaidTeams)</p>
-    </div>
-    <div class="card p-4 shadow">
-        <h4>
-            Last Payment:
-            @(Model.MostRecentPaymentDate.HasValue ? Model.MostRecentPaymentDate.Value.ToShortDateString() : "N/A")
-        </h4>
-    </div>
-</div>
-
-
+<table class="table">
+    <thead>
+        <tr>
+            <th>Statistic</th>
+            <th>Result</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Total Teams</td>
+            <td>@Model.TotalTeams</td>
+        </tr>
+        <tr>
+            <td>Teams with Four Players</td>
+            <td>@Model.TeamsWithFourPlayers</td>
+        </tr>
+        <tr>
+            <td>Teams with Fewer than Four Players</td>
+            <td>@Model.TeamsLTFourPlayers</td>
+        </tr>
+        <tr>
+            <td>Paid Teams</td>
+            <td>@Model.PaidTeams</td>
+        </tr>
+        <tr>
+            <td>Unpaid Teams</td>
+            <td>@Model.UnpaidTeams</td>
+        </tr>
+        <tr>
+            <td>Team spaces Remaining</td>
+            <td>@Model.TeamSpacesRemaining</td>
+        </tr>
+        <tr>
+            <td>Total Players</td>
+            <td>@Model.TotalPlayers</td>
+        </tr>
+        <tr>
+            <td>Total registration fees collected</td>
+            <td>@Model.RegistrationFeesCollected</td>
+        </tr>
+    </tbody>
+</table>

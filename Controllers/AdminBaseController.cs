@@ -43,4 +43,3 @@ namespace ProjectDbStarter.Controllers
         }
     }
 }
-// return View("~/Views/Admin/Index.cshtml");
