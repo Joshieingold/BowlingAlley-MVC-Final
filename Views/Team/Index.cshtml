@@ -1,6 +1,30 @@
 ﻿<div class="container">
-    <div>
-        <a asp-action="Paid">View Paid Teams</a>
-        <a asp-action="Register">Register to Play!</a>
+    <div class="d-flex justify-content-between gap-3">
+        <div class="card p-3 w-50 d-flex flex-column justify-content-between">
+            <div class="img-wrapper h-75 w-100">
+                <img class="img-fluid h-100 w-100"
+                     src="https://upload.wikimedia.org/wikipedia/commons/f/fd/US_Navy_090819-N-2259V-119_A_Sailor_releases_the_ball_down_the_lane_at_a_bowling_competition_during_the_2009_San_Diego_Surface_Line_Week.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" />
+            </div>
+            <div>
+                <h3 class="text-center">See the Competition!</h3>
+                <p class="text-center">
+                    Our tournament will be hosting the finest teams in the world! Come check out all the
+                    confirmed participants
+                </p>
+                <a asp-action="Paid" class="btn btn-primary w-100">View</a>
+            </div>
+        </div>
+        <div class="card p-3 w-50 d-flex flex-column justify-content-between">
+            <div class="img-wrapper h-75 w-100">
+                <img class="img-fluid h-100 w-100"
+                     src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYCLblv4PUSgV4LaH0YNYbuBFn86QN5wMcjxdYq53IdeB2i3esDPgQu5NA&s=10" />
+            </div>
+            <h3 class="text-center">Sign Up!</h3>
+            <p class="text-center">
+                Think you've got what it takes to beat the legends of the league? Sign up with your
+                team of 4 players!
+            </p>
+            <a class="btn btn-primary" asp-action="Register">Sign Up!</a>
+        </div>
     </div>
 </div>
