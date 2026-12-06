@@ -3,50 +3,52 @@
 @{
     ViewData["Title"] = "Summary";
 }
-<div class="d-flex justify-content-between align-items-center mb-4 gap-2">
-    <h2>Summary</h2>
-    <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Back to Admin</a>
-</div>
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
+        <h2>Summary</h2>
+        <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Back to Admin</a>
+    </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Statistic</th>
-            <th>Result</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Total Teams</td>
-            <td>@Model.TotalTeams</td>
-        </tr>
-        <tr>
-            <td>Teams with Four Players</td>
-            <td>@Model.TeamsWithFourPlayers</td>
-        </tr>
-        <tr>
-            <td>Teams with Fewer than Four Players</td>
-            <td>@Model.TeamsLTFourPlayers</td>
-        </tr>
-        <tr>
-            <td>Paid Teams</td>
-            <td>@Model.PaidTeams</td>
-        </tr>
-        <tr>
-            <td>Unpaid Teams</td>
-            <td>@Model.UnpaidTeams</td>
-        </tr>
-        <tr>
-            <td>Team spaces Remaining</td>
-            <td>@Model.TeamSpacesRemaining</td>
-        </tr>
-        <tr>
-            <td>Total Players</td>
-            <td>@Model.TotalPlayers</td>
-        </tr>
-        <tr>
-            <td>Total registration fees collected</td>
-            <td>@Model.RegistrationFeesCollected</td>
-        </tr>
-    </tbody>
-</table>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Statistic</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Total Teams</td>
+                <td>@Model.TotalTeams</td>
+            </tr>
+            <tr>
+                <td>Teams with Four Players</td>
+                <td>@Model.TeamsWithFourPlayers</td>
+            </tr>
+            <tr>
+                <td>Teams with Fewer than Four Players</td>
+                <td>@Model.TeamsLTFourPlayers</td>
+            </tr>
+            <tr>
+                <td>Paid Teams</td>
+                <td>@Model.PaidTeams</td>
+            </tr>
+            <tr>
+                <td>Unpaid Teams</td>
+                <td>@Model.UnpaidTeams</td>
+            </tr>
+            <tr>
+                <td>Team spaces Remaining</td>
+                <td>@Model.TeamSpacesRemaining</td>
+            </tr>
+            <tr>
+                <td>Total Players</td>
+                <td>@Model.TotalPlayers</td>
+            </tr>
+            <tr>
+                <td>Total registration fees collected</td>
+                <td>@Model.RegistrationFeesCollected.ToString("C")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

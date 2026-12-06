@@ -1,43 +1,45 @@
 @model TeamPlayerViewModel
 
-<h2>Team Details</h2>
-<div class="d-flex justify-content-between">
-    <div>
-        <label for="Name">Name</label>
-        <p>@Model.Team.TeamName</p>
+<div class="container">
+    <h2>Team Details</h2>
+    <div class="d-flex justify-content-between">
+        <div>
+            <label for="Name">Name</label>
+            <p>@Model.Team.TeamName</p>
+        </div>
+        <div>
+            <label for="Division">Division</label>
+            <p>@Model.Team.TeamDivision</p>
+        </div>
+        <div>
+            <label for="Registration">Registration Paid</label>
+            <p>@Model.Team.RegistrationPaid</p>
+        </div>
+        <div>
+            <label for="Payment">Payment Date</label>
+            <p>@(Model.Team.PaymentDate != null ? Model.Team.PaymentDate : "Unpaid")</p>
+        </div>
     </div>
-    <div>
-        <label for="Division">Division</label>
-        <p>@Model.Team.TeamDivision</p>
-    </div>
-    <div>
-        <label for="Registration">Registration Paid</label>
-        <p>@Model.Team.RegistrationPaid</p>
-    </div>
-    <div>
-        <label for="Payment">Payment Date</label>
-        <p>@(Model.Team.PaymentDate != null ? Model.Team.PaymentDate : "Unpaid")</p>
-    </div>
-</div>
 
-<table class="table table-striped table-bordered align-middle">
-    <thead>
-        <tr>
-            <th>Player Name</th>
-            <th>City</th>
-            <th>Email</th>
-            <th>Phone</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (PlayerViewModel player in Model.Players)
-        {
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
             <tr>
-                <td>@player.PlayerName</td>
-                <td>@player.City</td>
-                <td>@player.Email</td>
-                <td>@player.Phone</td>
+                <th>Player Name</th>
+                <th>City</th>
+                <th>Email</th>
+                <th>Phone</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (PlayerViewModel player in Model.Players)
+            {
+                <tr>
+                    <td>@player.PlayerName</td>
+                    <td>@player.City</td>
+                    <td>@player.Email</td>
+                    <td>@player.Phone</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

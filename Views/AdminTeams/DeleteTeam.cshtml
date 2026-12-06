@@ -1,6 +1,8 @@
 @using ProjectDbStarter.Models
 @model TeamPlayerViewModel
 
+<div class="container">
+
 <h2>Delete Team</h2>
 
 <p>Are you sure you want to delete <strong>@Model.Team.TeamName</strong>?</p>
@@ -53,3 +55,4 @@
     <button type="submit" class="btn btn-danger">Confirm Delete</button>
 </form>
 <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</div>
