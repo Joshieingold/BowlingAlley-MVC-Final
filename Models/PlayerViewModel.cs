@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 // All validation comes from the DB's field limitations
 namespace ProjectDbStarter.Models
 {
+    // ViewModel for a Player Form.
     public class PlayerViewModel
     {
-        // NOTE: Not sure if this is required or not but we will see later
         public int PlayerId { get; set; }
 
         [Required(ErrorMessage = "Player must be associated with a team.")]
@@ -21,11 +21,11 @@ namespace ProjectDbStarter.Models
         public string Province { get; set; }
 
         [Required(ErrorMessage = "Player provide a valid Email Address.")]
-        [EmailAddress]
+        [EmailAddress] // look at this cute little c# validation things
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Player provide a valid Phone Number.")]
-        [Phone]
+        [Phone] // look at this cute little c# validation things
         public string Phone { get; set; }
 
         public PlayerViewModel(Player p)
@@ -39,9 +39,7 @@ namespace ProjectDbStarter.Models
             Phone = p.Phone;
         }
 
+        // If all the fields are not instantiated there will be an error.
         public PlayerViewModel() { }
     }
 }
-
-// See Player.cs for why I suddenly tweaked this
-
