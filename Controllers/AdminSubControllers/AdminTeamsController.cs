@@ -25,10 +25,12 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             Team NewTeam = new(vm);
             db.Add(NewTeam);
             db.SaveChanges();
+            //TODO: QA-001 Use TempData
             return RedirectToAction("Index", "Admin");
         }
         catch
         {
+            //TODO: QA-004 Ensure Used
             ModelState.AddModelError("", "Cannot create this team!");
             return View(vm);
         }
@@ -42,6 +44,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         // Shouldnt be null
         if (foundTeam == null)
         {
+            //TODO: QA-002
             return NotFound($"Team with ID: {id} Not Found");
         }
         TeamViewModel tvo = new(foundTeam);
@@ -62,11 +65,14 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             Team t = new(vm);
             db.Teams.Update(t);
             db.SaveChanges();
+            //TODO: QA-001 Use TempData
             return RedirectToAction("Index", "Admin");
         }
         catch (Exception ex)
         {
-            return NotFound("An unexpected error occured");
+            //TODO: QA-004 Ensure Used
+            ModelState.AddModelError("", "Cannot create this team!");
+            return EditTeam(vm);
         }
     }
 
@@ -76,6 +82,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
+            //TODO: QA-002
             return NotFound();
         }
         List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
@@ -97,6 +104,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
+            //TODO: QA-002
             return NotFound();
         }
 
@@ -105,6 +113,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         db.Teams.Remove(team);
         db.SaveChanges();
 
+        //TODO: QA-001 Ensure used
         TempData["Success"] = $"Team {team.TeamName} was deleted.";
         return RedirectToAction("Index", "Admin");
     }
