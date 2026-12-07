@@ -7,33 +7,40 @@ using ProjectDbStarter.Models;
 [Route("Admin/Operations/[action]")]
 public class AdminOperationsController(BowlingDbContext db) : AdminController(db)
 {
+    // Will update a teams payment date and change their RegistrationPaid boolean to true.
     [HttpPost]
     public IActionResult MarkPaid(int id)
     {
+        // Find the team based on the passed in team
         var team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
+            // TODO: QA-002
             return NotFound();
         }
 
+        // Update the values
         team.RegistrationPaid = true;
         team.PaymentDate = DateTime.Today;
-        db.SaveChanges();
+        db.SaveChanges(); //NOTE: I wonder if this does as we hope
 
+        // Handle Redirect
         TempData["Success"] = $"Team \"{team.TeamName}\" has been marked as paid.";
         return RedirectToAction("Index", "Admin");
     }
 
+    // Shows a summary of statistics based on the Players and Teams in the DB
     [HttpGet]
     public IActionResult Summary()
     {
         List<Team> teams = [.. db.Teams];
         List<Player> players = [.. db.Players];
 
-        return View(new SummaryViewModel(teams, players, null));
+        // Work is handled in the SummaryViewModel
+        return View(new SummaryViewModel(teams, players, null)); // Null refers to the division which is all
     }
 
-    // Shows registration summary grouped by division
+    // Shows Registration Summary grouped by division
     [HttpGet]
     public IActionResult DivisionSummary()
     {
