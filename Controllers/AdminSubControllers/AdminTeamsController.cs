@@ -25,7 +25,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             Team NewTeam = new(vm);
             db.Add(NewTeam);
             db.SaveChanges();
-            return RedirectToAction("Index", "Team");
+            return RedirectToAction("Index", "Admin");
         }
         catch
         {
@@ -59,14 +59,14 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
-            Team t = new Team(vm);
+            Team t = new(vm);
             db.Teams.Update(t);
             db.SaveChanges();
-            return View();
+            return RedirectToAction("Index", "Admin");
         }
         catch (Exception ex)
         {
-            return View();
+            return NotFound("An unexpected error occured");
         }
     }
 

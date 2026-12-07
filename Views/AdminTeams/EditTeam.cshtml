@@ -5,8 +5,7 @@
     }
     else {
     <form method="post">
-        <label class="form-label"for="paidButton">Move to Paid?</label>
-        <button id="paidButton" class="btn btn-primary" type="submit">Yes</button>
+        <button id="paidButton" class="btn btn-primary" type="submit" asp-route-id="@Model.TeamId" asp-action="MarkPaid" asp-controller="AdminOperations">Mark as Paid</button>
     </form>
     }
     <form method="post">

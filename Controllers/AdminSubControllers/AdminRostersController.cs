@@ -49,7 +49,8 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         db.Players.Add(newPlayer);
         db.SaveChanges();
 
-        return ManagePlayers(vm.TeamId);
+        TempData["Success"] = $"Added player \"{newPlayer.PlayerName}\".";
+        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = vm.TeamId });
     }
 
     [HttpGet]

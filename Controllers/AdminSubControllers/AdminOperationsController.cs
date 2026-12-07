@@ -24,13 +24,6 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         return RedirectToAction("Index", "Admin");
     }
 
-    // TODO: Change a teams status to paid or not paid
-    [HttpPost]
-    public IActionResult UpdatePaid(int teamId)
-    {
-        return View();
-    }
-
     [HttpGet]
     public IActionResult Summary()
     {
