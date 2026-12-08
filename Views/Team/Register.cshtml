@@ -7,25 +7,52 @@
         <label for="TeamName">Your Team Name:</label>
         <input asp-for="Team.TeamName" />
         <span asp-validation-for="Team.TeamName" class="test-danger"></span>
+        <input asp-for="Team.TeamDivision" />
+        <span asp-validation-for="Team.TeamDivision" class="test-danger"></span>
     </div>
 
     <div class="players-container">
-        @{
-            int playerCount = Model.Players.Count;
-            int max = 4;
-        }
-        @for (int i = 0; i < playerCount; i++)
-        {
-            <div class="tPlayers">
-                <label asp-for="Players[i].PlayerName">Player @(i + 1):</label>
-                <input asp-for="Players[i].PlayerName" />
-                <span asp-validation-for="Players[i].PlayerName" class="test-danger"></span>
-            </div>
-        }
-        @if (playerCount < max)
-        {
-            <button type="submit" name="action" value="addPlayer">Add another player</button>
-        }
+        <table class="table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Player Name</th>
+                    <th>City</th>
+                    <th>Province</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!--TODO: change to const-->
+                @for (int i = 0; i < 4; i++)
+                {
+                    <tr>
+                        <td>Player @(i + 1):</td>
+                        <td>
+                            <input asp-for="@Model.Players[i].PlayerName" class="form-control" />
+                            <span asp-validation-for="@Model.Players[i].PlayerName" class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input asp-for="@Model.Players[i].City" class="form-control" />
+                            <span asp-validation-for="@Model.Players[i].City" class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input asp-for="@Model.Players[i].Province" class="form-control" />
+                            <span asp-validation-for="@Model.Players[i].Province" class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input asp-for="@Model.Players[i].Email" class="form-control" />
+                            <span asp-validation-for="@Model.Players[i].Email" class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input asp-for="@Model.Players[i].Phone" class="form-control" />
+                            <span asp-validation-for="@Model.Players[i].Phone" class="text-danger"></span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
     <button type="submit" name="action" value="register">Register Team</button>
 </form>

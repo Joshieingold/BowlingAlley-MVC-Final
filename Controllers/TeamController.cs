@@ -60,36 +60,24 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            TeamPlayerViewModel tpvm = new TeamPlayerViewModel();
-            tpvm.Players.Add(new PlayerViewModel());
+            TeamPlayerViewModel tpvm = new();
+            TeamViewModel tvm = new (); 
+            
+            //TODO: change to const
+            for(int i = 0; i < 4; i++)
+            {   
+                PlayerViewModel currentPlayer = new();
+                tpvm.Players.Add(currentPlayer);
+            }
+            tpvm.Team = tvm;
             return View(tpvm);
         }
 
         // TODO: Adds the team in the db if it meets criteria
         [HttpPost]
-        public IActionResult Register(TeamPlayerViewModel tpvm, string? action)
+        public IActionResult Register(TeamPlayerViewModel tpvm)
         {
-            if (tpvm.Players == null)
-            {
                 tpvm.Players = new List<PlayerViewModel>();
-            }
-
-            if (action == "addPlayer" && tpvm.Players.Count < 4)
-            {
-                tpvm.Players.Add(new PlayerViewModel());
-                ModelState.Clear();
-                return View(tpvm);
-            }
-
-            if (!ModelState.IsValid)
-            {
-                return View(tpvm);
-            }
-
-           //if (action == "register") {
-            //db.Add(tpvm);
-            //db.SaveChanges();
-            //}
             return RedirectToAction("Index", "Home");
         }
     }
