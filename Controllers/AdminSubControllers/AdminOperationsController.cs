@@ -25,7 +25,6 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         db.SaveChanges(); //NOTE: I wonder if this does as we hope
 
         // Handle Redirect
-        //TODO: QA-001 Ensure used
         TempData["Success"] = $"Team \"{team.TeamName}\" has been marked as paid.";
         return RedirectToAction("Index", "Admin");
     }

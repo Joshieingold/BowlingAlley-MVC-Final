@@ -52,8 +52,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         db.Players.Add(newPlayer);
         db.SaveChanges();
 
-        //TODO: QA-001 Ensure used
-        TempData["Success"] = $"Added player \"{newPlayer.PlayerName}\".";
+        TempData["Success"] = $"Added player \"{newPlayer.PlayerName}\" to \"{team.TeamName}\".";
         return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = vm.TeamId });
     }
 
@@ -106,7 +105,6 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         player.TeamId = team.TeamId;
 
         db.SaveChanges();
-        //TODO: QA-001 Ensure used
         TempData["Success"] = $"Updated player \"{player.PlayerName}\".";
         return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = player.TeamId });
     }
@@ -124,6 +122,13 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             //TODO: QA-002
             return NotFound();
         }
+        // Get the team so we can display the name
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == player.TeamId);
+        if (team == null)
+        {
+            //TODO: QA-002
+            return NotFound();
+        }
 
         // storing data that will be passed to the user / website after deleted.
         int teamId = player.TeamId;
@@ -133,8 +138,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         db.Players.Remove(player);
         db.SaveChanges();
 
-        //TODO: QA-001 Ensure used
-        TempData["Success"] = $"Removed player \"{playerName}\".";
+        TempData["Success"] = $"Removed player \"{playerName}\" from \"{team.TeamName}\".";
         return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = teamId });
     }
 

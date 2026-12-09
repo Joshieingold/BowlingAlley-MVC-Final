@@ -25,12 +25,11 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             Team NewTeam = new(vm);
             db.Add(NewTeam);
             db.SaveChanges();
-            //TODO: QA-001 Use TempData
+            TempData["Success"] = $"Sucesfully created new Team: \"{NewTeam.TeamName}\".";
             return RedirectToAction("Index", "Admin");
         }
         catch
         {
-            //TODO: QA-004 Ensure Used
             ModelState.AddModelError("", "Cannot create this team!");
             return View(vm);
         }
@@ -65,7 +64,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             Team t = new(vm);
             db.Teams.Update(t);
             db.SaveChanges();
-            //TODO: QA-001 Use TempData
+            TempData["Success"] = $"Sucesfully updated Team: \"{t.TeamName}\".";
             return RedirectToAction("Index", "Admin");
         }
         catch (Exception ex)
@@ -113,8 +112,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         db.Teams.Remove(team);
         db.SaveChanges();
 
-        //TODO: QA-001 Ensure used
-        TempData["Success"] = $"Team {team.TeamName} was deleted.";
+        TempData["Success"] = $"Team: {team.TeamName} was deleted.";
         return RedirectToAction("Index", "Admin");
     }
 }
