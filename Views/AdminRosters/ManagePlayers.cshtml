@@ -31,7 +31,7 @@
                         </div>
 
                     </div>
-                    @if (@teamCollection.Players.Count < 4)
+                    @if (@teamCollection.Players.Count < BusinessConstants.MAX_PLAYERS)
                     {
                         <form method="post">
                             <a asp-route-teamId="@teamCollection.Team.TeamId" class="btn btn-primary shadow"
@@ -79,7 +79,5 @@
             </div>
         
         }
-
-
     </div>
 </div>
