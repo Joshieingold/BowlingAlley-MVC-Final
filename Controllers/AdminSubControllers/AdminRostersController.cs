@@ -33,7 +33,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             return NotFound();
         }
         List<Player> players = [.. db.Players.Where(p => p.TeamId == teamId)];
-        if (players.Count >= BusinessConstants.MAX_PLAYERS)
+        if (players.Count > BusinessConstants.MAX_PLAYERS)
         {
             TempData["Failure"] =
                 $"Cannot add more than {BusinessConstants.MAX_PLAYERS} players to \"{team.TeamName}\".";
