@@ -21,6 +21,7 @@ builder
             options.AccessDeniedPath = "/Auth/Denied"; // triggered when we return Forbid()
         }
     );
+
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("AdminOnly", policy => policy.RequireClaim("IsAdmin", "true"));
@@ -38,11 +39,12 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
 app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Maps NotFound() or any status code to its ideal Custom Error Page.
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 

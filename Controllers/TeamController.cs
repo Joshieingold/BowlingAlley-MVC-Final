@@ -40,6 +40,7 @@ namespace ProjectDbStarter.Controllers
             // validation
             if (entry == null)
             {
+                TempData["404"] = $"Could not find the Team ID: {id}.";
                 return NotFound();
             }
             TeamViewModel theTeam = new(entry);

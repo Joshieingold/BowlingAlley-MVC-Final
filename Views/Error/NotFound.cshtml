@@ -1,0 +1,10 @@
+<div class="container">
+    <h1>404 Not Found</h1>
+    @if (TempData["404"] != null) {
+        <p>@TempData["404"]</p>
+    }
+    else {
+        
+        <p>Could not find what you're searching for. Maybe it doesnt exist?</p>
+    }
+</div>
