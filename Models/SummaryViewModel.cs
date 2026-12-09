@@ -4,7 +4,6 @@ namespace ProjectDbStarter.Models
     public class SummaryViewModel
     {
         // This should probably be stored in a const to be changed later easily
-        private const double REGISTRATION_FEE = 200;
         private const int MAX_PLAYERS = 4;
 
         public int TotalTeams { get; private set; }
@@ -24,14 +23,14 @@ namespace ProjectDbStarter.Models
             TotalTeams = allTeams.Count();
             TeamsWithFourPlayers = allPlayers
                 .GroupBy(p => p.TeamId)
-                .Count(g => g.Count() == MAX_PLAYERS); //TODO: FEAT-002
+                .Count(g => g.Count() == BusinessConstants.MAX_PLAYERS);
             TeamsLTFourPlayers = allPlayers
                 .GroupBy(p => p.TeamId)
-                .Count(g => g.Count() < MAX_PLAYERS); //TODO: FEAT-002
+                .Count(g => g.Count() < BusinessConstants.MAX_PLAYERS);
             PaidTeams = allTeams.Count(p => p.RegistrationPaid == true);
             UnpaidTeams = TotalTeams - PaidTeams;
             TotalPlayers = allPlayers.Count();
-            RegistrationFeesCollected = PaidTeams * REGISTRATION_FEE; //TODO: FEAT-002
+            RegistrationFeesCollected = PaidTeams * BusinessConstants.REGISTRATION_FEE;
             TeamSpacesRemaining = GetSpacesRemaining(allTeams, allPlayers);
             DataDivision = divison;
         }
@@ -47,9 +46,9 @@ namespace ProjectDbStarter.Models
             foreach (Team t in teams)
             {
                 int currentPlayerCount = playerCounts[t.TeamId];
-                if (currentPlayerCount < MAX_PLAYERS) //TODO: FEAT-002
+                if (currentPlayerCount < BusinessConstants.MAX_PLAYERS)
                 {
-                    spaces += MAX_PLAYERS - currentPlayerCount; //TODO: FEAT-002
+                    spaces += BusinessConstants.MAX_PLAYERS - currentPlayerCount;
                 }
             }
             return spaces;
