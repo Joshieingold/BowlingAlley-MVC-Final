@@ -28,6 +28,14 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         {
             return View(vm);
         }
+        // Verify that you cant have more than 50 teams.
+        List<Team> teams = [.. db.Teams];
+        if (teams.Count >= BusinessConstants.MAX_TEAMS)
+        {
+            TempData["Failure"] =
+                $"There cannot be more than ${BusinessConstants.MAX_TEAMS}: Teams registered.";
+            return RedirectToAction("Index", "Admin");
+        }
         try
         {
             Team NewTeam = new(vm);

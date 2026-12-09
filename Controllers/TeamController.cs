@@ -55,6 +55,7 @@ namespace ProjectDbStarter.Controllers
             return View(tpvm);
         }
 
+        // TODO: Dont let them register if that would make the teams more than 50
         // TODO: Shows a view for registering a team form
         [HttpGet]
         public IActionResult Register()
