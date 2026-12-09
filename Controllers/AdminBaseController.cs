@@ -14,32 +14,43 @@ namespace ProjectDbStarter.Controllers
         [Authorize(Policy = "AdminOnly")]
         public IActionResult Index(string? division, bool? paid)
         {
-            List<Team> teams = [.. db.Teams.OrderBy(e => e.TeamName)];
-            // If division is provided filter by it.
-            if (!string.IsNullOrEmpty(division))
+            try
             {
-                if (Enum.TryParse(division, out Division expectedDivision))
+                List<Team> teams = [.. db.Teams.OrderBy(e => e.TeamName)];
+                // If division is provided filter by it.
+                if (!string.IsNullOrEmpty(division))
                 {
-                    // Fancy I know
+                    if (Enum.TryParse(division, out Division expectedDivision))
+                    {
+                        // Fancy I know
+                        List<Team> filteredTeams =
+                        [
+                            .. teams.Where(t => t.TeamDivision == expectedDivision),
+                        ];
+                        teams = filteredTeams;
+                    }
+                    else
+                    {
+                        // They would have given invalid data
+                        return BadRequest(); // NOTE: LOOK BACK AT IT, SHE NEVER DO THIS BEFORE BUT SHE GOOD AT IT
+                    }
+                }
+                // If they care about the paid then filter by it
+                if (paid != null)
+                {
                     List<Team> filteredTeams =
                     [
-                        .. teams.Where(t => t.TeamDivision == expectedDivision),
+                        .. teams.Where(t => t.RegistrationPaid == paid.Value),
                     ];
                     teams = filteredTeams;
                 }
-                else
-                {
-                    // They would have given invalid data
-                    return BadRequest(); // NOTE: LOOK BACK AT IT, SHE NEVER DO THIS BEFORE BUT SHE GOOD AT IT
-                }
+                return View(teams.OrderBy(t => t.TeamDivision));
             }
-            // If they care about the paid then filter by it
-            if (paid != null)
+            catch (System.Exception)
             {
-                List<Team> filteredTeams = [.. teams.Where(t => t.RegistrationPaid == paid.Value)];
-                teams = filteredTeams;
+                TempData["Failure"] = $"Encountered an unexpected error";
+                return RedirectToAction("Index", "Home");
             }
-            return View(teams.OrderBy(t => t.TeamDivision));
         }
     }
 }

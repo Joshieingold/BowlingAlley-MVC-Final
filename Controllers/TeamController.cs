@@ -18,41 +18,57 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Paid()
         {
-            // Filtered By Division, then Team name for clairity
-            List<Team> teams =
-            [
-                .. db
-                    .Teams.OrderBy(d => d.TeamDivision)
-                    .ThenBy(t => t.TeamName)
-                    .Where(t => t.RegistrationPaid == true),
-            ];
+            try
+            {
+                // Filtered By Division, then Team name for clairity
+                List<Team> teams =
+                [
+                    .. db
+                        .Teams.OrderBy(d => d.TeamDivision)
+                        .ThenBy(t => t.TeamName)
+                        .Where(t => t.RegistrationPaid == true),
+                ];
 
-            return View(teams);
+                return View(teams);
+            }
+            catch (Exception e)
+            {
+                TempData["Failure"] = $"Encountered an unexpected error";
+                return RedirectToAction("Index", "Team");
+            }
         }
 
         // Shows a READ ONLY details for a team including players
         [HttpGet]
         public IActionResult Details(int id)
         {
-            Team? entry = db.Teams.FirstOrDefault(e => e.TeamId == id);
-            List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+            try
+            {
+                Team? entry = db.Teams.FirstOrDefault(e => e.TeamId == id);
+                List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
 
-            // validation
-            if (entry == null)
-            {
-                TempData["404"] = $"Could not find the Team ID: {id}.";
-                return NotFound();
+                // validation
+                if (entry == null)
+                {
+                    TempData["404"] = $"Could not find the Team ID: {id}.";
+                    return NotFound();
+                }
+                TeamViewModel theTeam = new(entry);
+                // Players may be empty but that would be descriptive
+                List<PlayerViewModel> thePlayers = [];
+                foreach (Player p in players)
+                {
+                    PlayerViewModel pvm = new(p);
+                    thePlayers.Add(pvm);
+                }
+                TeamPlayerViewModel tpvm = new(theTeam, thePlayers);
+                return View(tpvm);
             }
-            TeamViewModel theTeam = new(entry);
-            // Players may be empty but that would be descriptive
-            List<PlayerViewModel> thePlayers = [];
-            foreach (Player p in players)
+            catch (Exception e)
             {
-                PlayerViewModel pvm = new(p);
-                thePlayers.Add(pvm);
+                TempData["Failure"] = $"Encountered an unexpected error";
+                return RedirectToAction("Index", "Team");
             }
-            TeamPlayerViewModel tpvm = new(theTeam, thePlayers);
-            return View(tpvm);
         }
 
         // TODO: Dont let them register if that would make the teams more than 50
