@@ -18,7 +18,7 @@ namespace ProjectDbStarter.Controllers
             // If division is provided filter by it.
             if (!string.IsNullOrEmpty(division))
             {
-                if (Enum.TryParse<Division>(division, out Division expectedDivision))
+                if (Enum.TryParse(division, out Division expectedDivision))
                 {
                     // Fancy I know
                     List<Team> filteredTeams =

@@ -69,6 +69,15 @@
                             <div class="d-flex gap-2">
                                 <a class="btn btn-primary" asp-controller="AdminTeams" asp-action="EditTeam"
                                    asp-route-id="@item.TeamId">Edit</a>
+                                @if (item.RegistrationPaid == false)
+                                {
+                                <form method="post">
+                                    <button action="submit" class="btn btn-secondary" asp-action="MarkPaid" asp-route-id="@item.TeamId"
+                                            asp-controller="AdminOperations">
+                                        Mark Paid
+                                    </button>
+                                </form>
+                                }
                                 <a class="btn btn-danger" asp-controller="AdminTeams" asp-action="DeleteTeam"
                                    asp-route-id="@item.TeamId">Delete</a>
                             </div>
