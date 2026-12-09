@@ -44,7 +44,8 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         if (foundTeam == null)
         {
             //TODO: QA-002
-            return NotFound($"Team with ID: {id} Not Found");
+            TempData["404"] = $"Team with ID: {id} Does not exist.";
+            return NotFound();
         }
         TeamViewModel tvo = new(foundTeam);
         return View(tvo);

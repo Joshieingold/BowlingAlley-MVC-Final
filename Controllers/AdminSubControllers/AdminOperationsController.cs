@@ -16,7 +16,7 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         if (team == null)
         {
             // TODO: QA-002
-            return NotFound();
+            return NotFound(new { message = "Could not find the team to mark as paid." });
         }
 
         // Update the values
