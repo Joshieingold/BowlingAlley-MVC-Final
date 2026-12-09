@@ -9,17 +9,18 @@ namespace ProjectDbStarter.Controllers
     [Authorize]
     public class TeamController(BowlingDbContext db) : Controller
     {
+        // Shows a static page directing user of choices
         [HttpGet]
         public IActionResult Index()
         {
-            // Order for predictable display
-            var teams = db.Teams.OrderBy(e => e.TeamName).ToList();
-            return View(teams);
+            return View();
         }
 
+        // Shows a list of all teams that have been paid
         [HttpGet]
         public IActionResult Paid()
         {
+            // Filtered By Division, then Team name for clairity
             List<Team> teams =
             [
                 .. db
@@ -38,13 +39,14 @@ namespace ProjectDbStarter.Controllers
             Team? entry = db.Teams.FirstOrDefault(e => e.TeamId == id);
             List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
 
+            // validation
             if (entry == null)
             {
+                TempData["404"] = $"Could not find the Team ID: {id}.";
                 return NotFound();
             }
-            // dont need to check if players is empty
-            // because that would be an admin error and shouldnt happen.
             TeamViewModel theTeam = new(entry);
+            // Players may be empty but that would be descriptive
             List<PlayerViewModel> thePlayers = [];
             foreach (Player p in players)
             {
@@ -52,7 +54,6 @@ namespace ProjectDbStarter.Controllers
                 thePlayers.Add(pvm);
             }
             TeamPlayerViewModel tpvm = new(theTeam, thePlayers);
-
             return View(tpvm);
         }
 

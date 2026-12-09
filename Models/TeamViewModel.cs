@@ -2,9 +2,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ProjectDbStarter.Models
 {
+    // Stores a copy of a Team Model to be editted and validated
     public class TeamViewModel
     {
-        // NOTE: Not sure if this is required or not but we will see later
         public int TeamId { get; set; }
 
         [Required(ErrorMessage = "Team name must be provided")]

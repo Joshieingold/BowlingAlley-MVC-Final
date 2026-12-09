@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ProjectDbStarter.Models
 {
+    // Stores a possible user For login
     public class LoginViewModel
     {
         [Required(ErrorMessage = "Please enter your username")]

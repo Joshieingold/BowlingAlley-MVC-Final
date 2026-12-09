@@ -25,7 +25,8 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             Team NewTeam = new(vm);
             db.Add(NewTeam);
             db.SaveChanges();
-            return RedirectToAction("Index", "Team");
+            TempData["Success"] = $"Sucesfully created new Team: \"{NewTeam.TeamName}\".";
+            return RedirectToAction("Index", "Admin");
         }
         catch
         {
@@ -42,7 +43,8 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         // Shouldnt be null
         if (foundTeam == null)
         {
-            return NotFound($"Team with ID: {id} Not Found");
+            TempData["404"] = $"Team with ID: {id} Does not exist.";
+            return NotFound();
         }
         TeamViewModel tvo = new(foundTeam);
         return View(tvo);
@@ -59,14 +61,17 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
-            Team t = new Team(vm);
+            Team t = new(vm);
             db.Teams.Update(t);
             db.SaveChanges();
-            return View();
+            TempData["Success"] = $"Sucesfully updated Team: \"{t.TeamName}\".";
+            return RedirectToAction("Index", "Admin");
         }
         catch (Exception ex)
         {
-            return View();
+            //TODO: QA-004 Ensure Used
+            ModelState.AddModelError("", "Cannot create this team!");
+            return EditTeam(vm);
         }
     }
 
@@ -76,6 +81,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
+            TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
             return NotFound();
         }
         List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
@@ -97,6 +103,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
+            TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
             return NotFound();
         }
 
@@ -105,7 +112,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         db.Teams.Remove(team);
         db.SaveChanges();
 
-        TempData["Success"] = $"Team {team.TeamName} was deleted.";
+        TempData["Success"] = $"Team: {team.TeamName} was deleted.";
         return RedirectToAction("Index", "Admin");
     }
 }
