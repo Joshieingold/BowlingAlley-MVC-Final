@@ -32,6 +32,13 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             TempData["404"] = $"Could not find the Team ID: {teamId} to Add player to.";
             return NotFound();
         }
+        List<Player> players = [.. db.Players.Where(p => p.TeamId == teamId)];
+        if (players.Count >= BusinessConstants.MAX_PLAYERS)
+        {
+            TempData["Failure"] =
+                $"Cannot add more than {BusinessConstants.MAX_PLAYERS} players to \"{team.TeamName}\".";
+            return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId });
+        }
         PlayerViewModel vm = new();
         vm.TeamId = team.TeamId; // Associate the team member with the Team Id.
         return View(vm);
@@ -49,6 +56,14 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         {
             TempData["404"] = $"Could not find the Team ID: {vm.TeamId} to Add player to.";
             return NotFound();
+        }
+        // Should not get hit
+        List<Player> players = [.. db.Players.Where(p => p.TeamId == vm.TeamId)];
+        if (players.Count >= BusinessConstants.MAX_PLAYERS)
+        {
+            TempData["Failure"] =
+                $"Cannot add more than {BusinessConstants.MAX_PLAYERS} players to \"{team.TeamName}\".";
+            return RedirectToAction("ManagePlayers", "AdminRosters", new { vm.TeamId });
         }
 
         Player newPlayer = new(vm);
