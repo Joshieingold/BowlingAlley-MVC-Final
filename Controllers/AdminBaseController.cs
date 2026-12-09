@@ -18,7 +18,7 @@ namespace ProjectDbStarter.Controllers
             // If division is provided filter by it.
             if (!string.IsNullOrEmpty(division))
             {
-                if (Enum.TryParse<Division>(division, out Division expectedDivision))
+                if (Enum.TryParse(division, out Division expectedDivision))
                 {
                     // Fancy I know
                     List<Team> filteredTeams =
@@ -30,7 +30,7 @@ namespace ProjectDbStarter.Controllers
                 else
                 {
                     // They would have given invalid data
-                    return BadRequest();
+                    return BadRequest(); // NOTE: LOOK BACK AT IT, SHE NEVER DO THIS BEFORE BUT SHE GOOD AT IT
                 }
             }
             // If they care about the paid then filter by it
@@ -43,4 +43,3 @@ namespace ProjectDbStarter.Controllers
         }
     }
 }
-// return View("~/Views/Admin/Index.cshtml");

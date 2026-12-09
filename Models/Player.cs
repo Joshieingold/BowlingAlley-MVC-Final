@@ -1,5 +1,6 @@
 namespace ProjectDbStarter.Models
 {
+    // Model for the DB player
     public class Player
     {
         public int PlayerId { get; set; }
@@ -10,6 +11,7 @@ namespace ProjectDbStarter.Models
         public string Email { get; set; }
         public string Phone { get; set; }
 
+        // Should not be null! Will throw if any are not implemented
         public Player() { }
 
         public Player(PlayerViewModel vm)
@@ -24,4 +26,3 @@ namespace ProjectDbStarter.Models
         }
     }
 }
-

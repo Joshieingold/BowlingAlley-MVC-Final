@@ -1,38 +1,45 @@
 @using ProjectDbStarter.Models
 @model PlayerViewModel
 
-<h2>Edit Player</h2>
+<div class="container">
+    <h2>Edit Player</h2>
 
-@Html.ValidationSummary(false, "", new { @class = "text-danger" })
+    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 
-<form action="/Admin/Rosters/EditPlayer" method="post">
-    <input type="hidden" name="PlayerId" value="@Model.PlayerId" />
-    <input type="hidden" name="TeamId" value="@Model.TeamId" />
+    <form action="/Admin/Rosters/EditPlayer" method="post">
+        <input type="hidden" name="PlayerId" value="@Model.PlayerId" />
+        <input type="hidden" name="TeamId" value="@Model.TeamId" />
 
-    <div class="mb-3">
-        <label for="PlayerName" class="form-label">Player Name</label>
-        <input type="text" id="PlayerName" name="PlayerName" value="@Model.PlayerName" class="form-control" />
-        @Html.ValidationMessageFor(m => m.PlayerName, "", new { @class = "text-danger" })
-    </div>
+        <div class="mb-3">
+            <label for="PlayerName" class="form-label">Player Name</label>
+            <input type="text" id="PlayerName" name="PlayerName" value="@Model.PlayerName" class="form-control" />
+            <span asp-validation-for="@Model.PlayerName" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label for="City" class="form-label">City</label>
-        <input type="text" id="City" name="City" value="@Model.City" class="form-control" />
-        @Html.ValidationMessageFor(m => m.City, "", new { @class = "text-danger" })
-    </div>
+        <div class="mb-3">
+            <label for="City" class="form-label">City</label>
+            <input type="text" id="City" name="City" value="@Model.City" class="form-control" />
+            <span asp-validation-for="@Model.City" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="Province" class="form-label">Province</label>
+            <input type="text" id="Province" name="Province" value="@Model.City" class="form-control" />
+            <span asp-validation-for="@Model.Province" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label for="Email" class="form-label">Email</label>
-        <input type="text" id="Email" name="Email" value="@Model.Email" class="form-control" />
-        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
-    </div>
+        <div class="mb-3">
+            <label for="Email" class="form-label">Email</label>
+            <input type="text" id="Email" name="Email" value="@Model.Email" class="form-control" />
+            <span asp-validation-for="@Model.Email" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label for="Phone" class="form-label">Phone</label>
-        <input type="text" id="Phone" name="Phone" value="@Model.Phone" class="form-control" />
-        @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
-    </div>
+        <div class="mb-3">
+            <label for="Phone" class="form-label">Phone</label>
+            <input type="text" id="Phone" name="Phone" value="@Model.Phone" class="form-control" />
+            <span asp-validation-for="@Model.Phone" class="text-danger"></span>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Save Changes</button>
-    <a href="/Admin/Rosters/ManagePlayers?teamId=@Model.TeamId" class="btn btn-secondary">Cancel</a>
-</form>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/Admin/Rosters/ManagePlayers?teamId=@Model.TeamId" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

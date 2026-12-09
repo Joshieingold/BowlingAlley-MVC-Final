@@ -1,10 +1,24 @@
 @model TeamPlayerViewModel
 
-<h2>Team Details</h2>
-<div class="d-flex justify-content-between">
-    <div>
-        <label for="Name">Name</label>
-        <p>@Model.Team.TeamName</p>
+<div class="container">
+    <h2>Team Details</h2>
+    <div class="d-flex justify-content-between">
+        <div>
+            <label for="Name">Name</label>
+            <p>@Model.Team.TeamName</p>
+        </div>
+        <div>
+            <label for="Division">Division</label>
+            <p>@Model.Team.TeamDivision</p>
+        </div>
+        <div>
+            <label for="Registration">Registration Paid</label>
+            <p>@Model.Team.RegistrationPaid</p>
+        </div>
+        <div>
+            <label for="Payment">Payment Date</label>
+            <p>@(Model.Team.PaymentDate != null ? Model.Team.PaymentDate : "Unpaid")</p>
+        </div>
     </div>
     <div>
         <label for="Division">Division</label>

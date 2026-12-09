@@ -7,6 +7,7 @@ using ProjectDbStarter.Models;
 [Route("Admin/Rosters/[action]")]
 public class AdminRostersController(BowlingDbContext db) : AdminController(db)
 {
+    // Displays the view for Managing players and can be narrowed down to a single ID.
     [HttpGet]
     public IActionResult ManagePlayers(int? teamId)
     {
@@ -16,25 +17,27 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
             List<TeamPlayerViewModel> rView = ManagePlayers_GetSingleTeam(teamId);
             return View(rView);
         }
-
+        // Shows all teams and all player
         return View(ManagePlayers_GetAllTeams());
     }
 
+    // Admin can create and add a player to a team.
     [HttpGet]
     public IActionResult AddPlayer(int teamId)
     {
+        // Get the team they are associated with
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == teamId);
         if (team == null)
         {
+            TempData["404"] = $"Could not find the Team ID: {teamId} to Add player to.";
             return NotFound();
         }
-
         PlayerViewModel vm = new();
-        vm.TeamId = team.TeamId;
-
+        vm.TeamId = team.TeamId; // Associate the team member with the Team Id.
         return View(vm);
     }
 
+    // Handles adding a player to a team.
     [HttpPost]
     public IActionResult AddPlayer(PlayerViewModel vm)
     {
@@ -43,32 +46,40 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
 
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == vm.TeamId);
         if (team == null)
+        {
+            TempData["404"] = $"Could not find the Team ID: {vm.TeamId} to Add player to.";
             return NotFound();
+        }
 
         Player newPlayer = new(vm);
         db.Players.Add(newPlayer);
         db.SaveChanges();
 
-        return ManagePlayers(vm.TeamId);
+        TempData["Success"] = $"Added player \"{newPlayer.PlayerName}\" to \"{team.TeamName}\".";
+        return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = vm.TeamId });
     }
 
+    // Gets a player by Id and generates a model for the admin to edit.
     [HttpGet]
     public IActionResult EditPlayer(int id)
     {
+        //BUG: This somehow removes the HasPaid boolean.
         Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
         if (player == null)
         {
+            TempData["404"] = $"Could not find the Player ID: {id} to Edit.";
             return NotFound();
         }
 
         PlayerViewModel vm = new(player);
-
         return View(vm);
     }
 
+    // Updates the DB with the updated user model
     [HttpPost]
     public IActionResult EditPlayer(PlayerViewModel vm)
     {
+        // Validation //
         if (!ModelState.IsValid)
         {
             return View(vm);
@@ -77,15 +88,19 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         Player? player = db.Players.FirstOrDefault(p => p.PlayerId == vm.PlayerId);
         if (player == null)
         {
+            TempData["404"] = $"Could not find the Player ID: {vm.PlayerId} to Update.";
             return NotFound();
         }
 
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == player.TeamId);
         if (team == null)
         {
+            TempData["404"] = $"Could not find the Team ID: {vm.TeamId} to Update.";
             return NotFound();
         }
+        // End Validation //
 
+        // Update the values for the player.
         player.PlayerName = vm.PlayerName.Trim();
         player.City = vm.City.Trim();
         player.Email = vm.Email.Trim();
@@ -97,21 +112,37 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = player.TeamId });
     }
 
+    //TODO: QA-004 Shouldnt there be a confirmation page to delete a player?
+
+    // Deletes a player by Id
     [HttpPost]
     public IActionResult RemovePlayer(int id)
     {
+        // find the player to delete
         Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
         if (player == null)
         {
+            TempData["404"] = $"Could not find the Player ID: {id} to Remove.";
+            return NotFound();
+        }
+        // Get the team so we can display the name
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == player.TeamId);
+        if (team == null)
+        {
+            TempData["404"] =
+                $"Could not find the Team ID: {player.TeamId} associated with removed player.";
             return NotFound();
         }
 
+        // storing data that will be passed to the user / website after deleted.
         int teamId = player.TeamId;
         string playerName = player.PlayerName;
+
+        // Remove the player
         db.Players.Remove(player);
         db.SaveChanges();
 
-        TempData["Success"] = $"Removed player \"{playerName}\".";
+        TempData["Success"] = $"Removed player \"{playerName}\" from \"{team.TeamName}\".";
         return RedirectToAction("ManagePlayers", "AdminRosters", new { teamId = teamId });
     }
 
@@ -125,7 +156,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == teamId);
         // Team Cannot be null
         if (team == null)
-            throw new FileNotFoundException();
+            throw new FileNotFoundException(); //NOTE: This should probably be handled better
         List<Player> teamPlayers =
         [
             .. db.Players.Where(p => p.TeamId == teamId).OrderBy(p => p.PlayerName),

@@ -2,6 +2,7 @@
 
 namespace ProjectDbStarter.Models
 {
+    // DB Model for a team
     public class Team
     {
         public int TeamId { get; set; }
@@ -14,7 +15,7 @@ namespace ProjectDbStarter.Models
 
         public Team() { }
 
-    public Team(TeamViewModel vm)
+        public Team(TeamViewModel vm)
         {
             TeamId = vm.TeamId;
             TeamName = vm.TeamName;
