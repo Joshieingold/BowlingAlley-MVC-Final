@@ -10,6 +10,14 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     [HttpGet]
     public IActionResult CreateTeam()
     {
+        // Verify that you cant have more than 50 teams.
+        List<Team> teams = [.. db.Teams];
+        if (teams.Count >= BusinessConstants.MAX_TEAMS)
+        {
+            TempData["Failure"] =
+                $"There cannot be more than ${BusinessConstants.MAX_TEAMS}: Teams registered.";
+            return RedirectToAction("Index", "Admin");
+        }
         return View(new TeamViewModel());
     }
 
@@ -19,6 +27,14 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         if (!ModelState.IsValid)
         {
             return View(vm);
+        }
+        // Verify that you cant have more than 50 teams.
+        List<Team> teams = [.. db.Teams];
+        if (teams.Count >= BusinessConstants.MAX_TEAMS)
+        {
+            TempData["Failure"] =
+                $"There cannot be more than ${BusinessConstants.MAX_TEAMS}: Teams registered.";
+            return RedirectToAction("Index", "Admin");
         }
         try
         {

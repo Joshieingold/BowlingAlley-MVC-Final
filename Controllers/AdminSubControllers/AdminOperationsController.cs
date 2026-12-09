@@ -12,11 +12,19 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
     public IActionResult MarkPaid(int id)
     {
         // Find the team based on the passed in team
-        var team = db.Teams.FirstOrDefault(t => t.TeamId == id);
+        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
             TempData["404"] = $"Could not find the Team ID: {id} to mark as paid. ";
             return NotFound();
+        }
+
+        // Cannot be marked as paid if they have less than 4 players cause they are invalid.
+        List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+        if (players.Count != BusinessConstants.MAX_PLAYERS)
+        {
+            TempData["Failure"] = $"Team must have 4 players to be marked as paid.";
+            return RedirectToAction("Index", "Admin");
         }
 
         // Update the values
