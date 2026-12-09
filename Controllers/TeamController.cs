@@ -78,7 +78,7 @@ namespace ProjectDbStarter.Controllers
         public IActionResult Register(TeamPlayerViewModel tpvm)
         {
             // Convert the team from tpvm to a normal team obj
-            // Add the team to the db (THis will create the id)
+            // Add the team to the db (This will create the id)
             // get the id for the team from the new db object ref
             // create all normal player objs from tpvm.playerViewModels
             // associate all players with the team id
