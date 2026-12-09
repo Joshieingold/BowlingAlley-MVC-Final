@@ -6,6 +6,10 @@
 }
 <div class="container">
     <div class="container-fluid">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success p-3">@TempData["Success"]</div>
+        }
         <div id="Title-Container" class="mt-4 mb-4">
             <h1>Saint John Bowling Association Tournament</h1>
             <div class="d-flex justify-content-between">
@@ -69,6 +73,15 @@
                             <div class="d-flex gap-2">
                                 <a class="btn btn-primary" asp-controller="AdminTeams" asp-action="EditTeam"
                                    asp-route-id="@item.TeamId">Edit</a>
+                                @if (item.RegistrationPaid == false)
+                                {
+                                    <form method="post">
+                                        <button action="submit" class="btn btn-secondary" asp-action="MarkPaid"
+                                                asp-route-id="@item.TeamId" asp-controller="AdminOperations">
+                                            Mark Paid
+                                        </button>
+                                    </form>
+                                }
                                 <a class="btn btn-danger" asp-controller="AdminTeams" asp-action="DeleteTeam"
                                    asp-route-id="@item.TeamId">Delete</a>
                             </div>
