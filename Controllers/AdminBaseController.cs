@@ -30,7 +30,7 @@ namespace ProjectDbStarter.Controllers
                 else
                 {
                     // They would have given invalid data
-                    return BadRequest();
+                    return BadRequest(); // NOTE: LOOK BACK AT IT, SHE NEVER DO THIS BEFORE BUT SHE GOOD AT IT
                 }
             }
             // If they care about the paid then filter by it

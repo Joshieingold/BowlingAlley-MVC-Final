@@ -29,7 +29,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == teamId);
         if (team == null)
         {
-            //TODO: QA-002
+            TempData["404"] = $"Could not find the Team ID: {teamId} to Add player to.";
             return NotFound();
         }
         PlayerViewModel vm = new();
@@ -46,7 +46,10 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
 
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == vm.TeamId);
         if (team == null)
+        {
+            TempData["404"] = $"Could not find the Team ID: {vm.TeamId} to Add player to.";
             return NotFound();
+        }
 
         Player newPlayer = new(vm);
         db.Players.Add(newPlayer);
@@ -64,7 +67,7 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
         if (player == null)
         {
-            //TODO: QA-002
+            TempData["404"] = $"Could not find the Player ID: {id} to Edit.";
             return NotFound();
         }
 
@@ -85,14 +88,14 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         Player? player = db.Players.FirstOrDefault(p => p.PlayerId == vm.PlayerId);
         if (player == null)
         {
-            //TODO: QA-002
+            TempData["404"] = $"Could not find the Player ID: {vm.PlayerId} to Update.";
             return NotFound();
         }
 
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == player.TeamId);
         if (team == null)
         {
-            //TODO: QA-002
+            TempData["404"] = $"Could not find the Team ID: {vm.TeamId} to Update.";
             return NotFound();
         }
         // End Validation //
@@ -119,14 +122,15 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
         if (player == null)
         {
-            //TODO: QA-002
+            TempData["404"] = $"Could not find the Player ID: {id} to Remove.";
             return NotFound();
         }
         // Get the team so we can display the name
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == player.TeamId);
         if (team == null)
         {
-            //TODO: QA-002
+            TempData["404"] =
+                $"Could not find the Team ID: {player.TeamId} associated with removed player.";
             return NotFound();
         }
 

@@ -43,7 +43,6 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         // Shouldnt be null
         if (foundTeam == null)
         {
-            //TODO: QA-002
             TempData["404"] = $"Team with ID: {id} Does not exist.";
             return NotFound();
         }
@@ -82,7 +81,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
-            //TODO: QA-002
+            TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
             return NotFound();
         }
         List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
@@ -104,7 +103,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
-            //TODO: QA-002
+            TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
             return NotFound();
         }
 

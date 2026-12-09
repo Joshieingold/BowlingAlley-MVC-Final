@@ -15,8 +15,8 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         var team = db.Teams.FirstOrDefault(t => t.TeamId == id);
         if (team == null)
         {
-            // TODO: QA-002
-            return NotFound(new { message = "Could not find the team to mark as paid." });
+            TempData["404"] = $"Could not find the Team ID: {id} to mark as paid. ";
+            return NotFound();
         }
 
         // Update the values
