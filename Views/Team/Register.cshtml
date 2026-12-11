@@ -5,15 +5,15 @@
     {
         <div class="alert alert-danger p-3">@TempData["Failure"]</div>
     }
-    <div class="text-danger" asp-validation-summary="All"></div>
+    <div class="alert alert-danger" asp-validation-summary="ModelOnly"></div>
     <h2>Register Your Team!</h2>
 
     <form method="POST">
         <div class="d-flex flex-row justify-content-center gap-3">
             <div class="d-flex flex-column">
-                <label asp-for="@Model.Team.TeamName" class="form-label">Your Team Name</label>
-                <input asp-for="@Model.Team.TeamName" class="form-control" />
-                <span asp-validation-for="@Model.Team.TeamName" class="text-danger"></span>
+                <label asp-for="Team.TeamName" class="form-label">Your Team Name</label>
+                <input asp-for="Team.TeamName" class="form-control" />
+                <span asp-validation-for="Team.TeamName" class="text-danger"></span>
             </div>
             <div class="d-flex flex-column">
                 <label asp-for="@Model.Team.TeamDivision" class="form-label">Your Team Division</label>

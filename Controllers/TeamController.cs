@@ -95,15 +95,26 @@ namespace ProjectDbStarter.Controllers
             {
                 return View(tpvm);
             }
-            // Cannot have more than 50 teams registered!
-            if (db.Teams.Count() >= BusinessConstants.MAX_TEAMS)
-            {
-                TempData["Failure"] = "Sorry we are not accepting any more teams at the moment.";
-                return View(tpvm);
-            }
-
             try
             {
+                // Cannot have a team with the same team name
+                string lowercaseName = tpvm.Team.TeamName.ToLower();
+                bool duplicateExists = db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
+                if (duplicateExists)
+                {
+                    ModelState.AddModelError(
+                        $"{nameof(tpvm.Team)}.{nameof(tpvm.Team.TeamName)}", // Error is associated with the Team Name input
+                        $"Sorry \"{tpvm.Team.TeamName}\" is already taken."
+                    );
+                    return View(tpvm);
+                }
+                // Cannot have more than 50 teams registered!
+                if (db.Teams.Count() >= BusinessConstants.MAX_TEAMS)
+                {
+                    TempData["Failure"] =
+                        "Sorry we are not accepting any more teams at the moment.";
+                    return View(tpvm);
+                }
                 // Convert the team from tpvm to a normal team obj
                 Team regTeam = new(tpvm.Team);
                 // Add the team to the db (This will create the id)
