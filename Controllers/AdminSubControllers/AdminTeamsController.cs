@@ -32,24 +32,23 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     [HttpPost]
     public IActionResult CreateTeam(TeamViewModel vm)
     {
-        string lowercaseName = vm.TeamName?.ToLower() ?? "";
-
-        if (!string.IsNullOrWhiteSpace(vm.TeamName))
-        {
-            bool duplicateExists = db.Teams
-                .Any(t => t.TeamName.ToLower() == lowercaseName);
-            if (duplicateExists)
-            {
-                ModelState.AddModelError(nameof(vm.TeamName), $"A team named \"{vm.TeamName}\" already exists.");
-            }
-        }
-
         if (!ModelState.IsValid)
         {
             return View(vm);
         }
         try
         {
+            // Verify Team name does not exist
+            string lowercaseName = vm.TeamName?.ToLower() ?? "";
+            bool duplicateExists = db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
+            if (duplicateExists)
+            {
+                ModelState.AddModelError(
+                    nameof(vm.TeamName), // Error is associated with the Team Name input
+                    $"A team named \"{vm.TeamName}\" already exists."
+                );
+                return View(vm);
+            }
             // Verify that you cant have more than 50 teams.
             List<Team> teams = [.. db.Teams];
             if (teams.Count >= BusinessConstants.MAX_TEAMS)
