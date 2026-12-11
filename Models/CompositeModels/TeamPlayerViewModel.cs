@@ -1,9 +1,16 @@
 namespace ProjectDbStarter.Models
 {
-    // Ideally used to store a team and its players
-    public class TeamPlayerViewModel(TeamViewModel tvm, List<PlayerViewModel> lpvm)
-    {
-        public TeamViewModel Team { get; set; } = tvm;
-        public List<PlayerViewModel> Players { get; set; } = lpvm;
+    public class TeamPlayerViewModel
+    { //added default values so I could use a default contructor.
+        public TeamViewModel Team { get; set; } = new();
+        public List<PlayerViewModel> Players { get; set; } = [];
+
+        public TeamPlayerViewModel() { }
+
+        public TeamPlayerViewModel(TeamViewModel tvm, List<PlayerViewModel> lpvm)
+        {
+            Team = tvm;
+            Players = lpvm;
+        }
     }
 }
