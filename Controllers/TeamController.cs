@@ -1,7 +1,5 @@
-﻿using System.Security.Cryptography;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ProjectDbStarter.Models;
 
 namespace ProjectDbStarter.Controllers
@@ -57,16 +55,15 @@ namespace ProjectDbStarter.Controllers
             return View(tpvm);
         }
 
-        // TODO: Shows a view for registering a team form
+        // Shows a view for registering a team and its players
         [HttpGet]
         public IActionResult Register()
         {
             TeamPlayerViewModel tpvm = new();
-            TeamViewModel tvm = new (); 
-            
-            //TODO: change to const
-            for(int i = 0; i < 4; i++)
-            {   
+            TeamViewModel tvm = new();
+
+            for (int i = 0; i < BusinessConstants.MAX_PLAYERS; i++)
+            {
                 PlayerViewModel currentPlayer = new();
                 tpvm.Players.Add(currentPlayer);
             }
@@ -74,49 +71,49 @@ namespace ProjectDbStarter.Controllers
             return View(tpvm);
         }
 
-        // TODO: Adds the team in the db if it meets criteria
+        // Adds the team in the db if it meets criteria
         [HttpPost]
         public IActionResult Register(TeamPlayerViewModel tpvm)
         {
-            if(!ModelState.IsValid || tpvm.Team == null || tpvm.Players == null)
+            if (!ModelState.IsValid || tpvm.Team == null || tpvm.Players == null)
             {
                 return View(tpvm);
             }
 
-            try {
-            // Convert the team from tpvm to a normal team obj
-            Team regTeam = new(tpvm.Team);
-            // Add the team to the db (This will create the id)
-            db.Add(regTeam);
-            db.SaveChanges();
-            // get the id for the team from the new db object ref
-            int teamId = regTeam.TeamId;
-            // create all normal player objs from tpvm.playerViewModels
-            List<Player> newPlayers = new();
-
-            foreach(var PlayerViewModel in tpvm.Players)
+            try
             {
-                Player bowler = new(){
-                PlayerName = PlayerViewModel.PlayerName,
-                City = PlayerViewModel.City,
-                Province = PlayerViewModel.Province,
-                Email = PlayerViewModel.Email,
-                Phone = PlayerViewModel.Phone,
-                TeamId = regTeam.TeamId
-            };
-            // add all players to the db.
-            newPlayers.Add(bowler);
+                // Convert the team from tpvm to a normal team obj
+                Team regTeam = new(tpvm.Team);
+                // Add the team to the db (This will create the id)
+                db.Add(regTeam);
+                db.SaveChanges();
+                // get the id for the team from the new db object ref
+                Team? dbRegTeam = db.Teams.FirstOrDefault(t => t.TeamName == tpvm.Team.TeamName);
+                // Make sure we found it again
+                if (dbRegTeam == null)
+                {
+                    return View(tpvm);
+                }
+                int teamId = dbRegTeam.TeamId;
+                // create all normal player objs from tpvm.playerViewModels
+                List<Player> newPlayers = new();
+                foreach (PlayerViewModel pvm in tpvm.Players)
+                {
+                    Player bowler = new(pvm);
+                    bowler.TeamId = regTeam.TeamId;
+                    // add all players to the db.
+                    newPlayers.Add(bowler);
+                }
+                db.Players.AddRange(newPlayers);
+                db.SaveChanges();
+                TempData["Success"] = $"Successfully registered \"{regTeam.TeamName}\"!";
+                return RedirectToAction("Index", "Admin");
             }
-            db.AddRange(newPlayers);
-            db.SaveChanges();
-            TempData["Success"] = $"Successfully registered \"{regTeam.TeamName}\"!";
-            return RedirectToAction("Index", "Admin");
-            } catch
+            catch
             {
                 ModelState.AddModelError("", "Unable to register this team/players.");
                 return View(tpvm);
-            } 
+            }
         }
     }
 }
-
