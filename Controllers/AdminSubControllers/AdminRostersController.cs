@@ -164,11 +164,24 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         }
     }
 
-    //TODO: QA-004 Shouldnt there be a confirmation page to delete a player?
+    // Shows the confirmation page before deleting a player
+    [HttpGet]
+    public IActionResult DeletePlayer(int id)
+    {
+        Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
+        if (player == null)
+        {
+            TempData["404"] = $"Could not find the Player ID: {id} to Remove.";
+            return NotFound();
+        }
+        PlayerViewModel vm = new(player);
+        return View(vm);
+    }
 
     // Deletes a player by Id
     [HttpPost]
-    public IActionResult RemovePlayer(int id)
+    [ActionName("DeletePlayer")]
+    public IActionResult DeletePlayerConfirmed(int id)
     {
         try
         {
