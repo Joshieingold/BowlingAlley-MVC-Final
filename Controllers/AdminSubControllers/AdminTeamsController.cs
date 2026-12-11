@@ -32,6 +32,21 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     [HttpPost]
     public IActionResult CreateTeam(TeamViewModel vm)
     {
+        // This *SHOULD* make it so the team name isn't case sensitive (when it comes to duplicates)
+
+        string lowercaseName = vm.TeamName?.Trim() ?? "";
+        vm.TeamName = lowercaseName;
+
+        if (!string.IsNullOrEmpty(lowercaseName))
+        {
+            bool duplicateExists = db.Teams
+                .Any(t => t.TeamName.ToLower() == lowercaseName.ToLower());
+            if (duplicateExists)
+            {
+                ModelState.AddModelError(nameof(vm.TeamName), $"A team named \"{lowercaseName}\" already exists.");
+            }
+        }
+
         if (!ModelState.IsValid)
         {
             return View(vm);
@@ -48,8 +63,11 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             }
             try
             {
-                Team NewTeam = new(vm);
-                db.Add(NewTeam);
+                Team NewTeam = new(vm)
+                {
+                    TeamName = lowercaseName
+                };
+                db.Teams.Add(NewTeam);
                 db.SaveChanges();
                 TempData["Success"] = $"Sucesfully created new Team: \"{NewTeam.TeamName}\".";
                 return RedirectToAction("Index", "Admin");
