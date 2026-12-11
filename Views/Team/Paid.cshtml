@@ -9,7 +9,8 @@
     else
     {
         <h2>Teams</h2>
-        <table class="table table-striped table-bordered align-middle">
+        <a asp-action="Index" asp-controller="Team" class="btn btn-primary mt-3">Return to Details</a>
+        <table class="table table-striped table-bordered align-middle mt-3">
             <thead class="table-light">
                 <tr>
                     <th>Team Name</th>
@@ -26,7 +27,7 @@
                         <td>
                             <form method="get">
                                 <input name="id" value="@item.TeamId" type="hidden">
-                                <button asp-action="Details" class="btn btn-primary">Details</button>
+                                <button asp-action="Details" class="btn btn-primary">Team Details</button>
                             </form>
                         </td>
                     </tr>

@@ -1,13 +1,6 @@
 @model ProjectDbStarter.Models.TeamViewModel
 <div class="container">
-    @if (Model.RegistrationPaid == true) {
-        <p>Registraion Paid: @Model.PaymentDate</p>
-    }
-    else {
-    <form method="post">
-        <button id="paidButton" class="btn btn-primary" type="submit" asp-route-id="@Model.TeamId" asp-action="MarkPaid" asp-controller="AdminOperations">Mark as Paid</button>
-    </form>
-    }
+    <h2>Edit Team</h2>
     <form method="post">
         <input type="hidden" asp-for="TeamId" />
         <div>
@@ -25,9 +18,20 @@
             </select>
         </div>
         <span class="text-danger row" asp-validation-for="TeamDivision"></span>
-        <div>
+        <div class="mt-4">
+            @if (Model.RegistrationPaid == true)
+            {
+                <p>Registraion Paid: @Model.PaymentDate</p>
+            }
+            else
+            {
+                <form method="post">
+                    <button id="paidButton" class="btn btn-primary" type="submit" asp-route-id="@Model.TeamId"
+                            asp-action="MarkPaid" asp-controller="AdminOperations">Mark as Paid</button>
+                </form>
+            }
             <button type="submit" class="btn btn-primary" asp-action="EditTeam">Update</button>
-            <button class="btn btn-secondary">Cancel</button>
+            <a asp-action="Index" asp-controller="Admin" class="btn btn-primary">Cancel</a>
         </div>
     </form>
 </div>

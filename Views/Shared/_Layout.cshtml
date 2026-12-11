@@ -23,17 +23,17 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Index">Teams</a>
+                            <a class="nav-link" asp-area="" asp-controller="Team" asp-action="Index">Teams</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             @if (User.HasClaim("IsAdmin", "true"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">
+                                    <a class="nav-link" asp-area="" asp-controller="Admin" asp-action="Index">
                                         Admin
                                         Actions
                                     </a>
@@ -49,7 +49,7 @@
                             <h5 class="text-center mb-0">Hello, @User.Identity.Name!</h5>
                             <div>
                                 <form method="post">
-                                    <button type="submit" class="nav-link text-dark" asp-area="" asp-controller="Auth"
+                                    <button type="submit" class="nav-link" asp-area="" asp-controller="Auth"
                                             asp-action="Logout">
                                         Logout
                                     </button>
