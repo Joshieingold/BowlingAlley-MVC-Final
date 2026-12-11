@@ -78,13 +78,45 @@ namespace ProjectDbStarter.Controllers
         [HttpPost]
         public IActionResult Register(TeamPlayerViewModel tpvm)
         {
+            if(!ModelState.IsValid || tpvm.Team == null || tpvm.Players == null)
+            {
+                return View(tpvm);
+            }
+
+            try {
             // Convert the team from tpvm to a normal team obj
+            Team regTeam = new(tpvm.Team);
             // Add the team to the db (This will create the id)
+            db.Add(regTeam);
+            db.SaveChanges();
             // get the id for the team from the new db object ref
+            int teamId = regTeam.TeamId;
             // create all normal player objs from tpvm.playerViewModels
-            // associate all players with the team id
+            List<Player> newPlayers = new();
+
+            foreach(var PlayerViewModel in tpvm.Players)
+            {
+                Player bowler = new(){
+                PlayerName = PlayerViewModel.PlayerName,
+                City = PlayerViewModel.City,
+                Province = PlayerViewModel.Province,
+                Email = PlayerViewModel.Email,
+                Phone = PlayerViewModel.Phone,
+                TeamId = regTeam.TeamId
+            };
             // add all players to the db.
-            return RedirectToAction("Index", "Home");
+            newPlayers.Add(bowler);
+            }
+            db.AddRange(newPlayers);
+            db.SaveChanges();
+            TempData["Success"] = $"Successfully registered \"{regTeam.TeamName}\"!";
+            return RedirectToAction("Index", "Admin");
+            } catch
+            {
+                ModelState.AddModelError("", "Unable to register this team/players.");
+                return View(tpvm);
+            } 
         }
     }
 }
+
