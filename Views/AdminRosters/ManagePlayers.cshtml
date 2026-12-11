@@ -68,10 +68,10 @@
                                 <td>@player.Phone</td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        <a class="btn btn-primary btn-sm"
-                                           href="/Admin/Rosters/EditPlayer?id=@player.PlayerId">Edit</a>
-                                        <a class="btn btn-danger btn-sm"
-                                           href="/Admin/Rosters/DeletePlayer?id=@player.PlayerId">Remove</a>
+                                        <a class="btn btn-primary" asp-action="EditPlayer" asp-controller="AdminRosters"
+                                           asp-route-id="@player.PlayerId">Edit</a>
+                                        <a class="btn btn-danger" asp-action="DeletePlayer" asp-controller="AdminRosters"
+                                           asp-route-id="@player.PlayerId">Remove</a>
                                     </div>
                                 </td>
                             </tr>
