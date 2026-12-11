@@ -22,39 +22,47 @@ public class AuthController(BowlingDbContext db) : Controller
     [HttpPost]
     public async Task<IActionResult> Login(LoginViewModel vm)
     {
-        // Find the user
-        BowlingUser? user = db.Users.FirstOrDefault(u => u.UserName == vm.Username);
-        // when the user is not found return
-        if (user == null)
+        try
         {
-            ModelState.AddModelError("", "Incorrect Username or Password");
-            return View(vm);
-        }
+            // Find the user
+            BowlingUser? user = db.Users.FirstOrDefault(u => u.UserName == vm.Username);
+            // when the user is not found return
+            if (user == null)
+            {
+                ModelState.AddModelError("", "Incorrect Username or Password");
+                return View(vm);
+            }
 
-        // Make sure the password is correct
-        PasswordHasher<BowlingUser> passHasher = new();
-        if (
-            passHasher.VerifyHashedPassword(user, user.PasswordHash, vm.Password)
-            == PasswordVerificationResult.Failed
-        )
+            // Make sure the password is correct
+            PasswordHasher<BowlingUser> passHasher = new();
+            if (
+                passHasher.VerifyHashedPassword(user, user.PasswordHash, vm.Password)
+                == PasswordVerificationResult.Failed
+            )
+            {
+                ModelState.AddModelError("", "Incorrect Username or Password");
+                return View(vm);
+            }
+
+            // Claims
+            // CS RECOMMENDS THIS NEW SYNTAX
+            List<Claim> claims =
+            [
+                new Claim(ClaimTypes.Name, user.UserName),
+                new Claim("IsAdmin", user.IsAdmin ? "true" : "false"),
+            ];
+
+            ClaimsIdentity ci = new(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            ClaimsPrincipal p = new(ci);
+
+            await HttpContext.SignInAsync(p);
+            return RedirectToAction("Index", "Home");
+        }
+        catch (Exception e)
         {
-            ModelState.AddModelError("", "Incorrect Username or Password");
-            return View(vm);
+            TempData["Failure"] = $"Encountered an unexpected error";
+            return RedirectToAction("Index", "Home");
         }
-
-        // Claims
-        // CS RECOMMENDS THIS NEW SYNTAX
-        List<Claim> claims =
-        [
-            new Claim(ClaimTypes.Name, user.UserName),
-            new Claim("IsAdmin", user.IsAdmin ? "true" : "false"),
-        ];
-
-        ClaimsIdentity ci = new(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        ClaimsPrincipal p = new(ci);
-
-        await HttpContext.SignInAsync(p);
-        return RedirectToAction("Index", "Home");
     }
 
     // User is logged out and cookie is removed
