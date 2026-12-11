@@ -10,6 +10,10 @@
         {
             <div class="alert alert-success p-3">@TempData["Success"]</div>
         }
+        @if (TempData["Failure"] != null)
+        {
+            <div class="alert alert-danger p-3">@TempData["Failure"]</div>
+        }
         <div class="d-flex justify-content-between">
             <h2 class="mb-3">Manage Players</h2>
             <div class="d-flex gap-2 mb-3">
@@ -31,7 +35,7 @@
                         </div>
 
                     </div>
-                    @if (@teamCollection.Players.Count < 4)
+                    @if (@teamCollection.Players.Count < BusinessConstants.MAX_PLAYERS)
                     {
                         <form method="post">
                             <a asp-route-teamId="@teamCollection.Team.TeamId" class="btn btn-primary shadow"
@@ -64,12 +68,10 @@
                                 <td>@player.Phone</td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        <a class="btn btn-primary btn-sm"
-                                           href="/Admin/Rosters/EditPlayer?id=@player.PlayerId">Edit</a>
-                                        <form action="/Admin/Rosters/RemovePlayer" method="post" class="d-inline">
-                                            <input type="hidden" name="id" value="@player.PlayerId" />
-                                            <button type="submit" class="btn btn-danger btn-sm">Remove</button>
-                                        </form>
+                                        <a class="btn btn-primary" asp-action="EditPlayer" asp-controller="AdminRosters"
+                                           asp-route-id="@player.PlayerId">Edit</a>
+                                        <a class="btn btn-danger" asp-action="DeletePlayer" asp-controller="AdminRosters"
+                                           asp-route-id="@player.PlayerId">Remove</a>
                                     </div>
                                 </td>
                             </tr>
@@ -79,7 +81,5 @@
             </div>
         
         }
-
-
     </div>
 </div>

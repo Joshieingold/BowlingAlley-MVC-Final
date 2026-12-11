@@ -9,7 +9,7 @@
         </div>
         <span class="text-danger row" asp-validation-for="TeamName"></span>
         <div>
-            <label for="teamDivision" class="form-label">Team Name</label>
+            <label for="teamDivision" class="form-label">Team Division</label>
             <select asp-for="TeamDivision" id="teamDivision" class="form-control">
                 @foreach (var d in Enum.GetValues<Division>())
                 {
@@ -31,7 +31,7 @@
                 </form>
             }
             <button type="submit" class="btn btn-primary" asp-action="EditTeam">Update</button>
-            <a asp-action="Index" asp-controller="Admin" class="btn btn-primary">Cancel</a>
+            <a class="btn btn-secondary" asp-action="Index" asp-controller="Admin">Cancel</a>
         </div>
     </form>
 </div>

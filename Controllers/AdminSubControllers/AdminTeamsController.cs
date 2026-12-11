@@ -10,7 +10,23 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     [HttpGet]
     public IActionResult CreateTeam()
     {
-        return View(new TeamViewModel());
+        try
+        {
+            // Verify that you cant have more than 50 teams.
+            List<Team> teams = [.. db.Teams];
+            if (teams.Count >= BusinessConstants.MAX_TEAMS)
+            {
+                TempData["Failure"] =
+                    $"There cannot be more than ${BusinessConstants.MAX_TEAMS}: Teams registered.";
+                return RedirectToAction("Index", "Admin");
+            }
+            return View(new TeamViewModel());
+        }
+        catch (Exception e)
+        {
+            TempData["Failure"] = $"Encountered an unexpected error";
+            return RedirectToAction("Index", "Admin");
+        }
     }
 
     [HttpPost]
@@ -22,16 +38,32 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
-            Team NewTeam = new(vm);
-            db.Add(NewTeam);
-            db.SaveChanges();
-            TempData["Success"] = $"Sucesfully created new Team: \"{NewTeam.TeamName}\".";
-            return RedirectToAction("Index", "Admin");
+            // Verify that you cant have more than 50 teams.
+            List<Team> teams = [.. db.Teams];
+            if (teams.Count >= BusinessConstants.MAX_TEAMS)
+            {
+                TempData["Failure"] =
+                    $"There cannot be more than ${BusinessConstants.MAX_TEAMS}: Teams registered.";
+                return RedirectToAction("Index", "Admin");
+            }
+            try
+            {
+                Team NewTeam = new(vm);
+                db.Add(NewTeam);
+                db.SaveChanges();
+                TempData["Success"] = $"Sucesfully created new Team: \"{NewTeam.TeamName}\".";
+                return RedirectToAction("Index", "Admin");
+            }
+            catch
+            {
+                ModelState.AddModelError("", "Cannot create this team!");
+                return View(vm);
+            }
         }
-        catch
+        catch (Exception e)
         {
-            ModelState.AddModelError("", "Cannot create this team!");
-            return View(vm);
+            TempData["Failure"] = $"Encountered an unexpected error";
+            return RedirectToAction("Index", "Admin");
         }
     }
 
@@ -39,15 +71,23 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     [HttpGet]
     public IActionResult EditTeam(int id)
     {
-        Team? foundTeam = db.Teams.FirstOrDefault(t => t.TeamId == id);
-        // Shouldnt be null
-        if (foundTeam == null)
+        try
         {
-            TempData["404"] = $"Team with ID: {id} Does not exist.";
-            return NotFound();
+            Team? foundTeam = db.Teams.FirstOrDefault(t => t.TeamId == id);
+            // Shouldnt be null
+            if (foundTeam == null)
+            {
+                TempData["404"] = $"Team with ID: {id} Does not exist.";
+                return NotFound();
+            }
+            TeamViewModel tvo = new(foundTeam);
+            return View(tvo);
         }
-        TeamViewModel tvo = new(foundTeam);
-        return View(tvo);
+        catch (Exception e)
+        {
+            TempData["Failure"] = $"Encountered an unexpected error";
+            return RedirectToAction("Index", "Admin");
+        }
     }
 
     // Update the Team from The ViewModel in the db
@@ -78,41 +118,57 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
     [HttpGet]
     public IActionResult DeleteTeam(int id)
     {
-        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
-        if (team == null)
+        try
         {
-            TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
-            return NotFound();
-        }
-        List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+            Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
+            if (team == null)
+            {
+                TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
+                return NotFound();
+            }
+            List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
 
-        TeamViewModel tvm = new(team);
-        List<PlayerViewModel> pvm = [];
-        foreach (Player p in players)
+            TeamViewModel tvm = new(team);
+            List<PlayerViewModel> pvm = [];
+            foreach (Player p in players)
+            {
+                pvm.Add(new(p));
+            }
+            TeamPlayerViewModel tpvm = new(tvm, pvm);
+
+            return View(tpvm);
+        }
+        catch (Exception e)
         {
-            pvm.Add(new(p));
+            TempData["Failure"] = $"Encountered an unexpected error";
+            return RedirectToAction("Index", "Admin");
         }
-        TeamPlayerViewModel tpvm = new(tvm, pvm);
-
-        return View(tpvm);
     }
 
     [HttpPost, ActionName("DeleteTeam")]
     public IActionResult DeleteTeamConfirm(int id)
     {
-        Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
-        if (team == null)
+        try
         {
-            TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
-            return NotFound();
+            Team? team = db.Teams.FirstOrDefault(t => t.TeamId == id);
+            if (team == null)
+            {
+                TempData["404"] = $"Could not find the Team ID: {id} to Delete.";
+                return NotFound();
+            }
+
+            List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+            db.Players.RemoveRange(players);
+            db.Teams.Remove(team);
+            db.SaveChanges();
+
+            TempData["Success"] = $"Team: {team.TeamName} was deleted.";
+            return RedirectToAction("Index", "Admin");
         }
-
-        List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
-        db.Players.RemoveRange(players);
-        db.Teams.Remove(team);
-        db.SaveChanges();
-
-        TempData["Success"] = $"Team: {team.TeamName} was deleted.";
-        return RedirectToAction("Index", "Admin");
+        catch (Exception e)
+        {
+            TempData["Failure"] = $"Encountered an unexpected error";
+            return RedirectToAction("Index", "Admin");
+        }
     }
 }

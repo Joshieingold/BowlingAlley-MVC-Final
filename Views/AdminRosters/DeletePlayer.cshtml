@@ -1,0 +1,39 @@
+@using ProjectDbStarter.Models
+@model PlayerViewModel
+
+<div class="container">
+    <h2>Delete Player</h2>
+
+    <p>Are you sure you want to delete <strong>@Model.PlayerName</strong>?</p>
+
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Player ID</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Province</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.PlayerId</td>
+                <td>@Model.PlayerName</td>
+                <td>@Model.City</td>
+                <td>@Model.Province</td>
+                <td>@Model.Email</td>
+                <td>@Model.Phone</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex gap-3 flex-row">
+        <form action="/Admin/Rosters/DeletePlayer" method="post">
+            <input type="hidden" name="id" value="@Model.PlayerId" />
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        </form>
+        <a href="/Admin/Rosters/ManagePlayers?teamId=@Model.TeamId" class="btn btn-secondary">Cancel</a>
+    </div>
+</div>

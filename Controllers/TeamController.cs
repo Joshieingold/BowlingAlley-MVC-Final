@@ -4,7 +4,7 @@ using ProjectDbStarter.Models;
 
 namespace ProjectDbStarter.Controllers
 {
-    [Authorize]
+    [AllowAnonymous]
     public class TeamController(BowlingDbContext db) : Controller
     {
         // Shows a static page directing user of choices
@@ -18,55 +18,125 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Paid()
         {
-            // Filtered By Division, then Team name for clairity
-            List<Team> teams =
-            [
-                .. db
-                    .Teams.OrderBy(d => d.TeamDivision)
-                    .ThenBy(t => t.TeamName)
-                    .Where(t => t.RegistrationPaid == true),
-            ];
+            try
+            {
+                // Filtered By Division, then Team name for clairity
+                List<Team> teams =
+                [
+                    .. db
+                        .Teams.OrderBy(d => d.TeamDivision)
+                        .ThenBy(t => t.TeamName)
+                        .Where(t => t.RegistrationPaid == true),
+                ];
 
-            return View(teams);
+                return View(teams);
+            }
+            catch (Exception e)
+            {
+                TempData["Failure"] = $"Encountered an unexpected error";
+                return RedirectToAction("Index", "Team");
+            }
         }
 
         // Shows a READ ONLY details for a team including players
         [HttpGet]
         public IActionResult Details(int id)
         {
-            Team? entry = db.Teams.FirstOrDefault(e => e.TeamId == id);
-            List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
+            try
+            {
+                Team? entry = db.Teams.FirstOrDefault(e => e.TeamId == id);
+                List<Player> players = [.. db.Players.Where(p => p.TeamId == id)];
 
-            // validation
-            if (entry == null)
-            {
-                TempData["404"] = $"Could not find the Team ID: {id}.";
-                return NotFound();
+                // validation
+                if (entry == null)
+                {
+                    TempData["404"] = $"Could not find the Team ID: {id}.";
+                    return NotFound();
+                }
+                TeamViewModel theTeam = new(entry);
+                // Players may be empty but that would be descriptive
+                List<PlayerViewModel> thePlayers = [];
+                foreach (Player p in players)
+                {
+                    PlayerViewModel pvm = new(p);
+                    thePlayers.Add(pvm);
+                }
+                TeamPlayerViewModel tpvm = new(theTeam, thePlayers);
+                return View(tpvm);
             }
-            TeamViewModel theTeam = new(entry);
-            // Players may be empty but that would be descriptive
-            List<PlayerViewModel> thePlayers = [];
-            foreach (Player p in players)
+            catch (Exception e)
             {
-                PlayerViewModel pvm = new(p);
-                thePlayers.Add(pvm);
+                TempData["Failure"] = $"Encountered an unexpected error";
+                return RedirectToAction("Index", "Team");
             }
-            TeamPlayerViewModel tpvm = new(theTeam, thePlayers);
-            return View(tpvm);
         }
 
-        // TODO: Shows a view for registering a team form
+        // Shows a view for registering a team and its players
         [HttpGet]
         public IActionResult Register()
         {
-            return View();
+            TeamPlayerViewModel tpvm = new();
+            TeamViewModel tvm = new();
+
+            for (int i = 0; i < BusinessConstants.MAX_PLAYERS; i++)
+            {
+                PlayerViewModel currentPlayer = new();
+                tpvm.Players.Add(currentPlayer);
+            }
+            tpvm.Team = tvm;
+            return View(tpvm);
         }
 
-        // TODO: Adds the team in the db if it meets criteria
+        // Adds the team in the db if it meets criteria
         [HttpPost]
-        public IActionResult Register(TeamViewModel vm)
+        public IActionResult Register(TeamPlayerViewModel tpvm)
         {
-            return View();
+            if (!ModelState.IsValid || tpvm.Team == null || tpvm.Players == null)
+            {
+                return View(tpvm);
+            }
+            // Cannot have more than 50 teams registered!
+            if (db.Teams.Count() >= BusinessConstants.MAX_TEAMS)
+            {
+                TempData["Failure"] = "Sorry we are not accepting any more teams at the moment.";
+                return View(tpvm);
+            }
+
+            try
+            {
+                // Convert the team from tpvm to a normal team obj
+                Team regTeam = new(tpvm.Team);
+                // Add the team to the db (This will create the id)
+                db.Add(regTeam);
+                db.SaveChanges();
+                // get the id for the team from the new db object ref
+                Team? dbRegTeam = db.Teams.FirstOrDefault(t => t.TeamName == tpvm.Team.TeamName);
+                // Make sure we found it again
+                if (dbRegTeam == null)
+                {
+                    return View(tpvm);
+                }
+                int teamId = dbRegTeam.TeamId;
+                // create all normal player objs from tpvm.playerViewModels
+                List<Player> newPlayers = new();
+                foreach (PlayerViewModel pvm in tpvm.Players)
+                {
+                    Player bowler = new(pvm);
+                    bowler.TeamId = regTeam.TeamId;
+                    // add all players to the db.
+                    newPlayers.Add(bowler);
+                }
+                db.Players.AddRange(newPlayers);
+                db.SaveChanges();
+                TempData["Success"] =
+                    $"Successfully registered \"{regTeam.TeamName}\"! Contact an Admin and pay your registraion fee to be listed!";
+                return RedirectToAction("Paid", "Team");
+            }
+            catch
+            {
+                ModelState.AddModelError("", "Unable to register this team/players.");
+                return View(tpvm);
+            }
         }
     }
 }
