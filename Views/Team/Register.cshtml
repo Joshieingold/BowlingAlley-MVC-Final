@@ -1,6 +1,11 @@
 @model TeamPlayerViewModel
 
 <div class="container">
+    @if (TempData["Failure"] != null)
+    {
+        <div class="alert alert-danger p-3">@TempData["Failure"]</div>
+    }
+    <div class="text-danger" asp-validation-summary="All"></div>
     <h2>Register Your Team!</h2>
 
     <form method="POST">

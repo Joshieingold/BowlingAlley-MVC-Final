@@ -79,6 +79,12 @@ namespace ProjectDbStarter.Controllers
             {
                 return View(tpvm);
             }
+            // Cannot have more than 50 teams registered!
+            if (db.Teams.Count() >= BusinessConstants.MAX_TEAMS)
+            {
+                TempData["Failure"] = "Sorry we are not accepting any more teams at the moment.";
+                return View(tpvm);
+            }
 
             try
             {
@@ -106,8 +112,9 @@ namespace ProjectDbStarter.Controllers
                 }
                 db.Players.AddRange(newPlayers);
                 db.SaveChanges();
-                TempData["Success"] = $"Successfully registered \"{regTeam.TeamName}\"!";
-                return RedirectToAction("Index", "Admin");
+                TempData["Success"] =
+                    $"Successfully registered \"{regTeam.TeamName}\"! Contact an Admin and pay your registraion fee to be listed!";
+                return RedirectToAction("Paid", "Team");
             }
             catch
             {
