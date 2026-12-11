@@ -6,9 +6,8 @@
         <div>
             <label for="TeamName" class="form-label">Team Name</label>
             <input asp-for="TeamName" class="form-control" />
-            <!-- I don't think we need three seperate validation spans for the same form, so I commented out the other two -->
 
-            <!--        <span asp-validation-for="TeamName" class="text-danger"></span> -->
+            <span asp-validation-for="TeamName" class="text-danger"></span>
 
             <label asp-for="TeamDivision" class="form-label">Team Division</label>
             <select asp-for="TeamDivision" class="form-select">
@@ -17,7 +16,7 @@
                     <option value="@d">@d</option>
                 }
             </select>
-            <!--          <span asp-validation-for="TeamDivision" class="text-danger"></span> -->
+            <span asp-validation-for="TeamDivision" class="text-danger"></span>
 
         </div>
         <button type="submit" asp-action="CreateTeam" class="btn btn-primary">Create Team</button>
