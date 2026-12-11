@@ -16,7 +16,7 @@
         </div>
         <span class="text-danger row" asp-validation-for="TeamName"></span>
         <div>
-            <label for="teamDivision" class="form-label">Team Name</label>
+            <label for="teamDivision" class="form-label">Team Division</label>
             <select asp-for="TeamDivision" id="teamDivision" class="form-control">
                 @foreach (var d in Enum.GetValues<Division>())
                 {
@@ -27,7 +27,7 @@
         <span class="text-danger row" asp-validation-for="TeamDivision"></span>
         <div>
             <button type="submit" class="btn btn-primary" asp-action="EditTeam">Update</button>
-            <button class="btn btn-secondary">Cancel</button>
+            <a class="btn btn-secondary" asp-action="Index" asp-controller="Admin">Cancel</a>
         </div>
     </form>
 </div>
