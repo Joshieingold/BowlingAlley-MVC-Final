@@ -17,7 +17,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             if (teams.Count >= BusinessConstants.MAX_TEAMS)
             {
                 TempData["Failure"] =
-                    $"There cannot be more than ${BusinessConstants.MAX_TEAMS}: Teams registered.";
+                    $"There cannot be more than {BusinessConstants.MAX_TEAMS} Teams registered.";
                 return RedirectToAction("Index", "Admin");
             }
             return View(new TeamViewModel());

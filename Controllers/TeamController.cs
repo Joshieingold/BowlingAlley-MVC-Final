@@ -98,10 +98,10 @@ namespace ProjectDbStarter.Controllers
             // Cannot have more than 50 teams registered!
             if (db.Teams.Count() >= BusinessConstants.MAX_TEAMS)
             {
-                TempData["Failure"] = "Sorry we are not accepting any more teams at the moment.";
+                TempData["Failure"] = "Sorry, we are not accepting any more teams at the moment.";
                 return View(tpvm);
             }
-
+            
             try
             {
                 // Convert the team from tpvm to a normal team obj
