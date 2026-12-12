@@ -1,74 +1,104 @@
-/*Custom Colour Palette*/
-
 :root {
-  --p-coral: #ffa69e;
-  --p-creamy: #faf3dd;
-  --p-aqua: #b8f2e6;
-  --p-icy: #aed9e0;
-  --p-slate: #5e6472;
+    --p-coral: #ffa69e;
+    --p-creamy: #faf3dd;
+    --p-aqua: #b8f2e6;
+    --p-icy: #aed9e0;
+    --p-slate: #5e6472;
 
-  --bs-body-bg: var(--p-slate);
-  --bs-body-color: var(--p-creamy);
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-}
+    --p-ink: #0d1f2d;
+    --p-blue-slate: #546a7b;
+    --p-cool-steel: #9ea3b0;
+    --p-soft-blush: #fae1df;
+    --p-desert-sand: #e4c3ad;
 
-h1,
-h2,
-h3 {
-  color: var(--p-aqua);
-}
+    --font: var(--p-ink);
+    --bubble: var(--p-cool-steel);
+    --bubble-header: var(--p-blue-slate);
+    --bubble-font: var(--p-ink);
+    --header: var(--p-desert-sand);
+    --bg: var(--p-soft-blush);
 
-h5 {
-  color: var(--p-coral);
-}
-
-.table th {
-  background-color: var(--p-icy);
-  color: var(--p-slate);
-}
-
-.table td {
-  background-color: var(--p-creamy);
-  color: var(--p-slate);
-}
-
-.btn-primary {
-  --bs-btn-color: var(--p-slate);
-  --bs-btn-bg: var(--p-coral);
-  --bs-btn-border-color: var(--p-aqua);
-
-  --bs-btn-hover-color: var(--p-coral);
-  --bs-btn-hover-bg: var(--p-slate);
-  --bs-btn-hover-border-color: var(--p-aqua);
-}
-
-img {
-  border-radius: 20px;
-  border-style: double;
-  border-color: var(--p-aqua);
-}
-
-nav {
-  background-color: var(--p-slate);
-}
-
-.nav-link {
-  color: var(--p-creamy);
-}
-
-.navbar-brand {
-  color: var(--p-aqua);
-  font-weight: bolder;
+    --bs-body-bg: var(--bg);
+    --bs-body-color: var(--font);
 }
 
 html {
-  font-size: 14px;
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    margin-bottom: 60px;
+}
+
+.table th {
+    background-color: var(--p-icy);
+    color: var(--font);
+}
+
+.table td {
+    background-color: var(--p-creamy);
+    color: var(--p-slate);
+}
+
+.btn-primary {
+    --bs-btn-color: var(--p-slate);
+    --bs-btn-bg: var(--p-coral);
+    --bs-btn-border-color: var(--p-aqua);
+
+    --bs-btn-hover-color: var(--p-creamy);
+    --bs-btn-hover-bg: var(--p-slate);
+    --bs-btn-hover-border-color: var(--p-aqua);
+
+    --bs-btn-active-color: var(--p-creamy);
+    --bs-btn-active-bg: var(--p-ink);
+    --bs-btn-active-border-color: var(--p-aqua);
+}
+
+.card {
+    --bs-card-bg: var(--bubble);
+    --bs-card-border-color: var(--bubble-header);
+    color: var(--bubble-font);
+}
+
+.card img,
+img.img-framed {
+    border-radius: 20px;
+    border-style: double;
+    border-color: var(--bubble);
+}
+
+nav {
+    background-color: var(--header);
+}
+
+.nav-link {
+    color: var(--font);
+    transition: 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+    color: var(--p-blue-slate);
+}
+
+.navbar-brand {
+    color: var(--font);
+    font-weight: 500;
+    transition: 0.2s ease-in-out;
+}
+
+.navbar-brand:hover {
+    color: var(--bubble);
+    scale: 1.02;
 }
 
 .btn:focus,
@@ -76,27 +106,18 @@ html {
 .btn-link.nav-link:focus,
 .form-control:focus,
 .form-check-input:focus {
-  box-shadow:
-    0 0 0 0.1rem white,
-    0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
+    box-shadow:
+        0 0 0 0.1rem var(--bg),
+        0 0 0 0.25rem var(--p-blue-slate);
 }
 
 .form-floating > .form-control-plaintext::placeholder,
 .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder,
 .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
 }
