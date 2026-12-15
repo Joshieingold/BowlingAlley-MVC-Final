@@ -4,6 +4,7 @@
     --p-aqua: #b8f2e6;
     --p-icy: #aed9e0;
     --p-slate: #5e6472;
+    --p-slate-drk: #2f3239;
 
     --p-ink: #0d1f2d;
     --p-blue-slate: #546a7b;
@@ -12,11 +13,11 @@
     --p-desert-sand: #e4c3ad;
 
     --font: var(--p-ink);
-    --bubble: var(--p-cool-steel);
-    --bubble-header: var(--p-blue-slate);
-    --bubble-font: var(--p-ink);
-    --header: var(--p-desert-sand);
-    --bg: var(--p-soft-blush);
+    --bubble: var(--p-aqua);
+    --bubble-header: var(--p-icy);
+    --bubble-font: white;
+    --header: var(--p-slate-drk);
+    --bg: var(--p-slate);
 
     --bs-body-bg: var(--bg);
     --bs-body-color: var(--font);
