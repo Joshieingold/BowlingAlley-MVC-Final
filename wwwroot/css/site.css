@@ -1,31 +1,106 @@
 :root {
-    --p-coral: #ffa69e;
-    --p-creamy: #faf3dd;
-    --p-aqua: #b8f2e6;
-    --p-icy: #aed9e0;
-    --p-slate: #5e6472;
-    --p-slate-drk: #2f3239;
-
-    --p-ink: #0d1f2d;
-    --p-blue-slate: #546a7b;
-    --p-cool-steel: #9ea3b0;
-    --p-soft-blush: #fae1df;
-    --p-desert-sand: #e4c3ad;
-
-    --font: var(--p-ink);
-    --bubble: var(--p-aqua);
-    --bubble-header: var(--p-icy);
-    --bubble-font: white;
-    --header: var(--p-slate-drk);
-    --bg: var(--p-slate);
+    --table-txt: #faf3dd;
+    --bg: #4d6cfa;
+    --p: #aed9e0;
+    --button: #c93b9b;
+    --button-border: var(--p);
+    --button-click: #e41899;
+    --bubble: #8ca1ff;
+    --contrast: #041160;
 
     --bs-body-bg: var(--bg);
-    --bs-body-color: var(--font);
+    --bs-body-color: var(--p);
+    font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+.hero-banner {
+    margin-top: 100px;
+    min-height: 65vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)),
+        url("https://wallpaperaccess.com/full/1758125.jpg") center/cover
+            no-repeat;
+}
+
+h5 {
+    color: var(--contrast);
+}
+
+.table th {
+    background-color: var(--contrast);
+    color: var(--button);
+}
+
+.table td {
+    background-color: var(--bubble);
+    color: var(--contrast);
+    font-weight: bold;
+}
+
+.form-control {
+    background-color: var(--bubble);
+    color: #041160;
+}
+
+.teams-card {
+    background-color: var(--contrast);
+    border-radius: 20px;
+}
+
+.team-info-box {
+    background-color: var(--dark);
+    color: var(--table-txt);
+}
+
+.team-info-box h6 {
+    color: var(--p);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--button);
+    --bs-btn-border-color: var(--p);
+
+    --bs-btn-hover-color: var(--button-click);
+    --bs-btn-hover-bg: var(--p);
+    --bs-btn-hover-border-color: var(--p);
+}
+
+img {
+    border-radius: 20px;
+    border-style: double;
+    border-color: var(--p);
+}
+
+nav {
+    background-color: var(--bubble);
+}
+
+.nav-link {
+    color: var(--table-txt);
+}
+
+.nav-link:hover {
+    color: var(--button);
+}
+
+.navbar-brand {
+    color: var(--contrast);
+    font-weight: bolder;
+}
+
+.teams-banner {
+    min-height: 15vh;
+    color: var(--p);
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url("https://img.freepik.com/free-photo/bowling-alley-neon-lights_23-2151697064.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 html {
-    position: relative;
-    min-height: 100%;
     font-size: 14px;
 }
 
@@ -35,81 +110,23 @@ html {
     }
 }
 
-body {
-    font-family:
-        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-    margin-bottom: 60px;
-}
-
-.table th {
-    background-color: var(--p-icy);
-    color: var(--font);
-}
-
-.table td {
-    background-color: var(--p-creamy);
-    color: var(--p-slate);
-}
-
-.btn-primary {
-    --bs-btn-color: var(--p-slate);
-    --bs-btn-bg: var(--p-coral);
-    --bs-btn-border-color: var(--p-aqua);
-
-    --bs-btn-hover-color: var(--p-creamy);
-    --bs-btn-hover-bg: var(--p-slate);
-    --bs-btn-hover-border-color: var(--p-aqua);
-
-    --bs-btn-active-color: var(--p-creamy);
-    --bs-btn-active-bg: var(--p-ink);
-    --bs-btn-active-border-color: var(--p-aqua);
-}
-
-.card {
-    --bs-card-bg: var(--bubble);
-    --bs-card-border-color: var(--bubble-header);
-    color: var(--bubble-font);
-}
-
-.card img,
-img.img-framed {
-    border-radius: 20px;
-    border-style: double;
-    border-color: var(--bubble);
-}
-
-nav {
-    background-color: var(--header);
-}
-
-.nav-link {
-    color: var(--font);
-    transition: 0.2s ease-in-out;
-}
-
-.nav-link:hover {
-    color: var(--p-blue-slate);
-}
-
-.navbar-brand {
-    color: var(--font);
-    font-weight: 500;
-    transition: 0.2s ease-in-out;
-}
-
-.navbar-brand:hover {
-    color: var(--bubble);
-    scale: 1.02;
-}
-
 .btn:focus,
 .btn:active:focus,
 .btn-link.nav-link:focus,
 .form-control:focus,
 .form-check-input:focus {
     box-shadow:
-        0 0 0 0.1rem var(--bg),
-        0 0 0 0.25rem var(--p-blue-slate);
+        0 0 0 0.1rem white,
+        0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
 }
 
 .form-floating > .form-control-plaintext::placeholder,
