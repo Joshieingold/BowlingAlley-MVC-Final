@@ -1,3 +1,105 @@
+:root {
+    --table-txt: #faf3dd;
+    --bg: #4d6cfa;
+    --p: #aed9e0;
+    --button: #c93b9b;
+    --button-border: var(--p);
+    --button-click: #e41899;
+    --bubble: #8ca1ff;
+    --contrast: #041160;
+
+    --bs-body-bg: var(--bg);
+    --bs-body-color: var(--p);
+    font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+.hero-banner {
+    margin-top: 100px;
+    min-height: 65vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)),
+        url("https://wallpaperaccess.com/full/1758125.jpg") center/cover
+            no-repeat;
+}
+
+h5 {
+    color: var(--contrast);
+}
+
+.table th {
+    background-color: var(--contrast);
+    color: var(--button);
+}
+
+.table td {
+    background-color: var(--bubble);
+    color: var(--contrast);
+    font-weight: bold;
+}
+
+.form-control {
+    background-color: var(--bubble);
+    color: #041160;
+}
+
+.teams-card {
+    background-color: var(--contrast);
+    border-radius: 20px;
+}
+
+.team-info-box {
+    background-color: var(--dark);
+    color: var(--table-txt);
+}
+
+.team-info-box h6 {
+    color: var(--p);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--button);
+    --bs-btn-border-color: var(--p);
+
+    --bs-btn-hover-color: var(--button-click);
+    --bs-btn-hover-bg: var(--p);
+    --bs-btn-hover-border-color: var(--p);
+}
+
+img {
+    border-radius: 20px;
+    border-style: double;
+    border-color: var(--p);
+}
+
+nav {
+    background-color: var(--bubble);
+}
+
+.nav-link {
+    color: var(--table-txt);
+}
+
+.nav-link:hover {
+    color: var(--button);
+}
+
+.navbar-brand {
+    color: var(--contrast);
+    font-weight: bolder;
+}
+
+.teams-banner {
+    min-height: 15vh;
+    color: var(--p);
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url("https://img.freepik.com/free-photo/bowling-alley-neon-lights_23-2151697064.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 html {
     font-size: 14px;
 }

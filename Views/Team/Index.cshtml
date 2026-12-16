@@ -1,9 +1,16 @@
-﻿<div class="container">
+﻿<section class="teams-banner d-flex align-items-center justify-content-center text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-0">Teams</h1>
+    </div>
+</section>
+
+<div class="container mt-5">
     <div class="d-flex justify-content-between gap-3">
-        <div class="card p-3 w-50 d-flex flex-column justify-content-between">
+        <div class="card teams-card p-3 w-50 d-flex flex-column justify-content-between">
             <div class="img-wrapper h-75 w-100">
                 <img class="img-fluid h-100 w-100"
-                     src="https://upload.wikimedia.org/wikipedia/commons/f/fd/US_Navy_090819-N-2259V-119_A_Sailor_releases_the_ball_down_the_lane_at_a_bowling_competition_during_the_2009_San_Diego_Surface_Line_Week.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" />
+                     src="https://www.bowlingknowledge.com/wp-content/uploads/2023/03/Always-Be-Ready-to-Bowl.jpg" />
+                     
             </div>
             <div>
                 <h3 class="text-center">See the Competition!</h3>
@@ -14,17 +21,20 @@
                 <a asp-action="Paid" class="btn btn-primary w-100">View</a>
             </div>
         </div>
-        <div class="card p-3 w-50 d-flex flex-column justify-content-between">
+
+        <div class="card teams-card p-3 w-50 d-flex flex-column justify-content-between">
             <div class="img-wrapper h-75 w-100">
                 <img class="img-fluid h-100 w-100"
-                     src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYCLblv4PUSgV4LaH0YNYbuBFn86QN5wMcjxdYq53IdeB2i3esDPgQu5NA&s=10" />
+                     src="https://i.pinimg.com/originals/45/4d/94/454d9442389ed36495aec43022f2898f.jpg" />
             </div>
-            <h3 class="text-center">Sign Up!</h3>
-            <p class="text-center">
-                Think you've got what it takes to beat the legends of the league? Sign up with your
-                team of 4 players!
-            </p>
-            <a class="btn btn-primary" asp-action="Register">Sign Up!</a>
+            <div>
+                <h3 class="text-center">Sign Up!</h3>
+                <p class="text-center">
+                    Think you've got what it takes to beat the legends of the league? Sign up with your
+                    team of 4 players!
+                </p>
+                <a class="btn btn-primary w-100" asp-action="Register">Sign Up!</a>
+            </div>
         </div>
     </div>
 </div>

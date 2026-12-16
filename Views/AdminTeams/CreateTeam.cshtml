@@ -1,5 +1,4 @@
 @model TeamViewModel
-
 <div class="container">
     <div class="alert alert-danger" asp-validation-summary="ModelOnly"></div>
     <form method="POST" class="d-flex flex-column gap-3">
@@ -20,6 +19,9 @@
                 <span asp-validation-for="TeamDivision" class="text-danger"></span>
             </div>
         </div>
-        <button type="submit" asp-action="CreateTeam" class="btn btn-primary">Create Team</button>
+        <div>
+            <button type="submit" asp-action="CreateTeam" class="btn btn-primary">Create Team</button>
+            <a asp-action="Index" asp-controller="Admin" class="btn btn-primary">Cancel</a>
+        </div>
     </form>
 </div>

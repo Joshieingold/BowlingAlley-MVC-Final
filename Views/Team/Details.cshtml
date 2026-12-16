@@ -1,26 +1,34 @@
 @model TeamPlayerViewModel
 
-<div class="container">
-    <h2>Team Details</h2>
-    <div class="d-flex justify-content-between">
-        <div>
-            <label for="Name">Name</label>
-            <p>@Model.Team.TeamName</p>
-        </div>
-        <div>
-            <label for="Division">Division</label>
-            <p>@Model.Team.TeamDivision</p>
-        </div>
-        <div>
-            <label for="Registration">Registration Paid</label>
-            <p>@Model.Team.RegistrationPaid</p>
-        </div>
-        <div>
-            <label for="Payment">Payment Date</label>
-            <p>@(Model.Team.PaymentDate != null ? Model.Team.PaymentDate : "Unpaid")</p>
+<section class="teams-banner d-flex align-items-center justify-content-center text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-0">Team Details</h1>
+    </div>
+</section>
+<div class="container mt-4">
+    <div class="team-info-box p-4 rounded-3">
+        <div class="d-flex justify-content-between flex-wrap gap-3">
+            <div>
+                <h6 class="text-uppercase mb-1">Name:</h6>
+                <p class="fs-5 mb-0">@Model.Team.TeamName</p>
+            </div>
+            <div>
+                <h6 class="text-uppercase mb-1">Division:</h6>
+                <p class="fs-5 mb-0">@Model.Team.TeamDivision</p>
+            </div>
+            <div>
+                <h6 class="text-uppercase mb-1">Registration Paid:</h6>
+                <p class="fs-5 mb-0">@Model.Team.RegistrationPaid</p>
+            </div>
+            <div>
+                <h6 class="text-uppercase mb-1">Payment Date:</h6>
+                <p class="fs-5 mb-0">@(Model.Team.PaymentDate != null ? Model.Team.PaymentDate : "Unpaid")</p>
+            </div>
         </div>
     </div>
+</div>
 
+<div class="container mt-4">
     <table class="table table-striped table-bordered align-middle">
         <thead>
             <tr>
@@ -40,5 +48,6 @@
             }
         </tbody>
     </table>
+</div>
 </div>
 
