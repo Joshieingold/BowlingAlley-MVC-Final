@@ -41,7 +41,6 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             // Verify Team name does not exist
             if (DuplicateTeamNameExists(vm.TeamName ?? ""))
             {
-                Console.WriteLine("Does this fucking fire?");
                 ModelState.AddModelError(
                     nameof(vm.TeamName), // Error is associated with the Team Name input
                     $"A team named \"{vm.TeamName}\" already exists."
@@ -111,8 +110,10 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
+            Console.WriteLine("HELLOOOO");
             if (DuplicateTeamNameExists(vm.TeamName ?? ""))
             {
+                Console.WriteLine("Does this fucking fire?");
                 ModelState.AddModelError(
                     nameof(vm.TeamName), // Error is associated with the Team Name input
                     $"A team named \"{vm.TeamName}\" already exists."
@@ -197,7 +198,7 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         {
             return true;
         }
-        string lowercaseName = newTeamName;
+        string lowercaseName = newTeamName.ToLower();
         return db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
     }
 }

@@ -8,11 +8,11 @@
     <div class="container-fluid">
         @if (TempData["Success"] != null)
         {
-            <div class="alert alert-success p-3">@TempData["Success"]</div>
+            <div class="alert mt-3 alert-success p-3">@TempData["Success"]</div>
         }
         @if (TempData["Failure"] != null)
         {
-            <div class="alert alert-danger p-3">@TempData["Failure"]</div>
+            <div class="alert mt-3 alert-danger p-3">@TempData["Failure"]</div>
         }
         <div id="Title-Container" class="mt-4 mb-4">
             <div class="d-flex justify-content-between">
