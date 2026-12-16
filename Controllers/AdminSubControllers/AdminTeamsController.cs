@@ -41,11 +41,11 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             // Verify Team name does not exist
             if (DuplicateTeamNameExists(vm.TeamName ?? ""))
             {
+                Console.WriteLine("Does this fucking fire?");
                 ModelState.AddModelError(
                     nameof(vm.TeamName), // Error is associated with the Team Name input
                     $"A team named \"{vm.TeamName}\" already exists."
                 );
-
                 return View(vm);
             }
             // Verify that you cant have more than 50 teams.
@@ -111,16 +111,12 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
-            // Make sure they cannot name a team the same thing
-            string lowercaseName = vm.TeamName?.ToLower() ?? "";
-            bool duplicateExists = db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
             if (DuplicateTeamNameExists(vm.TeamName ?? ""))
             {
                 ModelState.AddModelError(
                     nameof(vm.TeamName), // Error is associated with the Team Name input
                     $"A team named \"{vm.TeamName}\" already exists."
                 );
-
                 return View(vm);
             }
             Team t = new(vm);
