@@ -1,8 +1,12 @@
 @using ProjectDbStarter.Models
 @model TeamPlayerViewModel
 
-<div class="container">
-    <h2>Delete Team</h2>
+<section class="teams-banner d-flex align-items-center justify-content-center text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-0">Delete Team</h1>
+    </div>
+</section>
+<div class="container mt-4 delete-msg">
 
     <p>Are you sure you want to delete <strong>@Model.Team.TeamName</strong>?</p>
 

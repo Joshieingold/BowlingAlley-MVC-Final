@@ -18,7 +18,9 @@
         {
             <div class="alert alert-success p-3">@TempData["Success"]</div>
         }
-        <a asp-action="Index" asp-controller="Team" class="btn btn-primary mt-3">Return to Details</a>
+        <div class="d-flex justify-content-end ">
+            <a asp-action="Index" asp-controller="Team" class="btn btn-primary mt-3">Return to Details</a>
+        </div>
         <table class="table table-striped table-bordered align-middle mt-3">
             <thead class="table-light">
                 <tr>

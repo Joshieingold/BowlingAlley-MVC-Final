@@ -8,20 +8,21 @@
         <div class="col-12 col-md-8 col-lg-6 col-xl-5">
             <div class="card shadow rounded">
                 <div class="card-body p-5 text-center">
-                    <h3 class="mb-5">Sign in</h3>
+                    <h1 class="mb-5">Login</h1>
                     <form method="post">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                         <div data-mdb-input-init class="form-outline mb-4">
-                            <label for="username" class="row form-label">Username</label>
+                            <label for="username" class="row form-label create-label">Username</label>
                             <input asp-for="Username" id="UsernameInput" class="row form-control" type="text" />
                             <span class="text-danger row mt-1" asp-validation-for="Username"></span>
                         </div>
                         <div data-mdb-input-init class="form-outline mb-4">
-                            <label for="password" class="row form-label">Password</label>
+                            <label for="password" class="row form-label create-label">Password</label>
                             <input asp-for="Password" class="row form-control" id="PasswordInput" type="password" />
                             <span class="text-danger row mt-1" asp-validation-for="Password"></span>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-md "id="LoginButton" asp-action="Login">Login</button>
+                        <button type="submit" class="btn btn-primary btn-md " id="LoginButton"
+                                asp-action="Login">Login</button>
                     </form>
                 </div>
             </div>
