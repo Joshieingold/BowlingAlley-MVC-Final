@@ -39,14 +39,13 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         try
         {
             // Verify Team name does not exist
-            string lowercaseName = vm.TeamName?.ToLower() ?? "";
-            bool duplicateExists = db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
-            if (duplicateExists)
+            if (DuplicateTeamNameExists(vm.TeamName ?? ""))
             {
                 ModelState.AddModelError(
                     nameof(vm.TeamName), // Error is associated with the Team Name input
                     $"A team named \"{vm.TeamName}\" already exists."
                 );
+
                 return View(vm);
             }
             // Verify that you cant have more than 50 teams.
@@ -112,6 +111,18 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
+            // Make sure they cannot name a team the same thing
+            string lowercaseName = vm.TeamName?.ToLower() ?? "";
+            bool duplicateExists = db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
+            if (DuplicateTeamNameExists(vm.TeamName ?? ""))
+            {
+                ModelState.AddModelError(
+                    nameof(vm.TeamName), // Error is associated with the Team Name input
+                    $"A team named \"{vm.TeamName}\" already exists."
+                );
+
+                return View(vm);
+            }
             Team t = new(vm);
             db.Teams.Update(t);
             db.SaveChanges();
@@ -181,5 +192,16 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             TempData["Failure"] = $"Encountered an unexpected error";
             return RedirectToAction("Index", "Admin");
         }
+    }
+
+    private bool DuplicateTeamNameExists(string? newTeamName)
+    {
+        // Not technically duplicate but shouldnt happen
+        if (newTeamName == null)
+        {
+            return true;
+        }
+        string lowercaseName = newTeamName;
+        return db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
     }
 }
