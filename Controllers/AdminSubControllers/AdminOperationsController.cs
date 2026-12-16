@@ -61,6 +61,7 @@ public class AdminOperationsController(BowlingDbContext db) : AdminController(db
         {
             TempData["Failure"] = $"Encountered an unexpected error";
             return RedirectToAction("Index", "Admin");
+            
         }
     }
 
