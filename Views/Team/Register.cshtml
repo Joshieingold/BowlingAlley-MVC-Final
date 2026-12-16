@@ -1,21 +1,32 @@
 @model TeamPlayerViewModel
 
+<section class="teams-banner d-flex align-items-center justify-content-center text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-0">Register Your Team</h1>
+    </div>
+</section>
 <div class="container">
     @if (TempData["Failure"] != null)
     {
         <div class="alert alert-danger p-3">@TempData["Failure"]</div>
     }
-    <div class="text-danger" asp-validation-summary="All"></div>
-    <h2>Register Your Team!</h2>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="validation-summary-errors mw-100 mx-0 my-3" role="alert">
+            <span class="error-badge">Error:</span>
+            <span>Please enter all required fields before submitting.</span>
+        </div>
+    }
+
 
     <form method="POST">
         <div class="d-flex flex-row justify-content-center gap-3">
-            <div class="d-flex flex-column">
-                <label asp-for="@Model.Team.TeamName" class="form-label">Your Team Name</label>
+            <div class="d-flex text-uppercase mb-1 fw-bold flex-column">
+                <label asp-for="@Model.Team.TeamName" class="form-label">Your Team Name:</label>
                 <input asp-for="@Model.Team.TeamName" class="form-control" />
                 <span asp-validation-for="@Model.Team.TeamName" class="text-danger"></span>
             </div>
-            <div class="d-flex flex-column">
+            <div class="d-flex text-uppercase mb-1 fw-bold flex-column">
                 <label asp-for="@Model.Team.TeamDivision" class="form-label">Your Team Division</label>
                 <select asp-for="@Model.Team.TeamDivision" class="form-select">
                     @foreach (var d in Enum.GetValues<Division>())
@@ -43,20 +54,20 @@
                     @for (int i = 0; i < BusinessConstants.MAX_PLAYERS; i++)
                     {
                         <tr>
-                            <td>Player @(i + 1):</td>
+                            <td class="text-nowrap">Player @(i + 1):</td>
                             <td>
                                 <input asp-for="@Model.Players[i].PlayerName" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].PlayerName" class="text-danger"></span>
                             </td>
-                            <td>
+                            <td class="text-nowrap">
                                 <input asp-for="@Model.Players[i].City" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].City" class="text-danger"></span>
                             </td>
-                            <td>
+                            <td class="text-nowrap">
                                 <input asp-for="@Model.Players[i].Province" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].Province" class="text-danger"></span>
                             </td>
-                            <td>
+                            <td class="text-nowrap">
                                 <input asp-for="@Model.Players[i].Email" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].Email" class="text-danger"></span>
                             </td>
