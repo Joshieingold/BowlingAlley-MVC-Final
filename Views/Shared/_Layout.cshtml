@@ -26,7 +26,7 @@
                             <a class="nav-link" asp-area="" id="HomeLink" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="TeamsLink" id=""asp-controller="Team" asp-action="Index">Teams</a>
+                            <a class="nav-link" asp-area="TeamsLink" id="TeamsLink" asp-controller="Team" asp-action="Index">Teams</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
@@ -45,7 +45,7 @@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <div class="d-flex gap-3">
-                            <h5 class="text-center id="HelloMessage" mb-0">Hello, @User.Identity.Name!</h5>
+                            <h5 class="text-center  mb-0" id="HelloMessage">Hello, @User.Identity.Name!</h5>
                             <div>
                                 <form method="post">
                                     <button type="submit" class="nav-link" id="LogoutLink" asp-area="" asp-controller="Auth"

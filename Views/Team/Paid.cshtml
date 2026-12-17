@@ -31,9 +31,9 @@
                 {
                     <tr>
                         <td>
-                        <a asp-action="Details" asp-controller="Team" asp-route-id="@item.TeamId">@item.TeamName</a>
+                        <a asp-action="Details" asp-controller="Team" id="TeamName" asp-route-id="@item.TeamId">@item.TeamName</a>
                         </td>
-                        <td>@item.TeamDivision</td>
+                        <td id="TeamDivision">@item.TeamDivision</td>
                     </tr>
                 }
             </tbody>
