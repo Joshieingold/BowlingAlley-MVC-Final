@@ -5,11 +5,11 @@
         <div>
             <div>
                 <label for="TeamName" class="form-label">Team Name</label>
-                <input asp-for="TeamName" class="form-control" />
+                <input asp-for="TeamName" id="teamName" class="form-control" />
                 <span asp-validation-for="TeamName" class="text-danger"></span>
             </div>
             <div>
-                <label asp-for="TeamDivision" class="form-label">Team Division</label>
+                <label asp-for="TeamDivision" id="teamDivision" class="form-label">Team Division</label>
                 <select asp-for="TeamDivision" class="form-select">
                     @foreach (var d in Enum.GetValues<Division>())
                     {
@@ -20,8 +20,8 @@
             </div>
         </div>
         <div>
-            <button type="submit" asp-action="CreateTeam" class="btn btn-primary">Create Team</button>
-            <a asp-action="Index" asp-controller="Admin" class="btn btn-primary">Cancel</a>
+            <button type="submit" asp-action="CreateTeam" id="UpdateButton" class="btn btn-primary">Create Team</button>
+            <a asp-action="Index" asp-controller="Admin" id="CancelButton" class="btn btn-primary">Cancel</a>
         </div>
     </form>
 </div>
