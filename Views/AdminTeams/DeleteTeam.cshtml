@@ -18,11 +18,11 @@
         </thead>
         <tbody>
             <tr>
-                <td>@Model.Team.TeamId</td>
-                <td>@Model.Team.TeamName</td>
-                <td>@Model.Team.TeamDivision</td>
-                <td>@(Model.Team.RegistrationPaid ? "Yes" : "No")</td>
-                <td>@Model.Team.PaymentDate</td>
+                <td id="TeamId">@Model.Team.TeamId</td>
+                <td id="TeamName">@Model.Team.TeamName</td>
+                <td id="TeamDivision">@Model.Team.TeamDivision</td>
+                <td id="RegistrationPaid">@(Model.Team.RegistrationPaid ? "Yes" : "No")</td>
+                <td id="PaymentDate">@Model.Team.PaymentDate</td>
             </tr>
         </tbody>
     </table>
@@ -40,10 +40,10 @@
             @foreach (PlayerViewModel player in Model.Players)
             {
                 <tr>
-                    <td>@player.PlayerName</td>
-                    <td>@player.City</td>
-                    <td>@player.Email</td>
-                    <td>@player.Phone</td>
+                    <td id="PlayerName">@player.PlayerName</td>
+                    <td id="PlayerCity">@player.City</td>
+                    <td id="PlayerEmail">@player.Email</td>
+                    <td id="PlayerPhone">@player.Phone</td>
                 </tr>
             }
         </tbody>
@@ -52,8 +52,8 @@
     <div class="d-flex gap-3 flex-row">
         <form asp-controller="AdminTeams" asp-action="DeleteTeam" method="post">
             <input type="hidden" name="id" value="@Model.Team.TeamId" />
-            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <button type="submit" class="btn btn-danger" id="ConfirmButton">Confirm Delete</button>
         </form>
-        <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Cancel</a>
+        <a asp-controller="Admin" id="CancelButton" asp-action="Index" class="btn btn-secondary">Cancel</a>
     </div>
 </div>
