@@ -1,113 +1,133 @@
 :root {
-    --table-txt: #faf3dd;
-    --bg: #4d6cfa;
-    --p: #aed9e0;
-    --button: #c93b9b;
-    --button-border: var(--p);
-    --button-click: #e41899;
-    --bubble: #8ca1ff;
-    --contrast: #041160;
+  --table-txt: #faf3dd;
+  --bg: #4d6cfa;
+  --p: #aed9e0;
+  --button: #c93b9b;
+  --button-border: var(--p);
+  --button-click: #e41899;
+  --bubble: #8ca1ff;
+  --contrast: #041160;
 
-    --bs-body-bg: var(--bg);
-    --bs-body-color: var(--p);
-    font-family:
-        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--p);
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 .hero-banner {
-    margin-top: 100px;
-    min-height: 65vh;
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)),
-        url("https://wallpaperaccess.com/full/1758125.jpg") center/cover
-            no-repeat;
+  margin-top: 100px;
+  min-height: 65vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)),
+    url("https://wallpaperaccess.com/full/1758125.jpg") center/cover no-repeat;
 }
 
 h5 {
-    color: var(--contrast);
+  color: var(--contrast);
 }
 
 .table th {
-    background-color: var(--contrast);
-    color: var(--button);
+  background-color: var(--contrast);
+  color: var(--button);
 }
 
 .table td {
-    background-color: var(--bubble);
-    color: var(--contrast);
-    font-weight: bold;
+  background-color: var(--bubble);
+  color: var(--contrast);
+  font-weight: bold;
 }
 
 .form-control {
-    background-color: var(--bubble);
-    color: #041160;
+  background-color: var(--bubble);
+  color: #041160;
 }
 
 .teams-card {
-    background-color: var(--contrast);
-    border-radius: 20px;
+  background-color: var(--contrast);
+  border-radius: 20px;
 }
 
 .team-info-box {
-    background-color: var(--dark);
-    color: var(--table-txt);
+  background-color: var(--dark);
+  color: var(--table-txt);
+}
+
+.create-label {
+  font-size: large;
+  font-weight: bold;
 }
 
 .team-info-box h6 {
-    color: var(--p);
+  color: var(--p);
 }
 
 .btn-primary {
-    --bs-btn-bg: var(--button);
-    --bs-btn-border-color: var(--p);
+  --bs-btn-bg: var(--button);
+  --bs-btn-border-color: var(--p);
 
-    --bs-btn-hover-color: var(--button-click);
-    --bs-btn-hover-bg: var(--p);
-    --bs-btn-hover-border-color: var(--p);
+  --bs-btn-hover-color: var(--button-click);
+  --bs-btn-hover-bg: var(--p);
+  --bs-btn-hover-border-color: var(--p);
+}
+
+.btn-secondary {
+  --bs-btn-bg: var(--contrast);
+  --bs-btn-border-color: var(--p);
+
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-hover-bg: var(--p);
+  --bs-btn-hover-border-color: var(--p);
 }
 
 img {
-    border-radius: 20px;
-    border-style: double;
-    border-color: var(--p);
+  border-radius: 20px;
+  border-style: double;
+  border-color: var(--p);
 }
 
 nav {
-    background-color: var(--bubble);
+  background-color: var(--bubble);
 }
 
 .nav-link {
-    color: var(--table-txt);
+  color: var(--table-txt);
+}
+
+.card-body {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)),
+    url("https://i.pinimg.com/736x/b7/b2/6c/b7b26c630037afd73549ac7170e142b3.jpg")
+      center/cover no-repeat;
+  border-radius: 20px;
 }
 
 .nav-link:hover {
-    color: var(--button);
+  color: var(--button);
 }
 
 .navbar-brand {
-    color: var(--contrast);
-    font-weight: bolder;
+  color: var(--contrast);
+  font-weight: bolder;
 }
 
 .teams-banner {
-    min-height: 15vh;
-    color: var(--p);
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-        url("https://img.freepik.com/free-photo/bowling-alley-neon-lights_23-2151697064.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  min-height: 15vh;
+  color: var(--p);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("https://img.freepik.com/free-photo/bowling-alley-neon-lights_23-2151697064.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 html {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 @media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
+  html {
+    font-size: 16px;
+  }
 }
 
 .btn:focus,
@@ -115,27 +135,54 @@ html {
 .btn-link.nav-link:focus,
 .form-control:focus,
 .form-check-input:focus {
-    box-shadow:
-        0 0 0 0.1rem white,
-        0 0 0 0.25rem #258cfb;
+  box-shadow:
+    0 0 0 0.1rem white,
+    0 0 0 0.25rem #258cfb;
 }
 
 html {
-    position: relative;
-    min-height: 100%;
+  position: relative;
+  min-height: 100%;
 }
 
 body {
-    margin-bottom: 60px;
+  margin-bottom: 60px;
 }
 
 .form-floating > .form-control-plaintext::placeholder,
 .form-floating > .form-control::placeholder {
-    color: var(--bs-secondary-color);
-    text-align: end;
+  color: var(--bs-secondary-color);
+  text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder,
 .form-floating > .form-control:focus::placeholder {
-    text-align: start;
+  text-align: start;
+}
+
+.admin-nav {
+  display: flex;
+  justify-content: center;
+  background-color: var(--bg);
+  gap: 2rem;
+  margin: 0 auto 1.75rem auto;
+  max-width: 800px;
+}
+
+.admin-nav-link {
+  position: relative;
+  padding: 0.65rem 0.25rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link.active {
+  color: var(--table-txt);
+  border-bottom-color: var(--button-click);
 }

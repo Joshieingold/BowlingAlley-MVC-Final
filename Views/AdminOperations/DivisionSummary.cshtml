@@ -3,15 +3,21 @@
 @{
     ViewData["Title"] = "Division Summary";
 }
+
+<section class="teams-banner d-flex align-items-center justify-content-center text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-0">Division Summary</h1>
+    </div>
+</section>
+
 <div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
-        <h2>Division Summary</h2>
-        <a asp-action="Index" asp-controller="Admin" class="">Back to Admin</a>
+    <div class="d-flex justify-content-end align-items-center mt-4 mb-5 gap-2">
+        <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Back to Admin</a>
     </div>
 
     @foreach (SummaryViewModel svm in @Model)
     {
-        <h2>@svm.DataDivision </h2>
+        <h2 class="justify-content-center text-center">@svm.DataDivision </h2>
         <table class="table">
             <thead>
                 <tr>

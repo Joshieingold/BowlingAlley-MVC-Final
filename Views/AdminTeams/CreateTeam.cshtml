@@ -1,23 +1,28 @@
 @model TeamViewModel
+
+<section class="teams-banner d-flex align-items-center justify-content-center text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-0">Create Team</h1>
+    </div>
+</section>
 <div class="container">
-    <div class="alert alert-danger" asp-validation-summary="ModelOnly"></div>
+
+    <div class="text-danger" asp-validation-summary="ModelOnly"></div>
     <form method="POST" class="d-flex flex-column gap-3">
         <div>
-            <div>
-                <label for="TeamName" class="form-label">Team Name</label>
-                <input asp-for="TeamName" id="teamName" class="form-control" />
-                <span asp-validation-for="TeamName" class="text-danger"></span>
-            </div>
-            <div>
-                <label asp-for="TeamDivision" id="teamDivision" class="form-label">Team Division</label>
-                <select asp-for="TeamDivision" class="form-select">
-                    @foreach (var d in Enum.GetValues<Division>())
-                    {
-                        <option value="@d">@d</option>
-                    }
-                </select>
-                <span asp-validation-for="TeamDivision" class="text-danger"></span>
-            </div>
+            <label for="TeamName" class="form-label create-label">Team Name</label>
+            <input asp-for="TeamName" id="TeamName" class="form-control" />
+            <span asp-validation-for="TeamName" class="text-danger"></span>
+
+            <label asp-for="TeamDivision" class="form-label create-label">Team Division</label>
+            <select asp-for="TeamDivision" id="teamDivision" class="form-select">
+                @foreach (var d in Enum.GetValues<Division>())
+                {
+                    <option value="@d">@d</option>
+                }
+            </select>
+            <span asp-validation-for="TeamDivision" class="text-danger"></span>
+
         </div>
         <div>
             <button type="submit" asp-action="CreateTeam" id="UpdateButton" class="btn btn-primary">Create Team</button>
