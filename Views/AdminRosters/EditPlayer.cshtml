@@ -1,8 +1,12 @@
 @using ProjectDbStarter.Models
 @model PlayerViewModel
 
+<section class="teams-banner d-flex align-items-center justify-content-center text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-0">Edit Player</h1>
+    </div>
+</section>
 <div class="container">
-    <h2>Edit Player</h2>
 
     @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 
@@ -40,7 +44,7 @@
         </div>
 
         <button type="submit" id="ConfirmButton" class="btn btn-primary">Save Changes</button>
-        <p>FIX THIS LINK</p>
-        <a id="CancelButton" href="/Admin/Rosters/ManagePlayers?teamId=@Model.TeamId" class="btn btn-secondary">Cancel</a>
+        <a id="CancelButton" href="/Admin/Rosters/ManagePlayers?teamId=@Model.TeamId"
+           class="btn btn-secondary">Cancel</a>
     </form>
 </div>

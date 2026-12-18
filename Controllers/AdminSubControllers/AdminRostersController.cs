@@ -95,7 +95,6 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
     [HttpGet]
     public IActionResult EditPlayer(int id)
     {
-        //BUG: This somehow removes the HasPaid boolean.
         try
         {
             Player? player = db.Players.FirstOrDefault(p => p.PlayerId == id);
@@ -296,3 +295,4 @@ public class AdminRostersController(BowlingDbContext db) : AdminController(db)
         }
     }
 }
+
