@@ -15,11 +15,11 @@
     <div class="container-fluid">
         @if (TempData["Success"] != null)
         {
-            <div class="alert alert-success p-3">@TempData["Success"]</div>
+            <div class="alert mt-3 alert-success p-3">@TempData["Success"]</div>
         }
         @if (TempData["Failure"] != null)
         {
-            <div class="alert alert-danger p-3">@TempData["Failure"]</div>
+            <div class="alert mt-3 alert-danger p-3">@TempData["Failure"]</div>
         }
 
         <div id="Title-Container" class="mt-4 mb-4">
@@ -96,8 +96,62 @@
                                 </td>
                             </tr>
                         }
-                    </tbody>
-                </table>
+                    </select>
+                    <select name="paid" class="form-select" id="PaidFilter">
+                        <option value="" selected="@(currentPaidFilter == "")">All</option>
+                        <option value="true" selected="@(currentPaidFilter == "true")">Paid</option>
+                        <option value="false" selected="@(currentPaidFilter == "false")">Unpaid</option>
+                    </select>
+                    <button class="btn btn-primary" id="FilterButton" asp-action="Index">Filter</button>
+                </form>
+            </div>
+            <div>
+                <a class="btn btn-primary" id="CreateTeamButton" asp-controller="AdminTeams"
+                   asp-action="CreateTeam">Create New Team</a>
             </div>
         </div>
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Team Id</th>
+                    <th>Team Name</th>
+                    <th>Division</th>
+                    <th>Registration Paid?</th>
+                    <th>Payment Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td id="TeamId">@item.TeamId</td>
+                        <td id="TeamName">@item.TeamName</td>
+                        <td id="TeamDivision">@item.TeamDivision</td>
+                        <td id="RegistrationPaid">@(item.RegistrationPaid ? "Yes" : "No")</td>
+                        <td id="PaymentDate">@item.PaymentDate</td>
+                        <td id="ActionButtons">
+                            <div class="d-flex gap-2">
+                                <a class="btn btn-primary" id="EditButton"asp-controller="AdminTeams" asp-action="EditTeam"
+                                   asp-route-id="@item.TeamId">Edit</a>
+                                <a class="btn btn-danger" id="DeleteButton"asp-controller="AdminTeams" asp-action="DeleteTeam"
+                                   asp-route-id="@item.TeamId">Delete</a>
+                                @if (item.RegistrationPaid == false)
+                                {
+                                    <form method="post">
+                                        <button action="submit" id="MarkPaidButton" class="btn btn-secondary text-nowrap" asp-action="MarkPaid"
+                                                asp-route-id="@item.TeamId" asp-controller="AdminOperations">
+                                            Mark Paid
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
 

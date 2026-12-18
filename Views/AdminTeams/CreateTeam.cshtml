@@ -6,15 +6,16 @@
     </div>
 </section>
 <div class="container">
-    <div class="text-danger" asp-validation-summary="All"></div>
+
+    <div class="text-danger" asp-validation-summary="ModelOnly"></div>
     <form method="POST" class="d-flex flex-column gap-3">
         <div>
             <label for="TeamName" class="form-label create-label">Team Name</label>
-            <input asp-for="TeamName" class="form-control" />
+            <input asp-for="TeamName" id="TeamName" class="form-control" />
             <span asp-validation-for="TeamName" class="text-danger"></span>
 
             <label asp-for="TeamDivision" class="form-label create-label">Team Division</label>
-            <select asp-for="TeamDivision" class="form-select">
+            <select asp-for="TeamDivision" id="teamDivision" class="form-select">
                 @foreach (var d in Enum.GetValues<Division>())
                 {
                     <option value="@d">@d</option>
@@ -24,8 +25,8 @@
 
         </div>
         <div>
-            <button type="submit" asp-action="CreateTeam" class="btn btn-primary">Create Team</button>
-            <a asp-action="Index" asp-controller="Admin" class="btn btn-primary">Cancel</a>
+            <button type="submit" asp-action="CreateTeam" id="UpdateButton" class="btn btn-primary">Create Team</button>
+            <a asp-action="Index" asp-controller="Admin" id="CancelButton" class="btn btn-primary">Cancel</a>
         </div>
     </form>
 </div>

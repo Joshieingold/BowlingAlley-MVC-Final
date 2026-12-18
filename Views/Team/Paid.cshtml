@@ -10,37 +10,30 @@
 <div class="container">
     @if (Model.Count() == 0 || Model == null)
     {
-        <h2>There are currently no paid teams to display. :)</h2>
+        <h2 id= "ErrorBlurb">There are currently no paid teams to display. :)</h2>
     }
     else
     {
         @if (TempData["Success"] != null)
         {
-            <div class="alert alert-success p-3">@TempData["Success"]</div>
+            <div id="SuccessBlurb" class="alert alert-success p-3">@TempData["Success"]</div>
         }
-        <div class="d-flex justify-content-end ">
-            <a asp-action="Index" asp-controller="Team" class="btn btn-primary mt-3">Return to Details</a>
-        </div>
+        <a asp-action="Index" id="ReturnButton" asp-controller="Team" class="btn btn-primary mt-3">Return to Details</a>
         <table class="table table-striped table-bordered align-middle mt-3">
             <thead class="table-light">
                 <tr>
                     <th>Team Name</th>
                     <th>Division</th>
-                    <th></th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.TeamName</td>
-                        <td>@item.TeamDivision</td>
                         <td>
-                            <form method="get">
-                                <input name="id" value="@item.TeamId" type="hidden">
-                                <button asp-action="Details" class="btn btn-primary">Team Details</button>
-                            </form>
+                        <a asp-action="Details" asp-controller="Team" id="TeamName" asp-route-id="@item.TeamId">@item.TeamName</a>
                         </td>
+                        <td id="TeamDivision">@item.TeamDivision</td>
                     </tr>
                 }
             </tbody>

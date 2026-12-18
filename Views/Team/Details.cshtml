@@ -10,19 +10,19 @@
         <div class="d-flex justify-content-between flex-wrap gap-3">
             <div>
                 <h6 class="text-uppercase mb-1">Name:</h6>
-                <p class="fs-5 mb-0">@Model.Team.TeamName</p>
+                <p id="TeamName" class="fs-5 mb-0">@Model.Team.TeamName</p>
             </div>
             <div>
                 <h6 class="text-uppercase mb-1">Division:</h6>
-                <p class="fs-5 mb-0">@Model.Team.TeamDivision</p>
+                <p id="TeamDivision" class="fs-5 mb-0">@Model.Team.TeamDivision</p>
             </div>
             <div>
                 <h6 class="text-uppercase mb-1">Registration Paid:</h6>
-                <p class="fs-5 mb-0">@Model.Team.RegistrationPaid</p>
+                <p id="RegistrationPaid" class="fs-5 mb-0">@Model.Team.RegistrationPaid</p>
             </div>
             <div>
                 <h6 class="text-uppercase mb-1">Payment Date:</h6>
-                <p class="fs-5 mb-0">@(Model.Team.PaymentDate != null ? Model.Team.PaymentDate : "Unpaid")</p>
+                <p id="PaymentDate" class="fs-5 mb-0">@(Model.Team.PaymentDate != null ? Model.Team.PaymentDate : "Unpaid")</p>
             </div>
         </div>
     </div>
@@ -41,14 +41,13 @@
             @foreach (PlayerViewModel player in Model.Players)
             {
                 <tr>
-                    <td>@player.PlayerName</td>
-                    <td>@player.City</td>
-                    <td>@player.Province</td>
+                    <td id="PlayerName">@player.PlayerName</td>
+                    <td id="PlayerCity">@player.City</td>
+                    <td id="PlayerProvince">@player.Province</td>
                 </tr>
             }
         </tbody>
     </table>
-    <a asp-action="Paid" asp-controller="Team" class="btn btn-primary">Back</a>
 </div>
 </div>
 

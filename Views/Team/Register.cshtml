@@ -10,25 +10,20 @@
     {
         <div class="alert alert-danger p-3">@TempData["Failure"]</div>
     }
-    @if (!ViewData.ModelState.IsValid)
-    {
-        <div class="validation-summary-errors mw-100 mx-0 my-3" role="alert">
-            <span class="error-badge">Error:</span>
-            <span>Please enter all required fields before submitting.</span>
-        </div>
-    }
-
+    <div class="alert alert-danger" asp-validation-summary="ModelOnly"></div>
+    <h2>Register Your Team!</h2>
 
     <form method="POST">
+
         <div class="d-flex flex-row justify-content-center mt-4 gap-3">
-            <div class="d-flex text-uppercase mb-1 fw-bold flex-column">
-                <label asp-for="@Model.Team.TeamName" class="form-label">Your Team Name:</label>
-                <input asp-for="@Model.Team.TeamName" class="form-control" />
-                <span asp-validation-for="@Model.Team.TeamName" class="text-danger"></span>
+            <div class="d-flex flex-column">
+                <label asp-for="Team.TeamName" class="form-label">Your Team Name</label>
+                <input asp-for="Team.TeamName" id="TeamNameInput" class="form-control" />
+                <span asp-validation-for="Team.TeamName" class="text-danger"></span>
             </div>
             <div class="d-flex text-uppercase mb-1 fw-bold flex-column">
                 <label asp-for="@Model.Team.TeamDivision" class="form-label">Your Team Division</label>
-                <select asp-for="@Model.Team.TeamDivision" class="form-select">
+                <select id="DivisionSelect" asp-for="@Model.Team.TeamDivision" class="form-select">
                     @foreach (var d in Enum.GetValues<Division>())
                     {
                         <option value="@d">@d</option>
@@ -56,23 +51,23 @@
                         <tr>
                             <td class="text-nowrap">Player @(i + 1):</td>
                             <td>
-                                <input asp-for="@Model.Players[i].PlayerName" class="form-control" />
+                                <input id="PlayerName" asp-for="@Model.Players[i].PlayerName" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].PlayerName" class="text-danger"></span>
                             </td>
                             <td class="text-nowrap">
-                                <input asp-for="@Model.Players[i].City" class="form-control" />
+                                <input asp-for="@Model.Players[i].City" id="PlayerCity" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].City" class="text-danger"></span>
                             </td>
                             <td class="text-nowrap">
-                                <input asp-for="@Model.Players[i].Province" class="form-control" />
+                                <input asp-for="@Model.Players[i].Province" id="PlayerProvince" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].Province" class="text-danger"></span>
                             </td>
                             <td class="text-nowrap">
-                                <input asp-for="@Model.Players[i].Email" class="form-control" />
+                                <input asp-for="@Model.Players[i].Email" id="PlayerEmail" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].Email" class="text-danger"></span>
                             </td>
                             <td>
-                                <input asp-for="@Model.Players[i].Phone" class="form-control" />
+                                <input asp-for="@Model.Players[i].Phone" id="PlayerPhone" class="form-control" />
                                 <span asp-validation-for="@Model.Players[i].Phone" class="text-danger"></span>
                             </td>
                         </tr>
@@ -80,7 +75,7 @@
                 </tbody>
             </table>
         </div>
-        <button class="btn btn-primary" type="submit" asp-action="Register" asp-controller="Team">Register Team</button>
-        <a asp-action="Index" asp-controller="Team" class="btn btn-secondary">Cancel</a>
+        <button class="btn btn-primary" id="RegisterButton" type="submit" asp-action="Register" asp-controller="Team">Register Team</button>
+        <a asp-action="Index" asp-controller="Team" id="CancelButton" class="btn btn-secondary">Cancel</a>
     </form>
 </div>

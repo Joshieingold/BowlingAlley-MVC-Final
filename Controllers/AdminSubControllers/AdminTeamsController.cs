@@ -38,20 +38,29 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
+            // Verify Team name does not exist
+            if (DuplicateTeamNameExists(vm.TeamName ?? ""))
+            {
+                ModelState.AddModelError(
+                    nameof(vm.TeamName), // Error is associated with the Team Name input
+                    $"A team named \"{vm.TeamName}\" already exists."
+                );
+                return View(vm);
+            }
             // Verify that you cant have more than 50 teams.
             List<Team> teams = [.. db.Teams];
             if (teams.Count >= BusinessConstants.MAX_TEAMS)
             {
                 TempData["Failure"] =
-                    $"There cannot be more than ${BusinessConstants.MAX_TEAMS}: Teams registered.";
+                    $"There cannot be more than {BusinessConstants.MAX_TEAMS} Teams registered.";
                 return RedirectToAction("Index", "Admin");
             }
             try
             {
-                Team NewTeam = new(vm);
-                db.Add(NewTeam);
+                Team newTeam = new(vm);
+                db.Teams.Add(newTeam);
                 db.SaveChanges();
-                TempData["Success"] = $"Sucesfully created new Team: \"{NewTeam.TeamName}\".";
+                TempData["Success"] = $"Successfully created new Team: \"{newTeam.TeamName}\".";
                 return RedirectToAction("Index", "Admin");
             }
             catch
@@ -101,6 +110,16 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
         }
         try
         {
+            Console.WriteLine("HELLOOOO");
+            if (DuplicateTeamNameExists(vm.TeamName ?? ""))
+            {
+                Console.WriteLine("Does this fucking fire?");
+                ModelState.AddModelError(
+                    nameof(vm.TeamName), // Error is associated with the Team Name input
+                    $"A team named \"{vm.TeamName}\" already exists."
+                );
+                return View(vm);
+            }
             Team t = new(vm);
             db.Teams.Update(t);
             db.SaveChanges();
@@ -170,5 +189,16 @@ public class AdminTeamsController(BowlingDbContext db) : AdminController(db)
             TempData["Failure"] = $"Encountered an unexpected error";
             return RedirectToAction("Index", "Admin");
         }
+    }
+
+    private bool DuplicateTeamNameExists(string? newTeamName)
+    {
+        // Not technically duplicate but shouldnt happen
+        if (newTeamName == null)
+        {
+            return true;
+        }
+        string lowercaseName = newTeamName.ToLower();
+        return db.Teams.Any(t => t.TeamName.ToLower() == lowercaseName);
     }
 }

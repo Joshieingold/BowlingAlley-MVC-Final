@@ -24,9 +24,11 @@
             <div class="d-flex gap-2 mb-3">
                 @if (Model.Count == 1)
                 {
-                    <a class="btn btn-primary" asp-action="ManagePlayers" asp-controller="AdminRosters">All Teams</a>
+                    <a class="btn btn-primary" id="AllTeamsButton" asp-action="ManagePlayers" asp-controller="AdminRosters">All Teams</a>
                 }
-                <a class="btn btn-primary mt-4 ms-auto" asp-action="Index" asp-controller="Admin">Back to Admin</a>
+
+                <a class="btn btn-primary mt-4 ms-auto" id="BackToAdmin" asp-action="Index" asp-controller="Admin">Back to Admin</a>
+
             </div>
         </div>
         @foreach (TeamPlayerViewModel teamCollection in Model)
@@ -34,8 +36,8 @@
             <div>
                 <div class="d-flex align-items-center mt-4 justify-content-center p-2">
                     <div class="d-flex flex-row">
-                        <h3 class="mb-0">@teamCollection.Team.TeamName</h3>
-                        <div class="px-3 py-1">
+                        <h3 class="mb-0" id="TeamName">@teamCollection.Team.TeamName</h3>
+                        <div class="px-3 py-1" id="TeamDivision">
                             <p class="mb-0">Division: @teamCollection.Team.TeamDivision</p>
                         </div>
 
@@ -44,7 +46,7 @@
                     {
                         <form method="post">
                             <a asp-route-teamId="@teamCollection.Team.TeamId" class="btn btn-primary shadow"
-                               asp-controller="AdminRosters" asp-action="AddPlayer">
+                               asp-controller="AdminRosters" asp-action="AddPlayer" id="AddPlayer">
                                 Add Player
                             </a>
                         </form>
@@ -66,17 +68,17 @@
                         @foreach (PlayerViewModel player in teamCollection.Players)
                         {
                             <tr>
-                                <td>@player.PlayerId</td>
-                                <td>@player.PlayerName</td>
-                                <td>@player.City</td>
-                                <td>@player.Email</td>
-                                <td>@player.Phone</td>
+                                <td id="PlayerId">@player.PlayerId</td>
+                                <td id="PlayerName">@player.PlayerName</td>
+                                <td id="PlayerCity">@player.City</td>
+                                <td id="PlayerEmail">@player.Email</td>
+                                <td id="PlayerPhone">@player.Phone</td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        <a class="btn btn-primary" asp-action="EditPlayer" asp-controller="AdminRosters"
-                                           asp-route-id="@player.PlayerId">Edit</a>
-                                        <a class="btn btn-danger" asp-action="DeletePlayer" asp-controller="AdminRosters"
-                                           asp-route-id="@player.PlayerId">Remove</a>
+                                        <a class="btn btn-primary" id="EditButton" asp-action="EditPlayer"
+                                           asp-controller="AdminRosters" asp-route-id="@player.PlayerId">Edit</a>
+                                        <a class="btn btn-danger" id="DeleteButton" asp-action="DeletePlayer"
+                                           asp-controller="AdminRosters" asp-route-id="@player.PlayerId">Remove</a>
                                     </div>
                                 </td>
                             </tr>

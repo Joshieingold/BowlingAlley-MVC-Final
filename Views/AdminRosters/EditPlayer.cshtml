@@ -17,29 +17,30 @@
         </div>
 
         <div class="mb-3">
-            <label for="City" class="form-label">City</label>
-            <input type="text" id="City" name="City" value="@Model.City" class="form-control" />
+            <label for="PlayerCity" class="form-label">City</label>
+            <input type="text" id="PlayerCity" name="City" value="@Model.City" class="form-control" />
             <span asp-validation-for="@Model.City" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label for="Province" class="form-label">Province</label>
-            <input type="text" id="Province" name="Province" value="@Model.City" class="form-control" />
+            <label for="PlayerProvince" class="form-label">Province</label>
+            <input type="text" id="PlayerProvince" name="Province" value="@Model.City" class="form-control" />
             <span asp-validation-for="@Model.Province" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label for="Email" class="form-label">Email</label>
-            <input type="text" id="Email" name="Email" value="@Model.Email" class="form-control" />
+            <label for="PlayerEmail" class="form-label">Email</label>
+            <input type="text" id="PlayerEmail" name="Email" value="@Model.Email" class="form-control" />
             <span asp-validation-for="@Model.Email" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label for="Phone" class="form-label">Phone</label>
-            <input type="text" id="Phone" name="Phone" value="@Model.Phone" class="form-control" />
+            <label for="PlayerPhone" class="form-label">Phone</label>
+            <input type="text" id="PlayerPhone" name="Phone" value="@Model.Phone" class="form-control" />
             <span asp-validation-for="@Model.Phone" class="text-danger"></span>
         </div>
 
-        <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a href="/Admin/Rosters/ManagePlayers?teamId=@Model.TeamId" class="btn btn-secondary">Cancel</a>
+        <button type="submit" id="ConfirmButton" class="btn btn-primary">Save Changes</button>
+        <p>FIX THIS LINK</p>
+        <a id="CancelButton" href="/Admin/Rosters/ManagePlayers?teamId=@Model.TeamId" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
